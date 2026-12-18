@@ -62,7 +62,13 @@ class _UploadImageMenuState extends State<UploadImageMenu> {
   @override
   void initState() {
     super.initState();
-    values = widget.supportTypes;
+    // Zenda is fully offline: no "embed link" and no Unsplash tabs.
+    values = widget.supportTypes
+        .where(
+          (type) =>
+              type != UploadImageType.url && type != UploadImageType.unsplash,
+        )
+        .toList();
   }
 
   @override

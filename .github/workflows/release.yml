@@ -1,0 +1,68 @@
+name: Zenda release
+
+# Publishes a GitHub release from the "release-upload" branch. That branch is
+# pushed from outside CI and holds: the APK signed with the Zenda release key,
+# release.env (TAG, TITLE, TARGET) and notes.md. The release key itself never
+# goes to GitHub.
+on:
+  push:
+    branches: [release-upload]
+
+permissions:
+  contents: write
+
+env:
+  # SHA-256 of the Zenda release certificate (com.joycros.zenda)
+  ZENDA_CERT_SHA256: "a45aea454945a439e053e903451aa098486c14577fce5a7647f4645eed90da2f"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read release info
+        run: |
+          set -a; . ./release.env; set +a
+          echo "TAG=$TAG" >> $GITHUB_ENV
+          echo "TITLE=$TITLE" >> $GITHUB_ENV
+          echo "TARGET=$TARGET" >> $GITHUB_ENV
+          echo "APK=$APK" >> $GITHUB_ENV
+          ls -la
+
+      - name: Check signature and permissions
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner verify --verbose --print-certs "$APK" | tee verify.txt
+          grep -qi "Signer #1 certificate SHA-256 digest: $ZENDA_CERT_SHA256" verify.txt || { echo "wrong signing certificate"; exit 1; }
+          [ "$(grep -c 'certificate SHA-256 digest' verify.txt)" = "1" ] || { echo "more than one signer"; exit 1; }
+          $BT/aapt2 dump badging "$APK" | tee badging.txt | head -5
+          grep -q "package: name='com.joycros.zenda'" badging.txt
+          if grep -E "uses-permission: name='android.permission.(INTERNET|ACCESS_NETWORK_STATE)'" badging.txt; then echo "network permission found"; exit 1; fi
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Smoke test the signed APK on an emulator (ARM translation)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash .github/scripts/release-smoke.sh "${{ env.APK }}"
+
+      - name: Create the public release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --target "$TARGET" --title "$TITLE" --notes-file notes.md --latest
+
+      - name: Clean up hand-over branches
+        if: success()
+        run: |
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" --delete release-upload ci-out || true

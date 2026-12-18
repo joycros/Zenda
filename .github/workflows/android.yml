@@ -9,6 +9,9 @@ concurrency:
   group: zenda-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 env:
   FLUTTER_VERSION: "3.27.4"
   NDK_VERSION: "24.0.8215888"
@@ -189,3 +192,20 @@ jobs:
           name: emulator-results
           path: ${{ runner.temp }}/shots
           retention-days: 14
+
+      # The release key is kept outside GitHub. CI hands the arm64 APK (signed
+      # with the debug key), the emulator screenshots and the test results to
+      # the "ci-out" branch; the APK is re-signed with the Zenda key outside
+      # CI and published by .github/workflows/release.yml.
+      - name: Hand over APK and test results (branch ci-out)
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p $RUNNER_TEMP/handoff && cd $RUNNER_TEMP/handoff
+          git init -q -b ci-out
+          cp $RUNNER_TEMP/out/Zenda-arm64-v8a-debugsigned.apk . 2>/dev/null || true
+          cp -r $RUNNER_TEMP/shots shots 2>/dev/null || true
+          echo "${{ github.sha }}" > SOURCE_COMMIT
+          echo "${{ job.status }}" > JOB_STATUS
+          git add -A
+          git -c user.name="zenda-ci" -c user.email="zenda-ci@users.noreply.github.com" commit -qm "CI output for ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-out

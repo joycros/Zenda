@@ -3464,5 +3464,11 @@
   },
   "shareSection": {
     "shared": "Shared with me"
+  },
+  "zenda": {
+    "basedOnAppFlowy": "Zenda is based on AppFlowy",
+    "license": "Open-source license",
+    "licenseValue": "AGPL-3.0",
+    "sourceCode": "Source code"
   }
 }

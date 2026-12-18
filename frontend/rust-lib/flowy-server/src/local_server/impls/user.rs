@@ -48,7 +48,7 @@ impl UserCloudService for LocalServerUserServiceImpl {
     let params = params.unbox_or_error::<SignUpParams>()?;
     let uid = ID_GEN.lock().await.next_id();
     let workspace_id = Uuid::new_v4().to_string();
-    let user_workspace = UserWorkspace::new_local(workspace_id, "My Workspace");
+    let user_workspace = UserWorkspace::new_local(workspace_id, "Çalışma alanım");
     let user_name = if params.name.is_empty() {
       DEFAULT_USER_NAME()
     } else {
@@ -75,7 +75,7 @@ impl UserCloudService for LocalServerUserServiceImpl {
     let uid = ID_GEN.lock().await.next_id();
 
     let workspace_id = Uuid::new_v4();
-    let user_workspace = UserWorkspace::new_local(workspace_id.to_string(), "My Workspace");
+    let user_workspace = UserWorkspace::new_local(workspace_id.to_string(), "Çalışma alanım");
     Ok(AuthResponse {
       user_id: uid,
       user_uuid: Uuid::new_v4(),

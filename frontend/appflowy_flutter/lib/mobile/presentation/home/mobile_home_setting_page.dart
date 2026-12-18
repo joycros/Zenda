@@ -1,14 +1,8 @@
-import 'package:appflowy/env/cloud_env.dart';
-import 'package:appflowy/env/env.dart';
 import 'package:appflowy/features/workspace/data/repositories/rust_workspace_repository_impl.dart';
 import 'package:appflowy/features/workspace/logic/workspace_bloc.dart';
 import 'package:appflowy/generated/locale_keys.g.dart';
 import 'package:appflowy/mobile/presentation/base/app_bar/app_bar.dart';
 import 'package:appflowy/mobile/presentation/presentation.dart';
-import 'package:appflowy/mobile/presentation/setting/ai/ai_settings_group.dart';
-import 'package:appflowy/mobile/presentation/setting/cloud/cloud_setting_group.dart';
-import 'package:appflowy/mobile/presentation/setting/user_session_setting_group.dart';
-import 'package:appflowy/mobile/presentation/setting/workspace/workspace_setting_group.dart';
 import 'package:appflowy/mobile/presentation/widgets/flowy_mobile_state_container.dart';
 import 'package:appflowy/mobile/presentation/widgets/widgets.dart';
 import 'package:appflowy/startup/startup.dart';
@@ -83,33 +77,17 @@ class _MobileHomeSettingPageState extends State<MobileHomeSettingPage> {
       )..add(UserWorkspaceEvent.initialize()),
       child: BlocBuilder<UserWorkspaceBloc, UserWorkspaceState>(
         builder: (context, state) {
-          final currentWorkspaceId = state.currentWorkspace?.workspaceId ?? '';
           return SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
-                children: [
-                  PersonalInfoSettingGroup(
-                    userProfile: userProfile,
-                  ),
-                  if (state.userProfile.userAuthType == AuthTypePB.Server)
-                    const WorkspaceSettingGroup(),
-                  const AppearanceSettingGroup(),
-                  const LanguageSettingGroup(),
-                  if (Env.enableCustomCloud) const CloudSettingGroup(),
-                  if (isAuthEnabled)
-                    AiSettingsGroup(
-                      key: ValueKey(currentWorkspaceId),
-                      userProfile: userProfile,
-                      workspaceId: currentWorkspaceId,
-                    ),
-                  const SupportSettingGroup(),
-                  const AboutSettingGroup(),
-                  UserSessionSettingGroup(
-                    userProfile: userProfile,
-                    showThirdPartyLogin: false,
-                  ),
-                  const VSpace(20),
+                // Zenda: offline app. No account, cloud, AI, members,
+                // online support or sign-out sections.
+                children: const [
+                  AppearanceSettingGroup(),
+                  LanguageSettingGroup(),
+                  AboutSettingGroup(),
+                  VSpace(20),
                 ],
               ),
             ),

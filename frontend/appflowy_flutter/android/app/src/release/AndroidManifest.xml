@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools">
+  <!-- Zenda is fully offline. Remove every network permission, including any
+       that plugins would add. (Debug/profile builds keep INTERNET only for the
+       Flutter tool connection.) -->
+  <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" tools:node="remove" />
+  <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" tools:node="remove" />
+</manifest>

@@ -63,17 +63,7 @@ class AddNewPageWidgetBottomSheet extends StatelessWidget {
           showBottomBorder: false,
           onTap: () => onAction(ViewLayoutPB.Calendar),
         ),
-        FlowyOptionTile.text(
-          text: LocaleKeys.chat_newChat.tr(),
-          height: 52.0,
-          leftIcon: const FlowySvg(
-            FlowySvgs.chat_ai_page_s,
-            size: Size.square(20),
-          ),
-          showTopBorder: false,
-          showBottomBorder: false,
-          onTap: () => onAction(ViewLayoutPB.Chat),
-        ),
+        // Zenda: no AI chat pages (offline app).
       ],
     );
   }

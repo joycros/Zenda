@@ -3079,5 +3079,11 @@
   },
   "ai": {
     "contentPolicyViolation": "Hassas içerik nedeniyle görsel oluşturma başarısız oldu. Lütfen girdinizi yeniden düzenleyip tekrar deneyin"
+  },
+  "zenda": {
+    "basedOnAppFlowy": "Zenda, AppFlowy tabanlıdır",
+    "license": "Açık kaynak lisansı",
+    "licenseValue": "AGPL-3.0",
+    "sourceCode": "Kaynak kodu"
   }
 }

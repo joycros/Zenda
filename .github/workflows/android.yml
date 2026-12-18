@@ -1,0 +1,187 @@
+name: Zenda Android
+
+on:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+concurrency:
+  group: zenda-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.27.4"
+  NDK_VERSION: "24.0.8215888"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust core (${{ matrix.abi }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - abi: arm64-v8a
+            target: aarch64-linux-android
+            lto: "true"
+            cgu: "1"
+          - abi: x86_64
+            target: x86_64-linux-android
+            lto: "thin"
+            cgu: "16"
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/node_modules /usr/share/swift || true
+          df -h /
+
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install Rust toolchain and tools
+        working-directory: frontend/rust-lib
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustup target add ${{ matrix.target }}
+          rustc --version
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: frontend/rust-lib
+          key: ${{ matrix.abi }}-${{ matrix.lto }}
+
+      - name: Install cargo-ndk, NDK and protoc plugin
+        run: |
+          command -v cargo-ndk || cargo install cargo-ndk --version 3.5.4 --locked
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;${NDK_VERSION}" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+          dart pub global activate protoc_plugin 21.1.2
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+
+      - name: Build dart-ffi for ${{ matrix.abi }}
+        working-directory: frontend/rust-lib
+        env:
+          CARGO_MAKE_WORKING_DIRECTORY: ${{ github.workspace }}/frontend
+          FLUTTER_FLOWY_SDK_PATH: appflowy_flutter/packages/appflowy_backend
+          CARGO_PROFILE_RELEASE_LTO: ${{ matrix.lto }}
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: ${{ matrix.cgu }}
+        run: |
+          sed -i 's/crate-type = \["staticlib"\]/crate-type = ["cdylib"]/' dart-ffi/Cargo.toml
+          cargo ndk -t ${{ matrix.abi }} -o ./jniLibs build --features "dart,openssl_vendored" --package=dart-ffi --release
+          ls -la jniLibs/${{ matrix.abi }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rust-${{ matrix.abi }}
+          path: frontend/rust-lib/jniLibs/${{ matrix.abi }}/libdart_ffi.so
+          retention-days: 3
+
+      - name: Collect generated Dart bindings
+        if: matrix.abi == 'arm64-v8a'
+        run: |
+          cd frontend/appflowy_flutter/packages/appflowy_backend/lib
+          tar czf $RUNNER_TEMP/generated-dart.tgz protobuf dispatch/dart_event
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.abi == 'arm64-v8a'
+        with:
+          name: generated-dart
+          path: ${{ runner.temp }}/generated-dart.tgz
+          retention-days: 3
+
+  apk:
+    name: Build APKs and test on emulator
+    needs: rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/node_modules /usr/share/swift || true
+          df -h /
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/art
+
+      - name: Put native libraries and generated code in place
+        run: |
+          J=frontend/appflowy_flutter/android/app/src/main/jniLibs
+          mkdir -p $J/arm64-v8a $J/x86_64
+          cp $RUNNER_TEMP/art/rust-arm64-v8a/libdart_ffi.so $J/arm64-v8a/
+          cp $RUNNER_TEMP/art/rust-x86_64/libdart_ffi.so $J/x86_64/
+          tar xzf $RUNNER_TEMP/art/generated-dart/generated-dart.tgz -C frontend/appflowy_flutter/packages/appflowy_backend/lib
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;${NDK_VERSION}" > /dev/null
+          ls -la $J/*
+
+      - name: Code generation
+        working-directory: frontend
+        run: bash scripts/code_generation/generate.sh
+
+      - name: Analyze
+        working-directory: frontend/appflowy_flutter
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings lib integration_test/zenda
+
+      - name: Build release APK (arm64-v8a)
+        working-directory: frontend/appflowy_flutter
+        run: |
+          flutter build apk --release --target-platform android-arm64 -PzendaAbi=arm64-v8a
+          mkdir -p $RUNNER_TEMP/out
+          cp build/app/outputs/flutter-apk/app-release.apk $RUNNER_TEMP/out/Zenda-arm64-v8a-debugsigned.apk
+
+      - name: Build release APK (x86_64, for the emulator)
+        working-directory: frontend/appflowy_flutter
+        run: |
+          flutter build apk --release --target-platform android-x64 -PzendaAbi=x86_64
+          cp build/app/outputs/flutter-apk/app-release.apk $RUNNER_TEMP/out/Zenda-x86_64-test.apk
+          ls -la $RUNNER_TEMP/out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zenda-apk
+          path: ${{ runner.temp }}/out/*.apk
+          retention-days: 14
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Emulator tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disk-size: 4096M
+          ram-size: 4096M
+          disable-animations: true
+          script: bash .github/scripts/emulator-test.sh ${{ runner.temp }}/out/Zenda-x86_64-test.apk ${{ runner.temp }}/shots
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator-results
+          path: ${{ runner.temp }}/shots
+          retention-days: 14

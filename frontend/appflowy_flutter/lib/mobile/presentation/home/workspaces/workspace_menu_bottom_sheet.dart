@@ -5,7 +5,6 @@ import 'package:appflowy/mobile/presentation/base/animated_gesture.dart';
 import 'package:appflowy/mobile/presentation/bottom_sheet/bottom_sheet.dart';
 import 'package:appflowy/mobile/presentation/widgets/widgets.dart';
 import 'package:appflowy/util/navigator_context_extension.dart';
-import 'package:appflowy/util/theme_extension.dart';
 import 'package:appflowy/workspace/presentation/home/menu/sidebar/workspace/_sidebar_workspace_icon.dart';
 import 'package:appflowy/workspace/presentation/settings/widgets/members/workspace_member_bloc.dart';
 import 'package:appflowy_backend/log.dart';
@@ -35,11 +34,8 @@ class MobileWorkspaceMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // user profile
-    final List<Widget> children = [
-      _WorkspaceUserItem(userProfile: userProfile),
-      _buildDivider(),
-    ];
+    // Zenda: offline app, no account e-mail row.
+    final List<Widget> children = [];
 
     // workspace list
     for (var i = 0; i < workspaces.length; i++) {
@@ -120,10 +116,11 @@ class _CreateWorkspaceButton extends StatelessWidget {
             Log.info('create a new workspace: $name');
             bottomSheetContext.popToHome();
 
+            // Zenda: workspaces are always local (on-device).
             context.read<UserWorkspaceBloc>().add(
                   UserWorkspaceEvent.createWorkspace(
                     name: name,
-                    workspaceType: WorkspaceTypePB.ServerW,
+                    workspaceType: WorkspaceTypePB.LocalW,
                   ),
                 );
           },
@@ -145,34 +142,6 @@ class _CreateWorkspaceButton extends StatelessWidget {
         ),
       ),
       child: const FlowySvg(FlowySvgs.add_workspace_s),
-    );
-  }
-}
-
-class _WorkspaceUserItem extends StatelessWidget {
-  const _WorkspaceUserItem({required this.userProfile});
-
-  final UserProfilePB userProfile;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = Theme.of(context).isLightMode
-        ? const Color(0x99333333)
-        : const Color(0x99CCCCCC);
-    return FlowyOptionTile.text(
-      height: 32,
-      showTopBorder: false,
-      showBottomBorder: false,
-      content: Expanded(
-        child: Padding(
-          padding: const EdgeInsets.only(),
-          child: FlowyText(
-            userProfile.email,
-            fontSize: 14,
-            color: color,
-          ),
-        ),
-      ),
     );
   }
 }
@@ -235,7 +204,10 @@ class _WorkspaceMenuItemContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final memberCount = workspace.memberCount.toInt();
+    // Zenda: local workspaces have no members, don't show a member count.
+    final memberCount = workspace.workspaceType == WorkspaceTypePB.LocalW
+        ? 0
+        : workspace.memberCount.toInt();
     return Padding(
       padding: const EdgeInsets.only(left: 12),
       child: Column(
@@ -333,8 +305,16 @@ class _WorkspaceMenuItemTrailing extends StatelessWidget {
   }
 
   void _showMoreOptions(BuildContext context) {
-    final actions =
-        context.read<WorkspaceMemberBloc>().state.myRole == AFRolePB.Owner
+    // Zenda: local workspaces belong to the user, so they can always be
+    // renamed. The last remaining workspace can't be deleted.
+    final workspaceCount =
+        context.read<UserWorkspaceBloc>().state.workspaces.length;
+    final actions = workspace.workspaceType == WorkspaceTypePB.LocalW
+        ? [
+            WorkspaceMenuMoreOption.rename,
+            if (workspaceCount > 1) WorkspaceMenuMoreOption.delete,
+          ]
+        : context.read<WorkspaceMemberBloc>().state.myRole == AFRolePB.Owner
             ? [
                 // only the owner can update workspace properties
                 WorkspaceMenuMoreOption.rename,

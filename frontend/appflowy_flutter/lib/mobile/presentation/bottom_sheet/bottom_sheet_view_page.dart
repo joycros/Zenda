@@ -170,16 +170,7 @@ class MobileViewBottomSheetBody extends StatelessWidget {
             MobileViewBottomSheetBodyAction.duplicate,
           ),
         ),
-        // copy link
-        _divider(),
-        MobileQuickActionButton(
-          text: LocaleKeys.shareAction_copyLink.tr(),
-          icon: FlowySvgs.m_copy_link_s,
-          iconSize: const Size.square(18),
-          onTap: () => onAction(
-            MobileViewBottomSheetBodyAction.copyShareLink,
-          ),
-        ),
+        // Zenda: no "copy link" (links point to AppFlowy Cloud).
         _divider(),
         ..._buildPublishActions(context),
 

@@ -1,5 +1,4 @@
 import 'package:appflowy/env/cloud_env.dart';
-import 'package:appflowy/generated/flowy_svgs.g.dart';
 import 'package:appflowy/startup/startup.dart';
 import 'package:appflowy/user/application/auth/auth_service.dart';
 import 'package:appflowy/user/application/splash_bloc.dart';
@@ -13,6 +12,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:universal_platform/universal_platform.dart';
 
+bool _retriedLocalSignUp = false;
+
 class SplashScreen extends StatelessWidget {
   /// Root Page of the app.
   const SplashScreen({super.key, required this.isAnon});
@@ -21,7 +22,10 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (isAnon) {
+    // Zenda is fully offline: there is no sign-in. On the first launch a
+    // local (on-device) user is created automatically and the app opens
+    // straight to the notes.
+    if (isAnon || isLocalAuthEnabled) {
       return FutureBuilder<void>(
         future: _registerIfNeeded(),
         builder: (context, snapshot) {
@@ -72,7 +76,20 @@ class SplashScreen extends StatelessWidget {
     );
   }
 
-  void _handleUnauthenticated(BuildContext context, Unauthenticated result) {
+  Future<void> _handleUnauthenticated(
+    BuildContext context,
+    Unauthenticated result,
+  ) async {
+    // Zenda: never show a sign-in screen. Create the local user (again) and
+    // retry once.
+    if (isLocalAuthEnabled && !_retriedLocalSignUp) {
+      _retriedLocalSignUp = true;
+      await getIt<AuthService>().signUpAsGuest();
+      if (context.mounted) {
+        context.read<SplashBloc>().add(const SplashEvent.getUser());
+      }
+      return;
+    }
     // replace Splash screen as root page
     if (isAuthEnabled || UniversalPlatform.isMobile) {
       context.go(SignInScreen.routeName);
@@ -97,7 +114,7 @@ class Body extends StatelessWidget {
     return Container(
       alignment: Alignment.center,
       child: UniversalPlatform.isMobile
-          ? const FlowySvg(FlowySvgs.app_logo_xl, blendMode: null)
+          ? const SizedBox.shrink()
           : const _DesktopSplashBody(),
     );
   }

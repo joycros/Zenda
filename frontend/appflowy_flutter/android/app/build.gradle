@@ -51,7 +51,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "io.appflowy.appflowy"
+        applicationId "com.joycros.zenda"
         minSdkVersion 29
         targetSdkVersion 35
         versionCode flutterVersionCode.toInteger()
@@ -66,21 +66,23 @@ android {
 
     signingConfigs {
        release {
-           keyAlias keystoreProperties['keyAlias']
-           keyPassword keystoreProperties['keyPassword']
-           storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
-           storePassword keystoreProperties['storePassword']
+           if (keystoreProperties['storeFile']) {
+               keyAlias keystoreProperties['keyAlias']
+               keyPassword keystoreProperties['keyPassword']
+               storeFile file(keystoreProperties['storeFile'])
+               storePassword keystoreProperties['storePassword']
+           }
        }
     }
     buildTypes {
         release {
-            // use release instead when publishing the application to google play.
-            // signingConfig signingConfigs.release
-            signingConfig signingConfigs.debug
+            // Zenda: signed with the Zenda release key when android/key.properties
+            // exists; otherwise (CI) with the debug key and re-signed afterwards.
+            signingConfig keystoreProperties['storeFile'] ? signingConfigs.release : signingConfigs.debug
         }
     }
 
-    namespace 'io.appflowy.appflowy'
+    namespace 'com.joycros.zenda'
 
     externalNativeBuild {
         cmake {
@@ -88,10 +90,11 @@ android {
         }
     }
 
-    // only support arm64-v8a
+    // Zenda: one ABI per APK. Release = arm64-v8a, CI emulator tests = x86_64
+    // (pass -PzendaAbi=x86_64).
     defaultConfig {
         ndk {
-            abiFilters "arm64-v8a"
+            abiFilters project.findProperty('zendaAbi') ?: "arm64-v8a"
         }
     }
 }

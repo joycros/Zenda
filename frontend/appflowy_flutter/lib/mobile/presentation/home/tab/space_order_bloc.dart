@@ -69,7 +69,11 @@ class SpaceOrderBloc extends Bloc<SpaceOrderEvent, SpaceOrderState> {
     try {
       return await _storage.getWithFormat<MobileSpaceTabType>(
               KVKeys.lastOpenedSpace, (value) {
-            return MobileSpaceTabType.values[int.parse(value)];
+            final tab = MobileSpaceTabType.values[int.parse(value)];
+            // Zenda: the Shared tab doesn't exist.
+            return tab == MobileSpaceTabType.shared
+                ? MobileSpaceTabType.spaces
+                : tab;
           }) ??
           MobileSpaceTabType.spaces;
     } catch (e) {
@@ -84,7 +88,14 @@ class SpaceOrderBloc extends Bloc<SpaceOrderEvent, SpaceOrderState> {
     );
   }
 
+  // Zenda: offline app, there is nothing "shared with me", so the Shared tab
+  // is never shown.
   Future<List<MobileSpaceTabType>> _getTabsOrder() async {
+    final order = await _getTabsOrderIncludingShared();
+    return order.where((tab) => tab != MobileSpaceTabType.shared).toList();
+  }
+
+  Future<List<MobileSpaceTabType>> _getTabsOrderIncludingShared() async {
     try {
       return await _storage.getWithFormat<List<MobileSpaceTabType>>(
               KVKeys.spaceOrder, (value) {

@@ -61,9 +61,7 @@ List<SelectionMenuItem> _defaultSlashMenuItems({
   bool isEmpty = false,
 }) {
   return [
-    // ai
-    if (!isEmpty) continueWritingSlashMenuItem,
-    aiWriterSlashMenuItem,
+    // Zenda: no AI items (offline app).
 
     paragraphSlashMenuItem,
 

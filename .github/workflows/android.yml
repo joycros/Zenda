@@ -73,6 +73,10 @@ jobs:
           CARGO_PROFILE_RELEASE_LTO: ${{ matrix.lto }}
           CARGO_PROFILE_RELEASE_CODEGEN_UNITS: ${{ matrix.cgu }}
         run: |
+          # bindgen (rocksdb, sqlite) must use the NDK sysroot headers, not the host ones
+          T=$(echo ${{ matrix.target }} | tr '-' '_')
+          export BINDGEN_EXTRA_CLANG_ARGS_$T="--sysroot=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
+          env | grep BINDGEN
           sed -i 's/crate-type = \["staticlib"\]/crate-type = ["cdylib"]/' dart-ffi/Cargo.toml
           cargo ndk -t ${{ matrix.abi }} -o ./jniLibs build --features "dart,openssl_vendored" --package=dart-ffi --release
           ls -la jniLibs/${{ matrix.abi }}

@@ -1,4 +1,4 @@
-package com.joycros.zenda
+package com.arasworks.zenda
 
 import io.flutter.embedding.android.FlutterActivity
 

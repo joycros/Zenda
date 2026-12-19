@@ -16,9 +16,7 @@ class CloseKeyboardOrMenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).brightness == Brightness.dark
-        ? ZColors.text
-        : const Color(0xFF1F2329);
+    final color = ZColors.text;
     Widget icon(bool menu) => Icon(
           menu ? ZIcons.circleX : ZIcons.keyboard,
           key: ValueKey(

@@ -253,7 +253,7 @@ class _Tile extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 filled
-                    ? const Icon(Icons.star_rounded,
+                    ? Icon(Icons.star_rounded,
                         size: 24, color: ZColors.text)
                     : Icon(icon, size: 22, color: ZColors.text),
                 const SizedBox(height: 8),
@@ -333,7 +333,7 @@ Future<void> showZMovePage(BuildContext context, ViewPB view) async {
               title: target.isSpace ? target.name : zPageName(target),
               enabled: !isParent,
               trailing: isParent
-                  ? const Icon(ZIcons.check, size: 18, color: ZColors.textMuted)
+                  ? Icon(ZIcons.check, size: 18, color: ZColors.textMuted)
                   : null,
               onTap: () async {
                 Navigator.of(sheetContext).pop();

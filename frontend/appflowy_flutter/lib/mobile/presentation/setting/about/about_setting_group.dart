@@ -44,7 +44,7 @@ class AboutSettingGroup extends StatelessWidget {
         MobileSettingItem(
           name: LocaleKeys.zenda_sourceCode.tr(),
           trailing: MobileSettingTrailing(
-            text: 'github.com/joycros/zenda',
+            text: 'github.com/mericate/Zenda-II',
             showArrow: false,
           ),
         ),

@@ -76,14 +76,14 @@ Future<void> showZWorkspaceSwitcher(BuildContext context) {
     context,
     builder: (sheetContext) => [
       Padding(
-        padding: const EdgeInsets.fromLTRB(ZSizes.hPad, 16, ZSizes.hPad, 18),
+        padding: EdgeInsets.fromLTRB(ZSizes.hPad, 16, ZSizes.hPad, 18),
         child: Stack(
           alignment: Alignment.center,
           children: [
             Align(
               alignment: Alignment.centerLeft,
               child: ZRoundButton(
-                key: const ValueKey('zenda_workspaces_close'),
+                key: ValueKey('zenda_workspaces_close'),
                 icon: ZIcons.x,
                 size: 40,
                 iconSize: 20,
@@ -138,7 +138,7 @@ Future<void> showZWorkspaceSwitcher(BuildContext context) {
       ZMenuCard(
         children: [
           InkWell(
-            key: const ValueKey('zenda_workspace_create'),
+            key: ValueKey('zenda_workspace_create'),
             onTap: () async {
               Navigator.of(sheetContext).pop();
               final name = await showZTextInput(
@@ -157,7 +157,7 @@ Future<void> showZWorkspaceSwitcher(BuildContext context) {
               );
             },
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               child: Row(
                 children: [
                   const ZIconBox(icon: ZIcons.plus, size: 40),
@@ -226,14 +226,14 @@ class _WorkspaceRow extends StatelessWidget {
               ),
             ),
             if (isCurrent)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(right: 6),
                 child: Icon(ZIcons.check, size: 24, color: ZColors.text),
               ),
             IconButton(
               key: ValueKey('zenda_workspace_more_${workspace.name}'),
               onPressed: onMore,
-              icon: const Icon(
+              icon: Icon(
                 ZIcons.ellipsis,
                 size: 22,
                 color: ZColors.textSecondary,
@@ -333,7 +333,7 @@ Future<void> showZWorkspaceMenu(
                   : zt('workspace.makeDefault'),
               subtitle: zt('workspace.defaultHint'),
               trailing: isDefault
-                  ? const Icon(ZIcons.check, size: 20, color: ZColors.text)
+                  ? Icon(ZIcons.check, size: 20, color: ZColors.text)
                   : null,
               onTap: () async {
                 close();
@@ -517,7 +517,7 @@ Future<T?> _withProgress<T>(
       context: context,
       useRootNavigator: true,
       barrierDismissible: false,
-      builder: (_) => const PopScope(
+      builder: (_) => PopScope(
         canPop: false,
         child: Center(
           child: CircularProgressIndicator(color: ZColors.text),

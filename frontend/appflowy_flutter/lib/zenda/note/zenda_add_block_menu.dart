@@ -179,7 +179,7 @@ class ZendaAddBlockMenu extends StatelessWidget {
               width: 30,
               child: Center(
                 child: IconTheme(
-                  data: const IconThemeData(size: 22, color: ZColors.text),
+                  data: IconThemeData(size: 22, color: ZColors.text),
                   child: block.icon,
                 ),
               ),

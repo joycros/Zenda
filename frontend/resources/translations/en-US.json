@@ -3567,7 +3567,8 @@
       "version": "Version",
       "license": "Licence",
       "source": "Source code",
-      "legal": "Zenda is based on AppFlowy. © AppFlowy and contributors. Distributed under the AGPL-3.0 licence.",
+      "developer": "Developer",
+      "legal": "Zenda © 2026 ArasWorks. Zenda is based on AppFlowy. © AppFlowy and contributors. Distributed under the AGPL-3.0 licence.",
       "text": "Zenda is a fully offline note app built on the open-source AppFlowy. Your notes are stored only on this device."
     },
     "trash": {

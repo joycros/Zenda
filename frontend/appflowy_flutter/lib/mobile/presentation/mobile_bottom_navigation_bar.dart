@@ -194,7 +194,7 @@ class _NotificationNavigationBarItemIcon extends StatelessWidget {
             height: 30,
             child: Stack(
               children: [
-                const Center(
+                Center(
                   child: Icon(ZIcons.bell, size: 23, color: ZColors.text),
                 ),
                 if (hasUnreads)
@@ -234,7 +234,7 @@ class _HomePageNavigationBar extends StatelessWidget {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
         child: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: ZColors.bar,
             border: Border(
               top: BorderSide(color: ZColors.divider, width: 0.6),
@@ -308,19 +308,19 @@ class _ZendaNavItem extends StatelessWidget {
     zWatchLocale(context);
     final Widget icon = switch (type) {
       BottomNavigationBarItemType.home =>
-        const Icon(ZIcons.panelBottom, size: 23, color: ZColors.text),
+        Icon(ZIcons.panelBottom, size: 23, color: ZColors.text),
       BottomNavigationBarItemType.search =>
-        const Icon(ZIcons.search, size: 23, color: ZColors.text),
+        Icon(ZIcons.search, size: 23, color: ZColors.text),
       BottomNavigationBarItemType.notification =>
         const _NotificationNavigationBarItemIcon(),
       BottomNavigationBarItemType.add => Container(
           width: 23,
           height: 23,
-          decoration: const BoxDecoration(
-            color: Color(0xFFE6E6E6),
+          decoration: BoxDecoration(
+            color: ZColors.isDark ? const Color(0xFFE6E6E6) : ZColors.text,
             shape: BoxShape.circle,
           ),
-          child: const Icon(ZIcons.plus, size: 17, color: ZColors.bg),
+          child: Icon(ZIcons.plus, size: 17, color: ZColors.bg),
         ),
     };
     return Semantics(
@@ -352,7 +352,11 @@ class _ZendaNavItem extends StatelessWidget {
               style: zText(
                 12.5,
                 weight: selected ? FontWeight.w600 : FontWeight.w500,
-                color: selected ? ZColors.text : const Color(0xFFCFCFCF),
+                color: selected
+                    ? ZColors.text
+                    : (ZColors.isDark
+                        ? const Color(0xFFCFCFCF)
+                        : const Color(0xFF555555)),
               ),
             ),
           ],

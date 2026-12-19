@@ -116,7 +116,7 @@ class _ZendaTrashPageState extends State<ZendaTrashPage> {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     ZIcons.clock,
                     size: 22,
                     color: ZColors.textSecondary,
@@ -178,7 +178,7 @@ class _ZendaTrashPageState extends State<ZendaTrashPage> {
                         key: ValueKey('zenda_trash_restore_${entry.item.name}'),
                         tooltip: zt('trash.restore'),
                         onPressed: () => _restore(entry.item),
-                        icon: const Icon(
+                        icon: Icon(
                           ZIcons.rotateCcw,
                           size: 22,
                           color: ZColors.text,

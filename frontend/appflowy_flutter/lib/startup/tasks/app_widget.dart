@@ -35,6 +35,8 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
 import 'package:universal_platform/universal_platform.dart';
+import 'package:appflowy/zenda/zenda_rebuild.dart';
+import 'package:appflowy/zenda/zenda_style.dart';
 
 import 'prelude.dart';
 
@@ -247,30 +249,40 @@ class _ApplicationWidgetState extends State<ApplicationWidget> {
                     routerConfig: routerConfig,
                     builder: (context, child) {
                       final brightness = Theme.of(context).brightness;
+                      // Zenda: pick the light or dark colours before any
+                      // screen builds, and refresh the screens that don't
+                      // depend on the theme.
+                      if (ZColors.update(brightness)) {
+                        zRebuildAllWidgets();
+                      }
                       final fontFamily = state.font
                           .orDefault(defaultFontFamily)
                           .fontFamilyName;
 
-                      return AnimatedAppFlowyTheme(
-                        data: brightness == Brightness.light
-                            ? themeBuilder.light(fontFamily: fontFamily)
-                            : themeBuilder.dark(fontFamily: fontFamily),
-                        child: MediaQuery(
-                          // use the 1.0 as the textScaleFactor to avoid the text size
-                          //  affected by the system setting.
-                          data: MediaQuery.of(context).copyWith(
-                            textScaler:
-                                TextScaler.linear(state.textScaleFactor),
-                          ),
-                          child: overlayManagerBuilder(
-                            context,
-                            !UniversalPlatform.isMobile &&
-                                    FeatureFlag.search.isOn
-                                ? CommandPalette(
-                                    notifier: _commandPaletteNotifier,
-                                    child: child,
-                                  )
-                                : child,
+                      // Zenda: status bar icons readable on the page colour
+                      return AnnotatedRegion<SystemUiOverlayStyle>(
+                        value: ZColors.overlay,
+                        child: AnimatedAppFlowyTheme(
+                          data: brightness == Brightness.light
+                              ? themeBuilder.light(fontFamily: fontFamily)
+                              : themeBuilder.dark(fontFamily: fontFamily),
+                          child: MediaQuery(
+                            // use the 1.0 as the textScaleFactor to avoid the text size
+                            //  affected by the system setting.
+                            data: MediaQuery.of(context).copyWith(
+                              textScaler:
+                                  TextScaler.linear(state.textScaleFactor),
+                            ),
+                            child: overlayManagerBuilder(
+                              context,
+                              !UniversalPlatform.isMobile &&
+                                      FeatureFlag.search.isOn
+                                  ? CommandPalette(
+                                      notifier: _commandPaletteNotifier,
+                                      child: child,
+                                    )
+                                  : child,
+                            ),
                           ),
                         ),
                       );

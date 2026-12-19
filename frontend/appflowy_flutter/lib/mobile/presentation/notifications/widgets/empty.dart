@@ -36,7 +36,7 @@ class EmptyNotification extends StatelessWidget {
     // Zenda: reminders only.
     if (type == NotificationTabType.inbox) {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 36),
+        padding: EdgeInsets.symmetric(horizontal: 36),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

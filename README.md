@@ -1,8 +1,9 @@
 # Zenda
 
-Zenda is a fully offline note app for Android by Joycros.
+Zenda is a fully offline note app for Android by ArasWorks.
 
-- Package: `com.joycros.zenda`
+- Package: `com.arasworks.zenda`
+- Source: https://github.com/mericate/Zenda-II
 - Android only, no account, no cloud, no AI, no internet permission.
 - Several local workspaces (tap the workspace name at the top of the home page).
 
@@ -19,6 +20,8 @@ Main changes from AppFlowy:
 - App name, package name, icon and signing key changed to Zenda.
 - Sign-in, AppFlowy Cloud, sync, AI features, update checks, publishing and
   sharing links removed; the release APK has no network permission.
+- New design (dark and light theme), Turkish translation, per-workspace
+  trash and an English sample workspace.
 - The home page shows the workspace name instead of the user avatar; local
   workspaces can be created, renamed, deleted and switched.
 - iOS, macOS, Linux, Windows and web builds removed.

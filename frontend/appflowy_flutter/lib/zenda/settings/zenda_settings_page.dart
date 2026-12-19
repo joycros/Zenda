@@ -226,7 +226,7 @@ class ZendaSettingsPage extends StatelessWidget {
                         children: [
                           Expanded(child: Text(e.value, style: zText(16.5))),
                           if (e.key == current)
-                            const Icon(
+                            Icon(
                               ZIcons.check,
                               size: 22,
                               color: ZColors.text,
@@ -270,9 +270,15 @@ class _AboutPage extends StatelessWidget {
               chevron: false,
             ),
             ZRow(
+              icon: ZIcons.user,
+              title: zt('about.developer'),
+              value: 'ArasWorks',
+              chevron: false,
+            ),
+            ZRow(
               icon: ZIcons.code,
               title: zt('about.source'),
-              subtitle: 'github.com/joycros/zenda',
+              subtitle: 'github.com/mericate/Zenda-II',
               chevron: false,
             ),
           ],

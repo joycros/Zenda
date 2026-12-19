@@ -10,6 +10,7 @@ import 'package:appflowy/startup/entry_point.dart';
 import 'package:appflowy/startup/startup.dart';
 import 'package:appflowy/workspace/application/settings/application_data_storage.dart';
 import 'package:appflowy/workspace/application/view/view_service.dart';
+import 'package:appflowy/zenda/zenda_style.dart';
 import 'package:appflowy/plugins/document/application/document_service.dart';
 import 'package:appflowy_backend/dispatch/dispatch.dart';
 import 'package:appflowy_backend/protobuf/flowy-user/protobuf.dart';
@@ -125,4 +126,17 @@ Future<String?> findNoteText() async {
     }
   }
   return null;
+}
+
+/// The round "…" button of the home header sits at the right edge, whatever
+/// the length of the workspace name.
+void expectMoreButtonAtRightEdge(WidgetTester tester) {
+  final view = tester.view;
+  final width = view.physicalSize.width / view.devicePixelRatio;
+  final rect = tester.getRect(find.byKey(const ValueKey('zenda_home_more')));
+  expect(
+    width - rect.right,
+    closeTo(ZSizes.hPad, 2),
+    reason: '"…" button is not at the right edge',
+  );
 }

@@ -8,9 +8,6 @@ import 'package:flutter/material.dart';
 
 class MobileAppearance extends BaseAppearance {
   static const _primaryColor = Color(0xFF00BCF0); //primary 100
-  static const _onBackgroundColor = Color(0xff2F3030); // text/title color
-  static const _onSurfaceColor = Color(0xff676666); // text/body color
-  static const _onSecondaryColor = Color(0xFFC5C7CB); // text/body2 color
   static const _hintColorInDarkMode = Color(0xff626262); // hint color
 
   @override
@@ -36,23 +33,21 @@ class MobileAppearance extends BaseAppearance {
     final colorTheme = isLight
         ? ColorScheme(
             brightness: brightness,
-            primary: _primaryColor,
+            // Zenda: black, white and grey only (light version).
+            primary: const Color(0xFF111111),
             onPrimary: Colors.white,
-            // group card header background color
-            primaryContainer: const Color(0xffF1F1F4), // primary 20
-            // group card & property edit background color
-            secondary: const Color(0xfff7f8fc), // shade 10
-            onSecondary: _onSecondaryColor,
-            // hidden group title & card text color
-            tertiary: const Color(0xff858585), // for light text
-            error: const Color(0xffFB006D),
-            onError: const Color(0xffFB006D),
-            outline: const Color(0xffe3e3e3),
-            outlineVariant: const Color(0xffCBD5E0).withValues(alpha: 0.24),
+            primaryContainer: const Color(0xFFF2F2F2),
+            secondary: const Color(0xFFF2F2F2),
+            onSecondary: const Color(0xFF111111),
+            tertiary: const Color(0xFF6B6B6B),
+            error: const Color(0xFFE03E3E),
+            onError: const Color(0xFFE03E3E),
+            outline: const Color(0xFFE2E2E2),
+            outlineVariant: const Color(0xFFE2E2E2),
             //Snack bar
             surface: Colors.white,
-            onSurface: _onSurfaceColor, // text/body color
-            surfaceContainerHighest: theme.sidebarBg,
+            onSurface: const Color(0xFF111111), // text/body color
+            surfaceContainerHighest: const Color(0xFFF2F2F2),
           )
         : ColorScheme(
             brightness: brightness,
@@ -71,8 +66,8 @@ class MobileAppearance extends BaseAppearance {
             onSurface: const Color(0xffE6E6E6), // text/body color
             surfaceContainerHighest: const Color(0xFF1C1C1C),
           );
-    final hintColor = isLight ? const Color(0x991F2329) : _hintColorInDarkMode;
-    final onBackground = isLight ? _onBackgroundColor : Colors.white;
+    final hintColor = isLight ? const Color(0x99111111) : _hintColorInDarkMode;
+    final onBackground = isLight ? const Color(0xFF111111) : Colors.white;
     final background = isLight ? Colors.white : const Color(0xFF111111);
 
     return ThemeData(
@@ -263,7 +258,8 @@ class MobileAppearance extends BaseAppearance {
             fontSize: FontSizes.s11,
             color: theme.shader3,
           ),
-          calloutBGColor: isLight ? theme.hoverBG3 : const Color(0xFF1C1C1C),
+          calloutBGColor:
+              isLight ? const Color(0xFFF2F2F2) : const Color(0xFF1C1C1C),
           tableCellBGColor: theme.surface,
           caption: fontStyle.copyWith(
             fontSize: FontSizes.s11,

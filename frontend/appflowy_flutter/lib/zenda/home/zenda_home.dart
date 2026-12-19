@@ -240,32 +240,38 @@ class _HomeHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(ZSizes.hPad, 18, ZSizes.hPad, 0),
       child: Row(
         children: [
-          Flexible(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => showZWorkspaceSwitcher(context),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: Text(
-                      name,
-                      key: const ValueKey('zenda_workspace_name'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: zText(29, weight: FontWeight.w700),
+          // The name takes the free width, so the "…" button always sits at
+          // the right edge; a long name is shortened with "…" and the arrow
+          // stays right after the text.
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showZWorkspaceSwitcher(context),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        name,
+                        key: const ValueKey('zenda_workspace_name'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: zText(24, weight: FontWeight.w700),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  const Padding(
-                    padding: EdgeInsets.only(top: 4),
-                    child: Icon(
-                      ZIcons.chevronDown,
-                      size: 22,
-                      color: ZColors.textSecondary,
+                    const SizedBox(width: 6),
+                    Padding(
+                      padding: EdgeInsets.only(top: 4),
+                      child: Icon(
+                        ZIcons.chevronDown,
+                        size: 20,
+                        color: ZColors.textSecondary,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -579,7 +585,7 @@ class _FavoritesSection extends StatelessWidget {
             children: favorites
                 .map(
                   (f) => ZRow(
-                    leading: const Icon(
+                    leading: Icon(
                       ZIcons.star,
                       size: 20,
                       color: ZColors.text,

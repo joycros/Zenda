@@ -3,20 +3,126 @@ import 'package:appflowy/zenda/zenda_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons_300.dart';
 
-/// Zenda colours, sizes and shared widgets (v1.0.1 design).
+/// Zenda colours, sizes and shared widgets.
+///
+/// The colours follow the app's theme (Settings > Tema: dark, light or
+/// system). [ZColors.update] is called from the app's root builder with the
+/// theme's brightness before any screen builds.
+class ZPalette {
+  const ZPalette({
+    required this.brightness,
+    required this.bg,
+    required this.card,
+    required this.box,
+    required this.divider,
+    required this.text,
+    required this.textSecondary,
+    required this.textMuted,
+    required this.red,
+    required this.pill,
+    required this.bar,
+    required this.sheet,
+    required this.sheetCard,
+    required this.sheetDivider,
+    required this.handle,
+    required this.onText,
+  });
+
+  final Brightness brightness;
+  final Color bg;
+  final Color card;
+  final Color box;
+  final Color divider;
+  final Color text;
+  final Color textSecondary;
+  final Color textMuted;
+  final Color red;
+  final Color pill;
+  final Color bar;
+  final Color sheet;
+  final Color sheetCard;
+  final Color sheetDivider;
+  final Color handle;
+
+  /// Colour on top of a [text]-coloured fill (e.g. a white switch knob).
+  final Color onText;
+
+  static const dark = ZPalette(
+    brightness: Brightness.dark,
+    bg: Color(0xFF111111),
+    card: Color(0xFF1C1C1C),
+    box: Color(0xFF282828),
+    divider: Color(0xFF2C2C2C),
+    text: Color(0xFFFFFFFF),
+    textSecondary: Color(0xFF9A9A9A),
+    textMuted: Color(0xFF6E6E6E),
+    red: Color.fromRGBO(235, 87, 87, 1),
+    pill: Color(0xFF3A3A3A),
+    bar: Color(0xE6161616),
+    sheet: Color(0xFF1C1C1C),
+    sheetCard: Color(0xFF262626),
+    sheetDivider: Color(0xFF333333),
+    handle: Color(0xFF4A4A4A),
+    onText: Color(0xFF111111),
+  );
+
+  static const light = ZPalette(
+    brightness: Brightness.light,
+    bg: Color(0xFFFFFFFF),
+    card: Color(0xFFF2F2F2),
+    box: Color(0xFFE4E4E4),
+    divider: Color(0xFFE2E2E2),
+    text: Color(0xFF111111),
+    textSecondary: Color(0xFF6B6B6B),
+    textMuted: Color(0xFF9A9A9A),
+    red: Color(0xFFE03E3E),
+    pill: Color(0xFFE2E2E2),
+    bar: Color(0xEBF7F7F7),
+    sheet: Color(0xFFF2F2F2),
+    sheetCard: Color(0xFFFFFFFF),
+    sheetDivider: Color(0xFFE6E6E6),
+    handle: Color(0xFFC8C8C8),
+    onText: Color(0xFFFFFFFF),
+  );
+}
+
 class ZColors {
   const ZColors._();
 
-  static const bg = Color(0xFF111111);
-  static const card = Color(0xFF1C1C1C);
-  static const box = Color(0xFF282828);
-  static const divider = Color(0xFF2C2C2C);
-  static const text = Color(0xFFFFFFFF);
-  static const textSecondary = Color(0xFF9A9A9A);
-  static const textMuted = Color(0xFF6E6E6E);
-  static const red = Color.fromRGBO(235, 87, 87, 1);
-  static const pill = Color(0xFF3A3A3A);
-  static const bar = Color(0xE6161616);
+  static ZPalette _p = ZPalette.dark;
+
+  static ZPalette get palette => _p;
+  static bool get isDark => _p.brightness == Brightness.dark;
+
+  /// Picks the palette for [brightness]. Returns true when it changed.
+  static bool update(Brightness brightness) {
+    final next =
+        brightness == Brightness.dark ? ZPalette.dark : ZPalette.light;
+    if (identical(next, _p)) return false;
+    _p = next;
+    return true;
+  }
+
+  static Color get bg => _p.bg;
+  static Color get card => _p.card;
+  static Color get box => _p.box;
+  static Color get divider => _p.divider;
+  static Color get text => _p.text;
+  static Color get textSecondary => _p.textSecondary;
+  static Color get textMuted => _p.textMuted;
+  static Color get red => _p.red;
+  static Color get pill => _p.pill;
+  static Color get bar => _p.bar;
+  static Color get onText => _p.onText;
+
+  /// Status bar and navigation bar icons that are readable on [bg].
+  static SystemUiOverlayStyle get overlay => isDark
+      ? SystemUiOverlayStyle.light.copyWith(
+          systemNavigationBarColor: Colors.transparent,
+        )
+      : SystemUiOverlayStyle.dark.copyWith(
+          systemNavigationBarColor: Colors.transparent,
+        );
 }
 
 class ZSizes {
@@ -35,14 +141,14 @@ typedef ZIcons = LucideIcons300;
 TextStyle zText(
   double size, {
   FontWeight weight = FontWeight.w400,
-  Color color = ZColors.text,
+  Color? color,
   double? height,
 }) =>
     TextStyle(
       fontFamily: kZendaFont,
       fontSize: size,
       fontWeight: weight,
-      color: color,
+      color: color ?? ZColors.text,
       height: height,
       letterSpacing: size >= 24 ? -0.4 : 0,
     );
@@ -119,9 +225,9 @@ class ZRoundButton extends StatelessWidget {
     zWatchLocale(context);
     final child = Material(
       color: ZColors.box,
-      shape: const CircleBorder(),
+      shape: CircleBorder(),
       child: InkWell(
-        customBorder: const CircleBorder(),
+        customBorder: CircleBorder(),
         onTap: enabled ? onTap : null,
         child: SizedBox(
           width: size,
@@ -148,13 +254,13 @@ class ZIconBox extends StatelessWidget {
     this.icon,
     this.letter,
     this.size = ZSizes.iconBox,
-    this.iconColor = ZColors.text,
+    this.iconColor,
   });
 
   final IconData? icon;
   final String? letter;
   final double size;
-  final Color iconColor;
+  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -168,7 +274,7 @@ class ZIconBox extends StatelessWidget {
         borderRadius: BorderRadius.circular(size * 0.27),
       ),
       child: icon != null
-          ? Icon(icon, size: size * 0.6, color: iconColor)
+          ? Icon(icon, size: size * 0.6, color: iconColor ?? ZColors.text)
           : Text(
               (letter ?? '').isEmpty ? '?' : letter!,
               style: zText(size * 0.5, weight: FontWeight.w700),
@@ -200,7 +306,7 @@ class ZCard extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(left: dividerIndent),
             child:
-                const Divider(height: 1, thickness: 1, color: ZColors.divider),
+                Divider(height: 1, thickness: 1, color: ZColors.divider),
           ),
         );
       }
@@ -314,7 +420,7 @@ class ZRow extends StatelessWidget {
               ],
               if (chevron && !destructive) ...[
                 const SizedBox(width: 6),
-                const Icon(
+                Icon(
                   ZIcons.chevronRight,
                   size: 18,
                   color: ZColors.textSecondary,
@@ -369,7 +475,7 @@ class ZPage extends StatelessWidget {
   Widget build(BuildContext context) {
     zWatchLocale(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: ZColors.overlay,
       child: Scaffold(
         backgroundColor: ZColors.bg,
         body: SafeArea(
@@ -421,7 +527,7 @@ Future<T?> showZSheet<T>(
     useSafeArea: true,
     useRootNavigator: true,
     backgroundColor: ZColors.bg,
-    barrierColor: Colors.black54,
+    barrierColor: ZColors.isDark ? Colors.black54 : Colors.black26,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
@@ -654,9 +760,9 @@ Future<String?> showZTextInput(
 class ZSheetColors {
   const ZSheetColors._();
 
-  static const sheet = ZColors.card;
-  static const card = Color(0xFF262626);
-  static const divider = Color(0xFF333333);
+  static Color get sheet => ZColors.palette.sheet;
+  static Color get card => ZColors.palette.sheetCard;
+  static Color get divider => ZColors.palette.sheetDivider;
 }
 
 /// Bottom sheet with a drag handle, background #1C1C1C. [builder] returns
@@ -672,7 +778,7 @@ Future<T?> showZMenuSheet<T>(
     useSafeArea: true,
     useRootNavigator: true,
     backgroundColor: ZSheetColors.sheet,
-    barrierColor: Colors.black54,
+    barrierColor: ZColors.isDark ? Colors.black54 : Colors.black26,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
     ),
@@ -690,7 +796,7 @@ Future<T?> showZMenuSheet<T>(
               width: 44,
               height: 5,
               decoration: BoxDecoration(
-                color: const Color(0xFF4A4A4A),
+                color: ZColors.palette.handle,
                 borderRadius: BorderRadius.circular(3),
               ),
             ),
@@ -724,7 +830,7 @@ class ZMenuCard extends StatelessWidget {
         items.add(
           Padding(
             padding: EdgeInsets.only(left: dividerIndent),
-            child: const Divider(
+            child: Divider(
               height: 1,
               thickness: 1,
               color: ZSheetColors.divider,

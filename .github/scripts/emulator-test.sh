@@ -3,7 +3,7 @@
 # Android emulator runner, from the repository root).
 #   $1 = x86_64 release APK (debug-key signed)   $2 = output folder
 set -u -o pipefail
-APK="$1"; OUT="$2"; PKG=com.joycros.zenda
+APK="$1"; OUT="$2"; PKG=com.arasworks.zenda
 mkdir -p "$OUT"
 FAIL=0
 fail() { echo "❌ $*" | tee -a "$OUT/result.txt"; FAIL=1; }

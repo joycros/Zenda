@@ -9,6 +9,7 @@ import 'package:appflowy/util/color_to_hex_string.dart';
 import 'package:appflowy/workspace/application/appearance_defaults.dart';
 import 'package:appflowy/workspace/application/settings/appearance/base_appearance.dart';
 import 'package:appflowy/workspace/presentation/widgets/dialogs.dart';
+import 'package:appflowy/zenda/zenda_rebuild.dart';
 import 'package:appflowy_backend/log.dart';
 import 'package:appflowy_backend/protobuf/flowy-user/date_time.pbenum.dart';
 import 'package:appflowy_backend/protobuf/flowy-user/user_setting.pb.dart';
@@ -232,18 +233,12 @@ class AppearanceSettingsCubit extends Cubit<AppearanceSettingsState> {
   /// Zenda: many texts are read without a BuildContext (`'key'.tr()`), so
   /// widgets that don't depend on the locale would keep the old language
   /// until they happen to rebuild. Once the app has switched its locale,
-  /// mark every widget for rebuild (state is kept, nothing is recreated).
+  /// mark every widget for rebuild.
   Future<void> _rebuildAllAfterLocaleChange() async {
     // first frame: the app takes the new locale and loads its texts
     await WidgetsBinding.instance.endOfFrame;
     await Future<void>.delayed(const Duration(milliseconds: 50));
-    await WidgetsBinding.instance.endOfFrame;
-    void rebuild(Element element) {
-      element.markNeedsBuild();
-      element.visitChildren(rebuild);
-    }
-
-    WidgetsBinding.instance.rootElement?.visitChildren(rebuild);
+    zRebuildAllWidgets();
   }
 
   // Saves the menus current visibility

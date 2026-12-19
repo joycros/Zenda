@@ -59,7 +59,7 @@ class _MobileHomeScreenState extends State<MobileHomeScreen> {
       future: _load,
       builder: (context, snapshots) {
         if (!snapshots.hasData) {
-          return const ColoredBox(
+          return ColoredBox(
             color: ZColors.bg,
             child: SizedBox.expand(),
           );

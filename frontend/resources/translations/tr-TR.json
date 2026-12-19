@@ -3571,7 +3571,8 @@
       "version": "Sürüm",
       "license": "Lisans",
       "source": "Kaynak kodu",
-      "legal": "Zenda, AppFlowy tabanlıdır. © AppFlowy ve katkıda bulunanlar. AGPL-3.0 lisansı ile dağıtılır.",
+      "developer": "Geliştirici",
+      "legal": "Zenda © 2026 ArasWorks. Zenda, AppFlowy tabanlıdır. © AppFlowy ve katkıda bulunanlar. AGPL-3.0 lisansı ile dağıtılır.",
       "text": "Zenda, açık kaynaklı AppFlowy üzerine kurulmuş, tamamen çevrimdışı çalışan bir not uygulamasıdır. Notların yalnızca bu cihazda saklanır."
     },
     "trash": {

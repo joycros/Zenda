@@ -4,18 +4,18 @@ import 'package:flutter/material.dart';
 
 class ToolbarColorExtension extends ThemeExtension<ToolbarColorExtension> {
   factory ToolbarColorExtension.light() => const ToolbarColorExtension(
-        toolbarBackgroundColor: Color(0xFFFFFFFF),
-        toolbarItemIconColor: Color(0xFF1F2329),
-        toolbarItemIconDisabledColor: Color(0xFF999BA0),
-        toolbarItemIconSelectedColor: Color(0x1F232914),
-        toolbarItemSelectedBackgroundColor: Color(0xFFF2F2F2),
-        toolbarMenuBackgroundColor: Color(0xFFFFFFFF),
-        toolbarMenuItemBackgroundColor: Color(0xFFF2F2F7),
-        toolbarMenuItemSelectedBackgroundColor: Color(0xFF00BCF0),
-        toolbarMenuIconColor: Color(0xFF1F2329),
-        toolbarMenuIconDisabledColor: Color(0xFF999BA0),
+        toolbarBackgroundColor: Color(0xFFF2F2F2),
+        toolbarItemIconColor: Color(0xFF111111),
+        toolbarItemIconDisabledColor: Color(0xFFB0B0B0),
+        toolbarItemIconSelectedColor: Color(0xFF111111),
+        toolbarItemSelectedBackgroundColor: Color(0xFFE2E2E2),
+        toolbarMenuBackgroundColor: Color(0xFFF2F2F2),
+        toolbarMenuItemBackgroundColor: Color(0xFFFFFFFF),
+        toolbarMenuItemSelectedBackgroundColor: Color(0xFF111111),
+        toolbarMenuIconColor: Color(0xFF111111),
+        toolbarMenuIconDisabledColor: Color(0xFFB0B0B0),
         toolbarMenuIconSelectedColor: Color(0xFFFFFFFF),
-        toolbarShadowColor: Color(0x2D000000),
+        toolbarShadowColor: Color(0x1F000000),
       );
 
   factory ToolbarColorExtension.dark() => const ToolbarColorExtension(

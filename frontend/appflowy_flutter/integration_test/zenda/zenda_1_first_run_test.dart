@@ -50,6 +50,7 @@ void main() {
     expect(find.text('Ana sayfa'), findsOneWidget);
     expect(find.text('Recently opened'), findsNothing);
     expect(find.text('Home'), findsNothing);
+    expectMoreButtonAtRightEdge(tester);
     await shot(tester, '12-ana-sayfa');
 
     // 4. New note from the bottom bar, title and text.
@@ -148,6 +149,7 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 2));
     expect(find.text('Courses'), findsOneWidget);
     expect(find.text('Physical Constants'), findsWidgets);
+    expectMoreButtonAtRightEdge(tester);
     await shot(tester, '20-fizik-alani');
 
     // 8. Back to the first workspace; the note is there.

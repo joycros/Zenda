@@ -3,7 +3,7 @@ description: Zenda - a fully offline note app for Android, based on AppFlowy
   (AGPL-3.0).
 publish_to: "none"
 
-version: 1.0.1+2
+version: 1.0.2+3
 
 environment:
   flutter: ">=3.27.4"

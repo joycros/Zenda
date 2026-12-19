@@ -121,7 +121,11 @@ Future<void> showZWorkspaceSwitcher(BuildContext context) {
                           );
                         }
                       },
-                      onMore: () => showZWorkspaceMenu(context, bloc, w),
+                      onMore: () {
+                        // the menu replaces the list (calisma-alani-menusu)
+                        Navigator.of(sheetContext).pop();
+                        showZWorkspaceMenu(context, bloc, w);
+                      },
                     ),
                   )
                   .toList(),

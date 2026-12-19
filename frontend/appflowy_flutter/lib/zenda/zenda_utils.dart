@@ -13,7 +13,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 String zt(String key, {List<String>? args}) => 'zenda.$key'.tr(args: args);
 
 /// Makes a widget rebuild when the app language changes.
-void zWatchLocale(BuildContext context) => EasyLocalization.of(context);
+void zWatchLocale(BuildContext context) {
+  EasyLocalization.of(context);
+  // rebuilt again once the new translations have been loaded
+  Localizations.maybeLocaleOf(context);
+}
 
 /// Zenda plural translation ("1 page", "2 pages").
 String zPlural(String key, num value) => 'zenda.$key'.plural(value);

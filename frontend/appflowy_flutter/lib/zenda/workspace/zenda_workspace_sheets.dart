@@ -100,7 +100,9 @@ Future<void> showZWorkspaceSwitcher(BuildContext context) {
       BlocProvider.value(
         value: bloc,
         child: BlocBuilder<UserWorkspaceBloc, UserWorkspaceState>(
-          builder: (context, state) {
+          // keep using the outer context: this sheet closes before the
+          // workspace menu opens
+          builder: (_, state) {
             final current = state.currentWorkspace?.workspaceId;
             return ZMenuCard(
               dividerIndent: 68,

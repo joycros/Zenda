@@ -176,10 +176,16 @@ class CommandPaletteBloc
     Emitter<CommandPaletteState> emit,
   ) {
     state.searchResponseStream?.dispose();
+    // Zenda: a new search starts empty, so results of the previous words
+    // don't stay on screen when the new words find nothing.
     emit(
       state.copyWith(
         searchId: event.stream.searchId,
         searchResponseStream: event.stream,
+        serverResponseItems: [],
+        localResponseItems: [],
+        combinedResponseItems: {},
+        resultSummaries: [],
       ),
     );
 

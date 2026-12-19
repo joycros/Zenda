@@ -49,7 +49,7 @@ class MultiSelectNotificationItem extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: selectedIds.contains(reminder.id)
                     ? ShapeDecoration(
-                        color: const Color(0x1900BCF0),
+                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),

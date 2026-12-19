@@ -315,11 +315,11 @@ class _CoverOptionButton extends StatelessWidget {
           duration: Durations.medium1,
           decoration: selected
               ? ShapeDecoration(
-                  color: const Color(0x141AC3F2),
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08),
                   shape: RoundedRectangleBorder(
-                    side: const BorderSide(
+                    side: BorderSide(
                       width: 1.50,
-                      color: Color(0xFF1AC3F2),
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                     borderRadius: BorderRadius.circular(12),
                   ),

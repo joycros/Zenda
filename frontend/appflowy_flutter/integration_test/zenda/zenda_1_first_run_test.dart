@@ -116,13 +116,21 @@ void main() {
       find.byKey(const ValueKey('zenda_search_field')),
       'Zenda',
     );
-    await tester.pumpAndSettle(const Duration(seconds: 3));
+    await tester.pumpUntilFound(
+      find.byKey(const ValueKey('zenda_search_results')),
+    );
+    await tester.pumpAndSettle(const Duration(seconds: 1));
     await shot(tester, '23-arama-sonuc');
     await tester.enterText(
       find.byKey(const ValueKey('zenda_search_field')),
       'qqqxyz',
     );
-    await tester.pumpAndSettle(const Duration(seconds: 3));
+    // the results of the previous words go away
+    await waitUntilGone(
+      tester,
+      find.byKey(const ValueKey('zenda_search_results')),
+    );
+    await tester.pumpAndSettle(const Duration(seconds: 2));
     await shot(tester, '24-arama-sonuc-yok');
     await tapKey(tester, 'zenda_search_back');
     await tester.pumpUntilFound(workspaceNameFinder);

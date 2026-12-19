@@ -10,6 +10,7 @@ import 'package:appflowy/workspace/application/settings/appearance/base_appearan
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flowy_infra/theme_extension.dart';
 import 'package:flowy_infra_ui/flowy_infra_ui.dart';
+import 'package:appflowy/zenda/zenda_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -119,11 +120,11 @@ class _OptionGroup<T> extends StatelessWidget {
           duration: Durations.medium1,
           decoration: selected
               ? ShapeDecoration(
-                  color: const Color(0x141AC3F2),
+                  color: ZColors.text.withValues(alpha: 0.08),
                   shape: RoundedRectangleBorder(
-                    side: const BorderSide(
+                    side: BorderSide(
                       width: 1.50,
-                      color: Color(0xFF1AC3F2),
+                      color: ZColors.text,
                     ),
                     borderRadius: BorderRadius.circular(12),
                   ),

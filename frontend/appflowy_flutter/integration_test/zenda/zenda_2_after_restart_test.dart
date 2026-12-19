@@ -8,6 +8,7 @@ import 'package:appflowy/zenda/export/zenda_export.dart';
 import 'package:appflowy/zenda/zenda_style.dart';
 import 'package:archive/archive.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -97,6 +98,14 @@ void main() {
     );
     expectMoreButtonAtRightEdge(tester);
     await shot(tester, '41-acik-ana-sayfa');
+    // no grey band behind the status bar in the light theme
+    final region = tester
+        .widgetList<AnnotatedRegion<SystemUiOverlayStyle>>(
+          find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
+        )
+        .first;
+    expect(region.value.statusBarColor, Colors.transparent);
+    expect(region.value.statusBarIconBrightness, Brightness.dark);
 
     await openWorkspaceMenu(tester);
     await shot(tester, '42-acik-calisma-alanlari');

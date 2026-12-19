@@ -116,11 +116,14 @@ class ZColors {
   static Color get onText => _p.onText;
 
   /// Status bar and navigation bar icons that are readable on [bg].
+  /// The status bar has no grey band (Android's default is a dark tint).
   static SystemUiOverlayStyle get overlay => isDark
       ? SystemUiOverlayStyle.light.copyWith(
+          statusBarColor: Colors.transparent,
           systemNavigationBarColor: Colors.transparent,
         )
       : SystemUiOverlayStyle.dark.copyWith(
+          statusBarColor: Colors.transparent,
           systemNavigationBarColor: Colors.transparent,
         );
 }

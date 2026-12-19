@@ -288,7 +288,7 @@ class _HomeHeader extends StatelessWidget {
               title: zt('home.settings'),
               onTap: () {
                 Navigator.of(sheetContext).pop();
-                Navigator.of(context).push(
+                Navigator.of(context, rootNavigator: true).push(
                   MaterialPageRoute(
                     builder: (_) => BlocProvider.value(
                       value: context.read<UserWorkspaceBloc>(),
@@ -304,7 +304,7 @@ class _HomeHeader extends StatelessWidget {
               title: zt('home.trash'),
               onTap: () async {
                 Navigator.of(sheetContext).pop();
-                await Navigator.of(context).push(
+                await Navigator.of(context, rootNavigator: true).push(
                   MaterialPageRoute(
                     builder: (_) =>
                         ZendaTrashPage(workspaceName: workspace?.name ?? ''),

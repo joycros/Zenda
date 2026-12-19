@@ -179,8 +179,18 @@ jobs:
             echo "::error::release build failed (exit $status)"
             exit "$status"
           fi
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          "$BT/apksigner" verify --print-certs build/app/outputs/flutter-apk/app-release.apk | grep -E "Signer #1 certificate (DN|SHA-256)"
+          APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1 || true)
+          echo "apksigner: ${APKSIGNER:-not found}"
+          if [ -n "$APKSIGNER" ]; then
+            # prints only the public certificate (name and fingerprint)
+            if "$APKSIGNER" verify --print-certs build/app/outputs/flutter-apk/app-release.apk > $RUNNER_TEMP/certs.txt 2>&1; then
+              grep -E "certificate (DN|SHA-256 digest)" $RUNNER_TEMP/certs.txt || cat $RUNNER_TEMP/certs.txt
+            else
+              cat $RUNNER_TEMP/certs.txt
+              echo "::error::the release APK signature does not verify"
+              exit 1
+            fi
+          fi
           if [ "$SIGNED" = 1 ]; then
             cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/out/Zenda_v${VERSION}.apk"
           else

@@ -193,12 +193,12 @@ jobs:
           path: ${{ runner.temp }}/shots
           retention-days: 14
 
-      # The release key is kept outside GitHub. CI hands the arm64 APK (signed
-      # with the debug key), the emulator screenshots and the test results to
-      # the "ci-out" branch; the APK is re-signed with the Zenda key outside
-      # CI and published by .github/workflows/release.yml.
+      # Only when started by hand (workflow_dispatch): hands the arm64 APK
+      # (debug-key signed), screenshots and test results to a temporary
+      # "ci-out" branch, so the APK can be signed with the Zenda key outside
+      # GitHub. Delete the branch afterwards.
       - name: Hand over APK and test results (branch ci-out)
-        if: always() && github.ref == 'refs/heads/main'
+        if: always() && github.event_name == 'workflow_dispatch'
         run: |
           mkdir -p $RUNNER_TEMP/handoff && cd $RUNNER_TEMP/handoff
           git init -q -b ci-out

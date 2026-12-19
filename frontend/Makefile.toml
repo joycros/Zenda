@@ -5,12 +5,9 @@ extend = [
   { path = "scripts/makefile/mobile.toml" },
   { path = "scripts/makefile/protobuf.toml" },
   { path = "scripts/makefile/tests.toml" },
-  { path = "scripts/makefile/docker.toml" },
   { path = "scripts/makefile/env.toml" },
   { path = "scripts/makefile/flutter.toml" },
   { path = "scripts/makefile/tool.toml" },
-  { path = "scripts/makefile/tauri.toml" },
-  { path = "scripts/makefile/web.toml" },
 ]
 
 [config]

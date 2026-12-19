@@ -3,10 +3,13 @@
 // These tests launch the real app (real data directory, not a temporary one),
 // so the second run can check that what the first run wrote survived an app
 // restart (force-stop between the two runs, see .github/scripts/emulator-test.sh).
+import 'dart:io';
+
 import 'package:appflowy/generated/locale_keys.g.dart';
 import 'package:appflowy/mobile/presentation/home/home.dart';
 import 'package:appflowy/startup/entry_point.dart';
 import 'package:appflowy/startup/startup.dart';
+import 'package:appflowy/workspace/application/settings/application_data_storage.dart';
 import 'package:appflowy/workspace/application/view/view_service.dart';
 import 'package:appflowy/plugins/document/application/document_service.dart';
 import 'package:appflowy_backend/dispatch/dispatch.dart';
@@ -14,6 +17,8 @@ import 'package:appflowy_backend/protobuf/flowy-user/protobuf.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 import '../shared/base.dart';
 
@@ -25,6 +30,12 @@ const kNoteBody = 'Kalici test 4821';
 final workspaceNameFinder = find.byKey(const ValueKey('zenda_workspace_name'));
 
 Future<void> launchZenda(WidgetTester tester) async {
+  // Use the same data folder as the release app (not a test sandbox), so the
+  // second run really reopens what the first run saved.
+  final support = await getApplicationSupportDirectory();
+  final dataDir = Directory(p.join(support.path, 'data'));
+  await dataDir.create(recursive: true);
+  MockApplicationDataStorage.initialPath = dataDir.path;
   await FlowyRunner.run(
     AppFlowyApplication(),
     IntegrationMode.integrationTest,

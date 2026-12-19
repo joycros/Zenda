@@ -2,7 +2,7 @@
 # Zenda emulator checks (run by .github/workflows/android.yml inside the
 # Android emulator runner, from the repository root).
 #   $1 = x86_64 release APK (debug-key signed)   $2 = output folder
-set -u
+set -u -o pipefail
 APK="$1"; OUT="$2"; PKG=com.joycros.zenda
 mkdir -p "$OUT"
 FAIL=0
@@ -46,7 +46,7 @@ if flutter test integration_test/zenda/zenda_1_first_run_test.dart -d "$DEVICE" 
 else
   fail "run 1 failed"
 fi
-grep -q "Some tests failed\|\[E\]" "$OUT/test-1.txt" && fail "run 1 reported failures"
+grep -qE "Test failed|Some tests failed|[1-9][0-9]* failed" "$OUT/test-1.txt" && fail "run 1 reported failures"
 adb shell am force-stop $PKG
 sleep 3
 if flutter test integration_test/zenda/zenda_2_after_restart_test.dart -d "$DEVICE" 2>&1 | tee "$OUT/test-2.txt"; then
@@ -54,7 +54,7 @@ if flutter test integration_test/zenda/zenda_2_after_restart_test.dart -d "$DEVI
 else
   fail "run 2 failed"
 fi
-grep -q "Some tests failed\|\[E\]" "$OUT/test-2.txt" && fail "run 2 reported failures"
+grep -qE "Test failed|Some tests failed|[1-9][0-9]* failed" "$OUT/test-2.txt" && fail "run 2 reported failures"
 cd - >/dev/null
 
 # 4. Back to the release build on top of the same data, screenshots.

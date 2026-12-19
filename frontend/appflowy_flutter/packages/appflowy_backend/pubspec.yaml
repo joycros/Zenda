@@ -39,12 +39,6 @@ flutter:
       android:
         package: com.plugin.appflowy_backend
         pluginClass: AppFlowyBackendPlugin
-      ios:
-        pluginClass: AppFlowyBackendPlugin
-      macos:
-        pluginClass: AppFlowyBackendPlugin
-      windows:
-        pluginClass: AppFlowyBackendPlugin
 
   # To add assets to your plugin package, add an assets section, like this:
   # assets:

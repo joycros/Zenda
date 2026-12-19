@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 bool _retriedLocalSignUp = false;
+Future<void>? _registerOnce;
 
 class SplashScreen extends StatelessWidget {
   /// Root Page of the app.
@@ -27,7 +28,9 @@ class SplashScreen extends StatelessWidget {
     // straight to the notes.
     if (isAnon || isLocalAuthEnabled) {
       return FutureBuilder<void>(
-        future: _registerIfNeeded(),
+        // Run the local sign-up only once, even if this widget is rebuilt;
+        // two parallel sign-ups would create two different local users.
+        future: _registerOnce ??= _registerIfNeeded(),
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
             return const SizedBox.shrink();

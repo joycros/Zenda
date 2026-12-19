@@ -204,7 +204,7 @@ final physicsSeed = <ZSeedSpace>[
                 ['Boltzmann constant', 'k_B', '1.381 × 10⁻²³ J/K'],
                 ['Avogadro number', 'N_A', '6.022 × 10²³ 1/mol'],
                 ['Vacuum permittivity', 'ε₀', '8.854 × 10⁻¹² F/m'],
-              ], ratios: [0.37, 0.19, 0.44]),
+              ], ratios: [0.35, 0.23, 0.42]),
               _callout('g = 9.81 m/s² near the surface of the Earth.'),
             ]),
   ]),

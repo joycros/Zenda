@@ -168,12 +168,22 @@ Future<void> expectSeedBlocksIntact(WidgetTester tester) async {
     if (doc == null) continue;
     for (final block in doc.blocks.values) {
       if (_textBlockTypes.contains(block.ty)) {
+        // the text is either in the block's data or in a separate text
+        // entry (externalId); a block saved as "{}" has neither
         expect(
-          block.data.contains('delta'),
+          block.data.contains('delta') || block.externalId.isNotEmpty,
           isTrue,
           reason: '${block.ty} in "${page.name}" was saved without its text',
         );
         checked++;
+      }
+      if (block.ty == 'callout') {
+        // v1.0.1 saved sample callouts as "{}" (parse error on screen)
+        expect(
+          block.data.contains('icon_type'),
+          isTrue,
+          reason: 'callout in "${page.name}" was saved empty',
+        );
       }
       if (block.ty == 'simple_table') {
         final attrs = jsonDecode(block.data) as Map<String, dynamic>;

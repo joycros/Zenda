@@ -320,9 +320,10 @@ class EditorStyleCustomizer {
   }
 
   TextStyle baseTextStyle(String? fontFamily, {FontWeight? fontWeight}) {
-    if (fontFamily == null) {
-      return TextStyle(fontWeight: fontWeight);
-    } else if (fontFamily == defaultFontFamily) {
+    if (fontFamily == null || fontFamily == defaultFontFamily) {
+      // Zenda: the bundled Inter font is the default font.
+      return TextStyle(fontFamily: 'Inter', fontWeight: fontWeight);
+    } else if (['Inter', 'Poppins'].contains(fontFamily)) {
       return TextStyle(fontFamily: fontFamily, fontWeight: fontWeight);
     }
 

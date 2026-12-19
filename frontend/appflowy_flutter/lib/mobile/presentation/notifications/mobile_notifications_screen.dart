@@ -5,11 +5,11 @@ import 'package:appflowy/startup/startup.dart';
 import 'package:appflowy/user/application/reminder/reminder_bloc.dart';
 import 'package:appflowy/workspace/presentation/notifications/widgets/notification_tab_bar.dart';
 import 'package:appflowy_editor/appflowy_editor.dart';
-import 'package:flowy_infra_ui/flowy_infra_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'widgets/tab_bar.dart';
+import 'package:appflowy/zenda/zenda_style.dart';
+import 'package:appflowy/zenda/zenda_utils.dart';
 
 final PropertyValueNotifier<List<String>> mSelectedNotificationIds =
     PropertyValueNotifier([]);
@@ -67,57 +67,70 @@ class _MobileNotificationsScreenV2State
   void _onRefresh() => getIt<ReminderBloc>().add(const ReminderEvent.refresh());
 }
 
-class MobileNotificationsTab extends StatefulWidget {
+/// Zenda: reminders only, one simple list (no mention tabs).
+class MobileNotificationsTab extends StatelessWidget {
   const MobileNotificationsTab({super.key});
-
-  @override
-  State<MobileNotificationsTab> createState() => _MobileNotificationsTabState();
-}
-
-class _MobileNotificationsTabState extends State<MobileNotificationsTab>
-    with SingleTickerProviderStateMixin {
-  late TabController tabController;
-
-  final tabs = [
-    NotificationTabType.inbox,
-    NotificationTabType.unread,
-    NotificationTabType.archive,
-  ];
-
-  @override
-  void initState() {
-    super.initState();
-    tabController = TabController(length: 3, vsync: this);
-  }
-
-  @override
-  void dispose() {
-    tabController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: ZColors.bg,
       body: SafeArea(
+        bottom: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const MobileNotificationPageHeader(),
-            MobileNotificationTabBar(
-              tabController: tabController,
-              tabs: tabs,
-            ),
-            const VSpace(12.0),
-            Expanded(
-              child: TabBarView(
-                controller: tabController,
-                children: tabs.map((e) => NotificationTab(tabType: e)).toList(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(ZSizes.hPad, 18, ZSizes.hPad, 10),
+              child: Row(
+                children: [
+                  Expanded(child: ZLargeTitle(zt('notifications.title'))),
+                  ZRoundButton(
+                    key: const ValueKey('zenda_notifications_more'),
+                    icon: ZIcons.ellipsis,
+                    size: 44,
+                    iconSize: 22,
+                    onTap: () => _showMenu(context),
+                  ),
+                ],
               ),
+            ),
+            const Expanded(
+              child: NotificationTab(tabType: NotificationTabType.inbox),
             ),
           ],
         ),
       ),
+    );
+  }
+
+  void _showMenu(BuildContext context) {
+    final bloc = getIt<ReminderBloc>();
+    showZMenuSheet(
+      context,
+      builder: (sheetContext) => [
+        ZSheetHeader(title: zt('notifications.title')),
+        ZMenuCard(
+          children: [
+            ZMenuRow(
+              icon: ZIcons.checkCheck,
+              title: zt('notifications.markAllRead'),
+              onTap: () {
+                Navigator.of(sheetContext).pop();
+                bloc.add(const ReminderEvent.markAllRead());
+              },
+            ),
+            ZMenuRow(
+              icon: ZIcons.archive,
+              title: zt('notifications.archiveAll'),
+              onTap: () {
+                Navigator.of(sheetContext).pop();
+                bloc.add(const ReminderEvent.archiveAll());
+              },
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

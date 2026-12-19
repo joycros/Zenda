@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:ui';
 
 import 'package:appflowy/generated/flowy_svgs.g.dart';
@@ -18,6 +17,7 @@ import 'package:flowy_infra_ui/flowy_infra_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:appflowy/zenda/zenda_style.dart';
 
 import 'home/mobile_home_page.dart';
 import 'search/mobile_search_page.dart';
@@ -187,19 +187,12 @@ class _NotificationNavigationBarItemIcon extends StatelessWidget {
             (reminder) => !reminder.isRead,
           );
           return SizedBox(
-            width: 40,
-            height: 40,
+            width: 30,
+            height: 30,
             child: Stack(
               children: [
-                Center(
-                  child: isActive
-                      ? const FlowySvg(
-                          FlowySvgs.m_home_active_notification_m,
-                          blendMode: null,
-                        )
-                      : const FlowySvg(
-                          FlowySvgs.m_home_notification_m,
-                        ),
+                const Center(
+                  child: Icon(ZIcons.bell, size: 23, color: ZColors.text),
                 ),
                 if (hasUnreads)
                   const Align(
@@ -222,48 +215,45 @@ class _HomePageNavigationBar extends StatelessWidget {
 
   final StatefulNavigationShell navigationShell;
 
+  // Zenda order: Ana sayfa, Ara, Bildirimler, Yeni.
+  static const _order = [
+    BottomNavigationBarItemType.home,
+    BottomNavigationBarItemType.search,
+    BottomNavigationBarItemType.notification,
+    BottomNavigationBarItemType.add,
+  ];
+
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    return ClipRect(
       child: BackdropFilter(
-        filter: ImageFilter.blur(
-          sigmaX: 3,
-          sigmaY: 3,
-        ),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            border: context.border,
-            color: context.backgroundColor,
-          ),
-          child: Theme(
-            data: _getThemeData(context),
-            child: BottomNavigationBar(
-              showSelectedLabels: false,
-              showUnselectedLabels: false,
-              enableFeedback: false,
-              type: BottomNavigationBarType.fixed,
-              elevation: 0,
-              items: _items,
-              backgroundColor: Colors.transparent,
-              currentIndex: navigationShell.currentIndex,
-              onTap: (int bottomBarIndex) => _onTap(context, bottomBarIndex),
+        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+        child: Container(
+          decoration: const BoxDecoration(
+            color: ZColors.bar,
+            border: Border(
+              top: BorderSide(color: ZColors.divider, width: 0.6),
             ),
+          ),
+          padding: EdgeInsets.only(top: 8, bottom: 8 + bottom),
+          child: Row(
+            children: _order
+                .map(
+                  (type) => Expanded(
+                    child: _ZendaNavItem(
+                      key: type.valueKey,
+                      type: type,
+                      selected: type != BottomNavigationBarItemType.add &&
+                          type.index == navigationShell.currentIndex,
+                      onTap: () => _onTap(context, type.index),
+                    ),
+                  ),
+                )
+                .toList(),
           ),
         ),
       ),
-    );
-  }
-
-  ThemeData _getThemeData(BuildContext context) {
-    if (Platform.isAndroid) {
-      return Theme.of(context);
-    }
-
-    // hide the splash effect for iOS
-    return Theme.of(context).copyWith(
-      splashFactory: NoSplash.splashFactory,
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
     );
   }
 
@@ -282,16 +272,87 @@ class _HomePageNavigationBar extends StatelessWidget {
       getIt<ReminderBloc>().add(const ReminderEvent.refresh());
     }
     bottomNavigationBarItemType.value = label;
-    // When navigating to a new branch, it's recommended to use the goBranch
-    // method, as doing so makes sure the last navigation state of the
-    // Navigator for the branch is restored.
     navigationShell.goBranch(
       bottomBarIndex,
-      // A common pattern when using bottom navigation bars is to support
-      // navigating to the initial location when tapping the item that is
-      // already active. This example demonstrates how to support this behavior,
-      // using the initialLocation parameter of goBranch.
       initialLocation: bottomBarIndex == navigationShell.currentIndex,
+    );
+  }
+}
+
+class _ZendaNavItem extends StatelessWidget {
+  const _ZendaNavItem({
+    super.key,
+    required this.type,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final BottomNavigationBarItemType type;
+  final bool selected;
+  final VoidCallback onTap;
+
+  String get _label => switch (type) {
+        BottomNavigationBarItemType.home => 'zenda.nav.home'.tr(),
+        BottomNavigationBarItemType.search => 'zenda.nav.search'.tr(),
+        BottomNavigationBarItemType.notification =>
+          'zenda.nav.notifications'.tr(),
+        BottomNavigationBarItemType.add => 'zenda.nav.new'.tr(),
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget icon = switch (type) {
+      BottomNavigationBarItemType.home =>
+        const Icon(ZIcons.panelBottom, size: 23, color: ZColors.text),
+      BottomNavigationBarItemType.search =>
+        const Icon(ZIcons.search, size: 23, color: ZColors.text),
+      BottomNavigationBarItemType.notification =>
+        const _NotificationNavigationBarItemIcon(),
+      BottomNavigationBarItemType.add => Container(
+          width: 23,
+          height: 23,
+          decoration: const BoxDecoration(
+            color: Color(0xFFE6E6E6),
+            shape: BoxShape.circle,
+          ),
+          child: const Icon(ZIcons.plus, size: 17, color: ZColors.bg),
+        ),
+    };
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: _label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              width: 60,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: selected ? ZColors.pill : Colors.transparent,
+                borderRadius: BorderRadius.circular(17),
+              ),
+              child: icon,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              _label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: zText(
+                12.5,
+                weight: selected ? FontWeight.w600 : FontWeight.w500,
+                color: selected ? ZColors.text : const Color(0xFFCFCFCF),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

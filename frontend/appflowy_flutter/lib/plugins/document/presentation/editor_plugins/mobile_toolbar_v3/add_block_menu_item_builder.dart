@@ -23,10 +23,23 @@ class AddBlockMenuItemBuilder {
   AddBlockMenuItemBuilder({
     required this.editorState,
     required this.selection,
+    this.onClose,
   });
 
   final EditorState editorState;
   final Selection selection;
+
+  /// Zenda: when the menu is shown in the keyboard's place there is no route
+  /// to pop; this closes the menu instead.
+  final VoidCallback? onClose;
+
+  void _closeMenu() {
+    if (onClose != null) {
+      onClose!();
+    } else {
+      AppGlobals.rootNavKey.currentContext?.pop(true);
+    }
+  }
 
   List<TypeOptionMenuItemValue<String>> buildTypeOptionMenuItemValues(
     BuildContext context,
@@ -243,7 +256,7 @@ class AddBlockMenuItemBuilder {
         text: LocaleKeys.editor_image.tr(),
         icon: FlowySvgs.m_add_block_image_s,
         onTap: (_, __) async {
-          AppGlobals.rootNavKey.currentContext?.pop(true);
+          _closeMenu();
           Future.delayed(const Duration(milliseconds: 400), () async {
             final imagePlaceholderKey = GlobalKey<ImagePlaceholderState>();
             await editorState.insertEmptyImageBlock(imagePlaceholderKey);
@@ -263,7 +276,7 @@ class AddBlockMenuItemBuilder {
         text: LocaleKeys.document_plugins_photoGallery_name.tr(),
         icon: FlowySvgs.m_add_block_photo_gallery_s,
         onTap: (_, __) async {
-          AppGlobals.rootNavKey.currentContext?.pop(true);
+          _closeMenu();
           Future.delayed(const Duration(milliseconds: 400), () async {
             final imagePlaceholderKey = GlobalKey<MultiImagePlaceholderState>();
             await editorState.insertEmptyMultiImageBlock(imagePlaceholderKey);
@@ -283,7 +296,7 @@ class AddBlockMenuItemBuilder {
         text: LocaleKeys.document_plugins_file_name.tr(),
         icon: FlowySvgs.media_s,
         onTap: (_, __) async {
-          AppGlobals.rootNavKey.currentContext?.pop(true);
+          _closeMenu();
           Future.delayed(const Duration(milliseconds: 400), () async {
             final fileGlobalKey = GlobalKey<FileBlockComponentState>();
             await editorState.insertEmptyFileBlock(fileGlobalKey);
@@ -311,7 +324,7 @@ class AddBlockMenuItemBuilder {
         text: LocaleKeys.editor_page.tr(),
         icon: FlowySvgs.icon_document_s,
         onTap: (_, __) async {
-          AppGlobals.rootNavKey.currentContext?.pop(true);
+          _closeMenu();
 
           final currentViewId = getIt<MenuSharedState>().latestOpenView?.id;
           final view = await showPageSelectorSheet(
@@ -342,7 +355,7 @@ class AddBlockMenuItemBuilder {
         text: LocaleKeys.editor_divider.tr(),
         icon: FlowySvgs.m_add_block_divider_s,
         onTap: (_, __) {
-          AppGlobals.rootNavKey.currentContext?.pop(true);
+          _closeMenu();
           Future.delayed(const Duration(milliseconds: 100), () {
             editorState.insertDivider(selection);
           });
@@ -390,7 +403,7 @@ class AddBlockMenuItemBuilder {
         text: LocaleKeys.editor_mathEquationShortForm.tr(),
         icon: FlowySvgs.m_add_block_formula_s,
         onTap: (_, __) {
-          AppGlobals.rootNavKey.currentContext?.pop(true);
+          _closeMenu();
           Future.delayed(const Duration(milliseconds: 100), () {
             editorState.insertMathEquation(selection);
           });
@@ -438,7 +451,7 @@ class AddBlockMenuItemBuilder {
   }
 
   Future<void> _insertBlock(Node node) async {
-    AppGlobals.rootNavKey.currentContext?.pop(true);
+    _closeMenu();
     Future.delayed(
       const Duration(milliseconds: 100),
       () async {

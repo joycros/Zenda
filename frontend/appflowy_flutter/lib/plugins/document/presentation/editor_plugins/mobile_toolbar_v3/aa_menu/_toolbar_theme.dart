@@ -19,17 +19,17 @@ class ToolbarColorExtension extends ThemeExtension<ToolbarColorExtension> {
       );
 
   factory ToolbarColorExtension.dark() => const ToolbarColorExtension(
-        toolbarBackgroundColor: Color(0xFF1F2329),
-        toolbarItemIconColor: Color(0xFFF3F3F8),
-        toolbarItemIconDisabledColor: Color(0xFF55565B),
-        toolbarItemIconSelectedColor: Color(0xFF00BCF0),
-        toolbarItemSelectedBackgroundColor: Color(0xFF3A3D43),
-        toolbarMenuBackgroundColor: Color(0xFF23262B),
-        toolbarMenuItemBackgroundColor: Color(0xFF2D3036),
-        toolbarMenuItemSelectedBackgroundColor: Color(0xFF00BCF0),
-        toolbarMenuIconColor: Color(0xFFF3F3F8),
-        toolbarMenuIconDisabledColor: Color(0xFF55565B),
-        toolbarMenuIconSelectedColor: Color(0xFF1F2329),
+        toolbarBackgroundColor: Color(0xFF1C1C1C),
+        toolbarItemIconColor: Color(0xFFFFFFFF),
+        toolbarItemIconDisabledColor: Color(0xFF555555),
+        toolbarItemIconSelectedColor: Color(0xFFFFFFFF),
+        toolbarItemSelectedBackgroundColor: Color(0xFF3A3A3A),
+        toolbarMenuBackgroundColor: Color(0xFF1C1C1C),
+        toolbarMenuItemBackgroundColor: Color(0xFF282828),
+        toolbarMenuItemSelectedBackgroundColor: Color(0xFFEDEDED),
+        toolbarMenuIconColor: Color(0xFFF3F3F3),
+        toolbarMenuIconDisabledColor: Color(0xFF555555),
+        toolbarMenuIconSelectedColor: Color(0xFF111111),
         toolbarShadowColor: Color.fromARGB(80, 112, 112, 112),
       );
 

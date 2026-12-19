@@ -17,6 +17,7 @@ import 'package:appflowy_ui/appflowy_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flowy_infra_ui/flowy_infra_ui.dart';
 import 'package:flutter/material.dart';
+import 'package:appflowy/zenda/zenda_utils.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 const _kNotificationIconHeight = 36.0;
@@ -231,7 +232,7 @@ class _NotificationContentState extends State<NotificationContent> {
           children: [
             /// TODO: need to be replaced after reminder support more types
             FlowyText.regular(
-              LocaleKeys.notificationHub_mentionedYou.tr(),
+              zt('notifications.reminder'),
               fontSize: 12,
               figmaLineHeight: 18,
               color: theme.textColorScheme.secondary,

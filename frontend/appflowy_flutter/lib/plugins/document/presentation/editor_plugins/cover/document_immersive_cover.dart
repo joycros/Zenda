@@ -4,7 +4,6 @@ import 'package:appflowy/generated/locale_keys.g.dart';
 import 'package:appflowy/mobile/application/page_style/document_page_style_bloc.dart';
 import 'package:appflowy/mobile/presentation/bottom_sheet/bottom_sheet.dart';
 import 'package:appflowy/plugins/document/application/prelude.dart';
-import 'package:appflowy/plugins/document/presentation/editor_plugins/base/build_context_extension.dart';
 import 'package:appflowy/plugins/document/presentation/editor_plugins/cover/document_immersive_cover_bloc.dart';
 import 'package:appflowy/plugins/document/presentation/editor_plugins/header/emoji_icon_widget.dart';
 import 'package:appflowy/plugins/document/presentation/editor_plugins/page_style/_page_style_icon_bloc.dart';
@@ -25,6 +24,8 @@ import 'package:flowy_infra/theme_extension.dart';
 import 'package:flowy_infra_ui/flowy_infra_ui.dart';
 import 'package:flowy_infra_ui/widget/ignore_parent_gesture.dart';
 import 'package:flutter/material.dart';
+import 'package:appflowy/zenda/note/zenda_note_widgets.dart';
+import 'package:appflowy/zenda/zenda_style.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../shared/icon_emoji_picker/flowy_icon_emoji_picker.dart';
@@ -94,7 +95,8 @@ class _DocumentImmersiveCoverState extends State<DocumentImmersiveCover> {
             if (state.cover.type == PageStyleCoverImageType.none) {
               return Padding(
                 padding: EdgeInsets.only(
-                  top: context.statusBarAndAppBarHeight + kDocumentTitlePadding,
+                  // Zenda note bar
+                  top: MediaQuery.paddingOf(context).top + kZNoteBarHeight + 10,
                 ),
                 child: iconAndTitle,
               );
@@ -128,15 +130,25 @@ class _DocumentImmersiveCoverState extends State<DocumentImmersiveCover> {
     DocumentImmersiveCoverState state,
   ) {
     final icon = state.icon;
+    final editorState = context.read<DocumentBloc>().state.editorState;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null && icon.isNotEmpty) ...[
-            _buildIcon(context, icon),
-            const HSpace(8.0),
-          ],
-          Expanded(child: _buildTitle(context, state)),
+          Row(
+            children: [
+              if (icon != null && icon.isNotEmpty) ...[
+                _buildIcon(context, icon),
+                const HSpace(8.0),
+              ],
+              Expanded(child: _buildTitle(context, state)),
+            ],
+          ),
+          // Zenda: "Düzenlendi 09:05 · 214 kelime"
+          if (editorState != null && widget.fixedTitle == null)
+            ZNoteMeta(editorState: editorState, view: widget.view),
         ],
       ),
     );
@@ -156,7 +168,7 @@ class _DocumentImmersiveCoverState extends State<DocumentImmersiveCover> {
     if (widget.fixedTitle != null) {
       return FlowyText(
         widget.fixedTitle!,
-        fontSize: 28.0,
+        fontSize: 30.0,
         fontWeight: FontWeight.w700,
         fontFamily: fontFamily,
         color:
@@ -181,7 +193,7 @@ class _DocumentImmersiveCoverState extends State<DocumentImmersiveCover> {
       keyboardType: TextInputType.text,
       textInputAction: TextInputAction.next,
       style: TextStyle(
-        fontSize: 28.0,
+        fontSize: 30.0,
         fontWeight: FontWeight.w700,
         fontFamily: fontFamily,
         color:

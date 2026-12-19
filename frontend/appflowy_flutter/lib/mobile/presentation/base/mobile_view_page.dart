@@ -31,6 +31,13 @@ import 'package:flowy_infra_ui/flowy_infra_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:appflowy/mobile/presentation/bottom_sheet/bottom_sheet.dart';
+import 'package:appflowy/plugins/document/presentation/editor_plugins/page_style/page_style_bottom_sheet.dart';
+import 'package:appflowy/zenda/home/zenda_home.dart';
+import 'package:appflowy/zenda/note/zenda_note_widgets.dart';
+import 'package:appflowy/zenda/note/zenda_page_menu.dart';
+import 'package:flowy_infra/theme_extension.dart';
 
 class MobileViewPage extends StatefulWidget {
   const MobileViewPage({
@@ -160,17 +167,8 @@ class _MobileViewPageState extends State<MobileViewPage> {
     final isDocument = view?.layout.isDocumentView ?? false;
     final title = _buildTitle(context, view);
     final actions = _buildAppBarActions(context, view);
-    final appBar = isDocument
-        ? MobileViewPageImmersiveAppBar(
-            preferredSize: Size(
-              double.infinity,
-              AppBarTheme.of(context).toolbarHeight ?? kToolbarHeight,
-            ),
-            title: title,
-            appBarOpacity: _appBarOpacity,
-            actions: actions,
-            view: view,
-          )
+    final PreferredSizeWidget appBar = isDocument && view != null
+        ? _buildZendaNoteBar(context, view)
         : FlowyAppBar(title: title, actions: actions);
     final body = isDocument
         ? Builder(
@@ -187,6 +185,56 @@ class _MobileViewPageState extends State<MobileViewPage> {
         padding: EdgeInsets.only(top: widget.bodyPaddingTop),
         child: body,
       ),
+    );
+  }
+
+  // Zenda note bar: back, space name, palette, undo, redo, "…".
+  PreferredSizeWidget _buildZendaNoteBar(BuildContext context, ViewPB view) {
+    final isLocked =
+        context.read<PageAccessLevelBloc?>()?.state.isLocked ?? false;
+    return ZendaNoteAppBar(
+      spaceName: zSpaceNameOf(view.id),
+      onBack: () => context.pop(),
+      onPalette: isLocked || widget.fixedTitle != null
+          ? null
+          : () {
+              EditorNotification.exitEditing().post();
+              showMobileBottomSheet(
+                context,
+                showDragHandle: true,
+                showDivider: false,
+                showDoneButton: true,
+                showHeader: true,
+                title: LocaleKeys.pageStyle_title.tr(),
+                backgroundColor: AFThemeExtension.of(context).background,
+                builder: (_) => MultiBlocProvider(
+                  providers: [
+                    BlocProvider.value(
+                      value: context.read<DocumentPageStyleBloc>(),
+                    ),
+                    BlocProvider.value(
+                      value: context.read<MobileViewPageBloc>(),
+                    ),
+                  ],
+                  child: PageStyleBottomSheet(
+                    view: context.read<ViewBloc>().state.view,
+                    tabs: widget.tabs,
+                  ),
+                ),
+              );
+            },
+      onMore: widget.showMoreButton
+          ? () {
+              EditorNotification.exitEditing().post();
+              showZPageMenu(
+                context,
+                view,
+                onDeleted: () {
+                  if (context.mounted) context.pop();
+                },
+              );
+            }
+          : null,
     );
   }
 

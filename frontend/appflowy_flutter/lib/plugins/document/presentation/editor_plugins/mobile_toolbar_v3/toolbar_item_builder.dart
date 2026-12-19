@@ -19,8 +19,6 @@ final _defaultToolbarItems = [
   underlineToolbarItem,
   strikethroughToolbarItem,
   colorToolbarItem,
-  undoToolbarItem,
-  redoToolbarItem,
 ];
 
 final _listToolbarItems = [
@@ -37,8 +35,6 @@ final _listToolbarItems = [
   strikethroughToolbarItem,
   colorToolbarItem,
   addAttachmentItem,
-  undoToolbarItem,
-  redoToolbarItem,
 ];
 
 final _textToolbarItems = [

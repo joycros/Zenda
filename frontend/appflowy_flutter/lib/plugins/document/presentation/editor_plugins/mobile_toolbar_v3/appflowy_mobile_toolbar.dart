@@ -248,16 +248,19 @@ class _MobileToolbarState extends State<_MobileToolbar>
     // toolbar
     //  - if the menu is shown, the toolbar will be pushed up by the height of the menu
     //  - otherwise, add a spacer to push the toolbar up when the keyboard is shown
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final dividerColor =
+        isDark ? const Color(0xFF2C2C2C) : const Color(0x7FEDEDED);
     return Column(
       children: [
-        const Divider(
+        Divider(
           height: 0.5,
-          color: Color(0x7FEDEDED),
+          color: dividerColor,
         ),
         _buildToolbar(context),
-        const Divider(
+        Divider(
           height: 0.5,
-          color: Color(0x7FEDEDED),
+          color: dividerColor,
         ),
         _buildMenuOrSpacer(context),
       ],
@@ -368,17 +371,31 @@ class _MobileToolbarState extends State<_MobileToolbar>
               },
             ),
           ),
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 13.0),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 13.0),
             child: VerticalDivider(
               width: 1.0,
               thickness: 1.0,
-              color: Color(0xFFD9D9D9),
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? const Color(0xFF555555)
+                  : const Color(0xFFD9D9D9),
             ),
           ),
           // close menu or close keyboard button
           CloseKeyboardOrMenuButton(
+            showMenuNotifier: showMenuNotifier,
             onPressed: () {
+              // Zenda: the circled X closes the open menu and brings the
+              // keyboard back.
+              if (showMenuNotifier.value) {
+                closeItemMenu();
+                _showKeyboard();
+                Debounce.debounce('canUpdateCachedKeyboardHeight',
+                    const Duration(milliseconds: 500), () {
+                  canUpdateCachedKeyboardHeight = true;
+                });
+                return;
+              }
               closeKeyboardInitiative = true;
               // close the keyboard and clear the selection
               // if the selection is null, the keyboard and the toolbar will be hidden automatically
@@ -417,6 +434,13 @@ class _MobileToolbarState extends State<_MobileToolbar>
             }
             if (keyboardHeight > 0) {
               _globalCachedKeyboardHeight = keyboardHeight;
+            }
+            // Zenda: an open menu always gets a usable height, even when
+            // the keyboard height is not known yet.
+            if (showingMenu && keyboardHeight < 260) {
+              keyboardHeight =
+                  max(_globalCachedKeyboardHeight, 300.0) +
+                      MediaQuery.of(context).viewPadding.bottom;
             }
             return SizedBox(
               height: keyboardHeight,

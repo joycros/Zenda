@@ -3,86 +3,45 @@
   "children": [
     {
       "type": "heading",
-      "data": { "delta": [{ "insert": "Welcome to AppFlowy!" }], "level": 1 }
-    },
-    {
-      "type": "heading",
-      "data": { "delta": [{ "insert": "Here are the basics" }], "level": 2 }
-    },
-    {
-      "type": "todo_list",
       "data": {
-        "delta": [{ "insert": "Click anywhere and just start typing." }],
-        "checked": false
-      }
-    },
-    {
-      "type": "todo_list",
-      "data": {
-        "checked": false,
+        "level": 1,
         "delta": [
           {
-            "attributes": { "bg_color": "0x4dffeb3b" },
-            "insert": "Highlight "
-          },
-          { "insert": "any text, and use the editing menu to " },
-          { "attributes": { "italic": true }, "insert": "style" },
-          { "insert": " " },
-          { "attributes": { "bold": true }, "insert": "your" },
-          { "insert": " " },
-          { "attributes": { "underline": true }, "insert": "writing" },
-          { "insert": " " },
-          { "attributes": { "code": true }, "insert": "however" },
-          { "insert": " you " },
-          { "attributes": { "strikethrough": true }, "insert": "like." }
-        ]
-      }
-    },
-    {
-      "type": "todo_list",
-      "data": {
-        "checked": false,
-        "delta": [
-          { "insert": "As soon as you type " },
-          {
-            "attributes": { "code": true, "font_color": "0xff00b5ff" },
-            "insert": "/"
-          },
-          { "insert": " a menu will pop up. Select " },
-          {
-            "attributes": { "bg_color": "0x4d9c27b0" },
-            "insert": "different types"
-          },
-          { "insert": " of content blocks you can add." }
-        ]
-      }
-    },
-    {
-      "type": "todo_list",
-      "data": {
-        "delta": [
-          { "insert": "Type " },
-          { "attributes": { "code": true }, "insert": "/" },
-          { "insert": " followed by " },
-          { "attributes": { "code": true }, "insert": "/bullet" },
-          { "insert": " or " },
-          { "attributes": { "code": true }, "insert": "/num" },
-          { "attributes": { "code": false }, "insert": " to create a list." }
-        ],
-        "checked": false
-      }
-    },
-    {
-      "type": "todo_list",
-      "data": {
-        "delta": [
-          { "insert": "Click " },
-          { "attributes": { "code": true }, "insert": "+ New Page " },
-          {
-            "insert": "button at the bottom of your sidebar to add a new page."
+            "insert": "Welcome to Zenda"
           }
-        ],
-        "checked": true
+        ]
+      }
+    },
+    {
+      "type": "paragraph",
+      "data": {
+        "delta": [
+          {
+            "insert": "Zenda is your private notebook. Everything stays on this phone: no account, no cloud, no internet needed."
+          }
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "delta": [
+          {
+            "insert": "The basics"
+          }
+        ]
+      }
+    },
+    {
+      "type": "todo_list",
+      "data": {
+        "checked": true,
+        "delta": [
+          {
+            "insert": "Tap anywhere on this page and start typing."
+          }
+        ]
       }
     },
     {
@@ -90,129 +49,250 @@
       "data": {
         "checked": false,
         "delta": [
-          { "insert": "Click " },
-          { "attributes": { "code": true }, "insert": "+" },
-          { "insert": " next to any page title in the sidebar to " },
           {
-            "attributes": { "font_color": "0xff8427e0" },
-            "insert": "quickly"
+            "insert": "Use the toolbar above the keyboard to add lists, to-dos and more. Tap "
           },
-          { "insert": " add a new subpage, " },
-          { "attributes": { "code": true }, "insert": "Document" },
-          { "attributes": { "code": false }, "insert": ", " },
-          { "attributes": { "code": true }, "insert": "Grid" },
-          { "attributes": { "code": false }, "insert": ", or " },
-          { "attributes": { "code": true }, "insert": "Kanban Board" },
-          { "attributes": { "code": false }, "insert": "." }
-        ]
-      }
-    },
-    { "type": "paragraph", "data": { "delta": [] } },
-    { "type": "divider" },
-    { "type": "paragraph", "data": { "delta": [] } },
-    {
-      "type": "heading",
-      "data": {
-        "delta": [{ "insert": "Keyboard shortcuts, markdown, and code block" }],
-        "level": 2
-      }
-    },
-    {
-      "type": "numbered_list",
-      "data": {
-        "delta": [
-          { "insert": "Keyboard shortcuts " },
           {
+            "insert": "+",
             "attributes": {
-              "href": "https://appflowy.gitbook.io/docs/essential-documentation/shortcuts"
-            },
-            "insert": "guide"
+              "bold": true
+            }
+          },
+          {
+            "insert": " for every block."
           }
         ]
       }
     },
     {
-      "type": "numbered_list",
+      "type": "todo_list",
       "data": {
+        "checked": false,
         "delta": [
-          { "insert": "Markdown " },
           {
+            "insert": "Select text to make it "
+          },
+          {
+            "insert": "bold",
             "attributes": {
-              "href": "https://appflowy.gitbook.io/docs/essential-documentation/markdown"
-            },
-            "insert": "reference"
+              "bold": true
+            }
+          },
+          {
+            "insert": ", "
+          },
+          {
+            "insert": "italic",
+            "attributes": {
+              "italic": true
+            }
+          },
+          {
+            "insert": " or "
+          },
+          {
+            "insert": "highlighted",
+            "attributes": {
+              "bg_color": "0x4dffeb3b"
+            }
+          },
+          {
+            "insert": "."
           }
         ]
       }
     },
     {
-      "type": "numbered_list",
+      "type": "todo_list",
       "data": {
+        "checked": false,
         "delta": [
-          { "insert": "Type " },
-          { "attributes": { "code": true }, "insert": "/code" },
           {
-            "attributes": { "code": false },
-            "insert": " to insert a code block"
+            "insert": "Tap "
+          },
+          {
+            "insert": "Yeni / New",
+            "attributes": {
+              "bold": true
+            }
+          },
+          {
+            "insert": " in the bottom bar to create a page."
           }
         ]
       }
     },
     {
-      "type": "code",
+      "type": "todo_list",
       "data": {
-        "language": "rust",
+        "checked": false,
         "delta": [
           {
-            "insert": "// This is the main function.\nfn main() {\n    // Print text to the console.\n    println!(\"Hello World!\");\n}"
+            "insert": "Open a space on the home screen to see all of its pages."
           }
         ]
       }
     },
-    { "type": "paragraph", "data": { "delta": [] } },
     {
       "type": "heading",
-      "data": { "level": 2, "delta": [{ "insert": "Have a question❓" }] }
+      "data": {
+        "level": 2,
+        "delta": [
+          {
+            "insert": "Organise your notes"
+          }
+        ]
+      }
+    },
+    {
+      "type": "bulleted_list",
+      "data": {
+        "delta": [
+          {
+            "insert": "Workspaces",
+            "attributes": {
+              "bold": true
+            }
+          },
+          {
+            "insert": ": tap the name at the top of the home screen to switch, create, rename or delete a workspace."
+          }
+        ]
+      }
+    },
+    {
+      "type": "bulleted_list",
+      "data": {
+        "delta": [
+          {
+            "insert": "Spaces",
+            "attributes": {
+              "bold": true
+            }
+          },
+          {
+            "insert": ": group pages by topic, like School or Projects."
+          }
+        ]
+      }
+    },
+    {
+      "type": "bulleted_list",
+      "data": {
+        "delta": [
+          {
+            "insert": "Favourites",
+            "attributes": {
+              "bold": true
+            }
+          },
+          {
+            "insert": ": star a page from its menu to keep it on the home screen."
+          }
+        ]
+      }
+    },
+    {
+      "type": "bulleted_list",
+      "data": {
+        "delta": [
+          {
+            "insert": "Trash",
+            "attributes": {
+              "bold": true
+            }
+          },
+          {
+            "insert": ": deleted pages wait 30 days in the trash before they are removed."
+          }
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "delta": [
+          {
+            "insert": "Blocks to try"
+          }
+        ]
+      }
+    },
+    {
+      "type": "toggle_list",
+      "data": {
+        "collapsed": false,
+        "delta": [
+          {
+            "insert": "Toggle lists hide details until you need them"
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "paragraph",
+          "data": {
+            "delta": [
+              {
+                "insert": "Tap the arrow to open or close a toggle."
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "type": "quote",
       "data": {
         "delta": [
-          { "insert": "Click " },
-          { "attributes": { "code": true }, "insert": "?" },
-          { "insert": " at the bottom right for help and support." }
+          {
+            "insert": "Quotes make important lines stand out."
+          }
         ]
       }
     },
-    { "type": "paragraph", "data": { "delta": [] } },
     {
       "type": "callout",
       "data": {
+        "icon": "",
+        "icon_type": "emoji",
         "delta": [
-          { "insert": "\nLike AppFlowy? Follow us:\n" },
           {
-            "attributes": {
-              "href": "https://github.com/AppFlowy-IO/AppFlowy"
-            },
-            "insert": "GitHub"
-          },
-          { "insert": "\n" },
-          {
-            "attributes": { "href": "https://twitter.com/appflowy" },
-            "insert": "Twitter"
-          },
-          { "insert": ": @appflowy\n" },
-          {
-            "attributes": { "href": "https://blog-appflowy.ghost.io/" },
-            "insert": "Newsletter"
-          },
-          { "insert": "\n" }
-        ],
-        "icon": "🥰"
+            "insert": "Callouts are grey boxes for tips and reminders."
+          }
+        ]
       }
     },
-    { "type": "paragraph", "data": { "delta": [] } },
-    { "type": "paragraph", "data": { "delta": [] } },
-    { "type": "paragraph", "data": { "delta": [] } }
+    {
+      "type": "numbered_list",
+      "data": {
+        "delta": [
+          {
+            "insert": "Numbered lists keep steps in order."
+          }
+        ]
+      }
+    },
+    {
+      "type": "divider",
+      "data": {}
+    },
+    {
+      "type": "paragraph",
+      "data": {
+        "delta": [
+          {
+            "insert": "Take a look at the Physics Department workspace for more examples: headings, tables, toggles and checklists."
+          }
+        ]
+      }
+    },
+    {
+      "type": "paragraph",
+      "data": {
+        "delta": []
+      }
+    }
   ]
 }

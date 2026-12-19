@@ -5,7 +5,6 @@
 // restart (force-stop between the two runs, see .github/scripts/emulator-test.sh).
 import 'dart:io';
 
-import 'package:appflowy/generated/locale_keys.g.dart';
 import 'package:appflowy/mobile/presentation/home/home.dart';
 import 'package:appflowy/startup/entry_point.dart';
 import 'package:appflowy/startup/startup.dart';
@@ -14,9 +13,9 @@ import 'package:appflowy/workspace/application/view/view_service.dart';
 import 'package:appflowy/plugins/document/application/document_service.dart';
 import 'package:appflowy_backend/dispatch/dispatch.dart';
 import 'package:appflowy_backend/protobuf/flowy-user/protobuf.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -24,6 +23,8 @@ import '../shared/base.dart';
 
 const kFirstWorkspace = 'Çalışma alanım';
 const kSecondWorkspace = 'İkinci alan';
+const kPhysics = 'Physics Department';
+const kTrashNote = 'Silinecek not';
 const kNoteTitle = 'Zenda deneme notu';
 const kNoteBody = 'Kalici test 4821';
 
@@ -52,9 +53,51 @@ Future<void> launchZenda(WidgetTester tester) async {
 }
 
 String currentWorkspaceName(WidgetTester tester) {
-  final widget = tester.widget(workspaceNameFinder);
-  // FlowyText exposes `text`
-  return (widget as dynamic).text as String;
+  final widget = tester.widget<Text>(workspaceNameFinder);
+  return widget.data ?? '';
+}
+
+bool _surfaceConverted = false;
+
+/// Saves a screenshot through the flutter drive driver.
+Future<void> shot(WidgetTester tester, String name) async {
+  final binding = IntegrationTestWidgetsFlutterBinding.instance;
+  if (!_surfaceConverted && Platform.isAndroid) {
+    await binding.convertFlutterSurfaceToImage();
+    _surfaceConverted = true;
+  }
+  await tester.pumpAndSettle(const Duration(milliseconds: 600));
+  try {
+    await binding.takeScreenshot(name);
+  } catch (e) {
+    // screenshots are a bonus; never fail a test for them
+    debugPrint('screenshot $name failed: $e');
+  }
+}
+
+/// Waits until the home header shows [name].
+Future<void> waitForWorkspace(WidgetTester tester, String name) async {
+  for (var i = 0; i < 60; i++) {
+    if (tester.any(workspaceNameFinder) &&
+        currentWorkspaceName(tester) == name) {
+      break;
+    }
+    await tester.pump(const Duration(milliseconds: 500));
+  }
+  await tester.pumpAndSettle(const Duration(milliseconds: 500));
+  expect(currentWorkspaceName(tester), name);
+}
+
+Future<void> tapKey(WidgetTester tester, String key) async {
+  final finder = find.byKey(ValueKey(key));
+  await tester.pumpUntilFound(finder, timeout: const Duration(seconds: 15));
+  await tester.tap(finder.first, warnIfMissed: false);
+  await tester.pumpAndSettle(const Duration(milliseconds: 500));
+}
+
+Future<void> closeSheet(WidgetTester tester) async {
+  await tester.binding.handlePopRoute();
+  await tester.pumpAndSettle(const Duration(milliseconds: 500));
 }
 
 Future<List<UserWorkspacePB>> allWorkspaces() async {
@@ -66,7 +109,7 @@ Future<void> openWorkspaceMenu(WidgetTester tester) async {
   await tester.tap(workspaceNameFinder);
   await tester.pumpAndSettle(const Duration(milliseconds: 500));
   await tester.pumpUntilFound(
-    find.text(LocaleKeys.workspace_create.tr(), findRichText: true),
+    find.byKey(const ValueKey('zenda_workspace_create')),
   );
 }
 

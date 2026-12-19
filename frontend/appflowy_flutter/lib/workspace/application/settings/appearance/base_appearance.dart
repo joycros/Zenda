@@ -34,7 +34,8 @@ abstract class BaseAppearance {
     letterSpacing = fontSize * (letterSpacing ?? 0.005);
 
     final textStyle = TextStyle(
-      fontFamily: fontFamily.isEmpty ? null : fontFamily,
+      // Zenda: the bundled Inter font is the default font.
+      fontFamily: fontFamily.isEmpty ? 'Inter' : fontFamily,
       fontSize: fontSize,
       color: fontColor,
       fontWeight: fontWeight,

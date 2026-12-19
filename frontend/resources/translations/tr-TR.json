@@ -1,5 +1,5 @@
 {
-  "appName": "AppFlowy",
+  "appName": "Zenda",
   "defaultUsername": "Kullanıcı",
   "welcomeText": "@:appName'ye Hoş Geldiniz",
   "welcomeTo": "Hoş Geldiniz",
@@ -36,6 +36,9 @@
     "loginButtonText": "Oturum Aç",
     "loginStartWithAnonymous": "Anonim oturumla başla",
     "continueAnonymousUser": "Anonim oturumla devam et",
+    "continueWithLocalModel": "Yerel modelle devam et",
+    "switchToAppFlowyCloud": "Zenda Cloud",
+    "anonymousMode": "Anonim mod",
     "buttonText": "Oturum Aç",
     "signingInText": "Oturum açılıyor...",
     "forgotPassword": "Parolamı Unuttum?",
@@ -45,6 +48,7 @@
     "createAccount": "Hesap oluştur",
     "repeatPasswordEmptyError": "Parola tekrarı alanı boş bırakılamaz",
     "unmatchedPasswordError": "Parola tekrarı parolayla eşleşmiyor",
+    "passwordMustContain": "Parola en az bir harf, bir rakam ve bir sembol içermeli.",
     "syncPromptMessage": "Verilerin senkronize edilmesi biraz zaman alabilir. Lütfen bu sayfayı kapatmayın",
     "or": "VEYA",
     "signInWithGoogle": "Google ile devam et",
@@ -68,6 +72,42 @@
     "generalError": "Bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
     "limitRateError": "Güvenlik önlemi olarak, sihirli bağlantı talepleri 60 saniyede bir ile sınırlandırılmıştır.",
     "magicLinkSentDescription": "E-posta adresinize sihirli bir bağlantı gönderdik. Giriş yapmak için bu bağlantıya tıklayın. Bağlantı 5 dakika içinde geçersiz hale gelecektir.",
+    "tokenHasExpiredOrInvalid": "Kodun süresi dolmuş veya geçersiz. Lütfen tekrar dene.",
+    "signingIn": "Oturum açılıyor...",
+    "checkYourEmail": "E-postanı kontrol et",
+    "temporaryVerificationLinkSent": "Geçici bir doğrulama bağlantısı gönderildi.\nLütfen gelen kutunu kontrol et:",
+    "temporaryVerificationCodeSent": "Geçici bir doğrulama kodu gönderildi.\nLütfen gelen kutunu kontrol et:",
+    "continueToSignIn": "Oturum açmaya devam et",
+    "continueWithLoginCode": "Giriş koduyla devam et",
+    "backToLogin": "Girişe geri dön",
+    "enterCode": "Kodu gir",
+    "enterCodeManually": "Kodu elle gir",
+    "continueWithEmail": "E-posta ile devam et",
+    "enterPassword": "Parolayı gir",
+    "loginAs": "Şu hesapla giriş yap:",
+    "invalidVerificationCode": "Lütfen geçerli bir doğrulama kodu gir",
+    "tooFrequentVerificationCodeRequest": "Çok fazla istekte bulundun. Lütfen daha sonra tekrar dene.",
+    "invalidLoginCredentials": "Parolan yanlış, lütfen tekrar dene",
+    "resetPassword": "Parolayı sıfırla",
+    "resetPasswordDescription": "Parolanı sıfırlamak için e-postanı gir",
+    "continueToResetPassword": "Parolayı sıfırlamaya devam et",
+    "resetPasswordSuccess": "Parola başarıyla sıfırlandı",
+    "resetPasswordFailed": "Parola sıfırlanamadı",
+    "resetPasswordLinkSent": "E-postana bir parola sıfırlama bağlantısı gönderildi. Lütfen gelen kutunu kontrol et:",
+    "resetPasswordLinkExpired": "Parola sıfırlama bağlantısının süresi doldu. Lütfen yeni bir bağlantı iste.",
+    "resetPasswordLinkInvalid": "Parola sıfırlama bağlantısı geçersiz. Lütfen yeni bir bağlantı iste.",
+    "enterNewPasswordFor": "Yeni parola gir: ",
+    "newPassword": "Yeni parola",
+    "enterNewPassword": "Yeni parolayı gir",
+    "confirmPassword": "Parolayı onayla",
+    "confirmNewPassword": "Yeni parolayı gir",
+    "newPasswordCannotBeEmpty": "Yeni parola boş olamaz",
+    "confirmPasswordCannotBeEmpty": "Parola onayı boş olamaz",
+    "passwordsDoNotMatch": "Parolalar eşleşmiyor",
+    "verifying": "Doğrulanıyor...",
+    "continueWithPassword": "Parolayla devam et",
+    "youAreInLocalMode": "Yerel moddasın.",
+    "loginToAppFlowyCloud": "Zenda Cloud'a giriş yap",
     "anonymous": "Anonim"
   },
   "workspace": {
@@ -117,14 +157,14 @@
     "csv": "CSV",
     "copyLink": "Bağlantıyı kopyala",
     "publishToTheWeb": "Web'de Yayınla",
-    "publishToTheWebHint": "AppFlowy ile bir web sitesi oluşturun",
+    "publishToTheWebHint": "Zenda ile bir web sitesi oluşturun",
     "publish": "Yayınla",
     "unPublish": "Yayından kaldır",
     "visitSite": "Siteyi ziyaret et",
     "exportAsTab": "Farklı dışa aktar",
     "publishTab": "Yayınla",
     "shareTab": "Paylaş",
-    "publishOnAppFlowy": "AppFlowy'de Yayınla",
+    "publishOnAppFlowy": "Zenda'de Yayınla",
     "shareTabTitle": "İşbirliği için davet et",
     "shareTabDescription": "Herhangi biriyle kolay işbirliği için",
     "copyLinkSuccess": "Bağlantı panoya kopyalandı",
@@ -151,7 +191,8 @@
     "charCountLabel": "Karakter sayısı: ",
     "createdAtLabel": "Oluşturulma: ",
     "syncedAtLabel": "Senkronize edilme: ",
-    "saveAsNewPage": "Mesajları sayfaya ekle"
+    "saveAsNewPage": "Mesajları sayfaya ekle",
+    "saveAsNewPageDisabled": "Kullanılabilir mesaj yok"
   },
   "importPanel": {
     "textAndMarkdown": "Metin ve Markdown",
@@ -160,6 +201,15 @@
     "notionZip": "Notion Dışa Aktarılmış Zip Dosyası",
     "csv": "CSV",
     "database": "Veritabanı"
+  },
+  "emojiIconPicker": {
+    "iconUploader": {
+      "placeholderLeft": "Bir dosyayı sürükleyip bırak, ",
+      "placeholderUpload": "yüklemek için tıkla",
+      "placeholderRight": " ya da bir görsel bağlantısı yapıştır.",
+      "dropToUpload": "Yüklemek için dosyayı bırak",
+      "change": "Değiştir"
+    }
   },
   "disclosureAction": {
     "rename": "Yeniden adlandır",
@@ -174,7 +224,8 @@
     "changeIcon": "Simgeyi değiştir",
     "collapseAllPages": "Tüm alt sayfaları daralt",
     "movePageTo": "Sayfayı şuraya taşı",
-    "move": "Taşı"
+    "move": "Taşı",
+    "lockPage": "Sayfayı kilitle"
   },
   "blankPageTitle": "Boş sayfa",
   "newPageText": "Yeni sayfa",
@@ -214,6 +265,7 @@
     "indexingFile": "{} indeksleniyor",
     "generatingResponse": "Yanıt oluşturuluyor",
     "selectSources": "Kaynakları Seç",
+    "currentPage": "Geçerli sayfa",
     "sourcesLimitReached": "En fazla 3 üst düzey belge ve alt öğelerini seçebilirsiniz",
     "sourceUnsupported": "Şu anda veritabanlarıyla sohbet etmeyi desteklemiyoruz",
     "regenerate": "Tekrar dene",
@@ -240,12 +292,19 @@
       "bulletWithImageDescription": "@:chat.changeFormat.bullet ve görsel",
       "tableWithImageDescription": "@:chat.changeFormat.table ve görsel"
     },
+    "switchModel": {
+      "label": "Modeli değiştir",
+      "localModel": "Yerel model",
+      "cloudModel": "Bulut modeli",
+      "autoModel": "Otomatik"
+    },
     "selectBanner": {
       "saveButton": "Şuraya ekle …",
       "selectMessages": "Mesajları seç",
       "nSelected": "{} seçildi",
       "allSelected": "Tümü seçildi"
-    }
+    },
+    "stopTooltip": "Oluşturmayı durdur"
   },
   "trash": {
     "text": "Çöp Kutusu",
@@ -288,6 +347,8 @@
   "questionBubble": {
     "shortcuts": "Kısayollar",
     "whatsNew": "Yenilikler",
+    "helpAndDocumentation": "Yardım ve belgeler",
+    "getSupport": "Destek al",
     "markdown": "Markdown",
     "debug": {
       "name": "Hata Ayıklama Bilgisi",
@@ -408,6 +469,7 @@
     "signIn": "Giriş Yap",
     "signOut": "Çıkış Yap",
     "complete": "Tamamla",
+    "change": "Değiştir",
     "save": "Kaydet",
     "generate": "Oluştur",
     "esc": "ESC",
@@ -489,6 +551,8 @@
       "settings": "Ayarlar",
       "members": "Üyeler",
       "trash": "Çöp Kutusu",
+      "helpAndDocumentation": "Yardım ve belgeler",
+      "getSupport": "Destek al",
       "helpAndSupport": "Yardım ve Destek"
     },
     "sites": {
@@ -502,6 +566,9 @@
       "selectHomePage": "Bir sayfa seç",
       "clearHomePage": "Bu alan adı için ana sayfayı temizle",
       "customUrl": "Özel URL",
+      "homePage": {
+        "upgradeToPro": "Ana sayfa ayarlamak için Pro plana yükselt"
+      },
       "namespace": {
         "description": "Bu değişiklik, bu alan adında yayınlanan tüm canlı sayfalara uygulanacak",
         "tooltip": "Uygunsuz alan adlarını kaldırma hakkını saklı tutarız",
@@ -570,7 +637,9 @@
         "title": "Hesap girişi",
         "loginLabel": "Giriş yap",
         "logoutLabel": "Çıkış yap"
-      }
+      },
+      "isUpToDate": "@:appName güncel!",
+      "officialVersion": "Sürüm {version} (Resmi derleme)"
     },
     "workspacePage": {
       "menuLabel": "Çalışma Alanı",
@@ -606,7 +675,8 @@
       "theme": {
         "title": "Tema",
         "description": "Önceden ayarlanmış bir tema seçin veya kendi özel temanızı yükleyin.",
-        "uploadCustomThemeTooltip": "Özel tema yükle"
+        "uploadCustomThemeTooltip": "Özel tema yükle",
+        "failedToLoadThemes": "Temalar yüklenemedi, lütfen Sistem Ayarları > Gizlilik ve Güvenlik > Dosyalar ve Klasörler > @:appName bölümündeki izinlerini kontrol et"
       },
       "workspaceFont": {
         "title": "Çalışma alanı yazı tipi",
@@ -746,6 +816,7 @@
         "alignLeft": "Metni sola hizala",
         "alignCenter": "Metni ortala",
         "alignRight": "Metni sağa hizala",
+        "insertInlineMathEquation": "Satır içi matematik denklemi ekle",
         "undo": "Geri al",
         "redo": "Yinele",
         "convertToParagraph": "Bloğu paragrafa dönüştür",
@@ -822,9 +893,11 @@
       "menuLabel": "Yapay Zeka Ayarları",
       "keys": {
         "enableAISearchTitle": "Yapay Zeka Arama",
-        "aiSettingsDescription": "AppFlowy Yapay Zeka'yı güçlendirmek için tercih ettiğiniz modeli seçin. Şu anda GPT 4-o, Claude 3,5, Llama 3.1 ve Mistral 7B içerir",
+        "aiSettingsDescription": "Zenda Yapay Zeka'yı güçlendirmek için tercih ettiğiniz modeli seçin. Şu anda GPT 4-o, Claude 3,5, Llama 3.1 ve Mistral 7B içerir",
         "loginToEnableAIFeature": "Yapay Zeka özellikleri yalnızca @:appName Cloud ile giriş yaptıktan sonra etkinleştirilir. Bir @:appName hesabınız yoksa, kaydolmak için 'Hesabım'a gidin",
         "llmModel": "Dil Modeli",
+        "globalLLMModel": "Genel dil modeli",
+        "readOnlyField": "Bu alan salt okunur",
         "llmModelType": "Dil Modeli Türü",
         "downloadLLMPrompt": "{} İndir",
         "downloadAppFlowyOfflineAI": "Yapay Zeka çevrimdışı paketini indirmek, Yapay Zeka'nın cihazınızda çalışmasını sağlayacak. Devam etmek istiyor musunuz?",
@@ -836,20 +909,34 @@
         "localAIStart": "Yerel Yapay Zeka Sohbeti başlatılıyor...",
         "localAILoading": "Yerel Yapay Zeka Sohbet Modeli yükleniyor...",
         "localAIStopped": "Yerel Yapay Zeka durduruldu",
+        "localAIRunning": "Yerel yapay zeka çalışıyor",
+        "localAINotReadyRetryLater": "Yerel yapay zeka başlatılıyor, lütfen daha sonra tekrar dene",
+        "localAIDisabled": "Yerel yapay zeka kullanıyorsun ama kapalı. Açmak için ayarlara git ya da başka bir model dene",
+        "localAIInitializing": "Yerel yapay zeka yükleniyor. Cihazına göre bu birkaç saniye sürebilir",
+        "localAINotReadyTextFieldPrompt": "Yerel yapay zeka yüklenirken düzenleme yapamazsın",
+        "localAIDisabledTextFieldPrompt": "Yerel yapay zeka kapalıyken düzenleme yapamazsın",
         "failToLoadLocalAI": "Yerel Yapay Zeka başlatılamadı",
         "restartLocalAI": "Yerel Yapay Zeka'yı Yeniden Başlat",
         "disableLocalAITitle": "Yerel Yapay Zeka'yı devre dışı bırak",
         "disableLocalAIDescription": "Yerel Yapay Zeka'yı devre dışı bırakmak istiyor musunuz?",
         "localAIToggleTitle": "Yerel Yapay Zeka'yı etkinleştirmek veya devre dışı bırakmak için değiştirin",
+        "localAIToggleSubTitle": "En gelişmiş yerel yapay zeka modellerini en yüksek gizlilik ve güvenlik için Zenda içinde çalıştır",
         "offlineAIInstruction1": "Çevrimdışı Yapay Zeka'yı etkinleştirmek için",
         "offlineAIInstruction2": "talimatları",
         "offlineAIInstruction3": "takip edin.",
-        "offlineAIDownload1": "AppFlowy Yapay Zeka'yı henüz indirmediyseniz, lütfen",
+        "offlineAIDownload1": "Zenda Yapay Zeka'yı henüz indirmediyseniz, lütfen",
         "offlineAIDownload2": "indirin",
         "offlineAIDownload3": "önce",
         "activeOfflineAI": "Etkin",
         "downloadOfflineAI": "İndir",
-        "openModelDirectory": "Klasörü aç"
+        "openModelDirectory": "Klasörü aç",
+        "laiNotReady": "Yerel yapay zeka uygulaması doğru kurulmadı.",
+        "ollamaNotReady": "Ollama sunucusu hazır değil.",
+        "pleaseFollowThese": "Lütfen şu",
+        "instructions": "talimatları",
+        "installOllamaLai": "izleyerek Ollama ve Zenda Yerel Yapay Zekayı kur.",
+        "modelsMissing": "Gerekli modeller bulunamadı: ",
+        "downloadModel": "indirmek için."
       }
     },
     "planPage": {
@@ -991,8 +1078,10 @@
         "itemFour": "Gerçek zamanlı işbirliği",
         "itemFive": "Mobil uygulama",
         "itemSix": "Yapay Zeka Yanıtları",
+        "itemSeven": "Yapay zeka görselleri",
         "itemFileUpload": "Dosya yüklemeleri",
         "customNamespace": "Özel alan adı",
+        "tooltipFive": "Belirli sayfalarda üye olmayanlarla birlikte çalış",
         "tooltipSix": "Ömür boyu demek, yanıt sayısının asla sıfırlanmayacağı anlamına gelir",
         "intelligentSearch": "Akıllı arama",
         "tooltipSeven": "Çalışma alanınızın URL'sinin bir kısmını özelleştirmenize olanak tanır",
@@ -1005,6 +1094,7 @@
         "itemFour": "evet",
         "itemFive": "evet",
         "itemSix": "10 ömür boyu",
+        "itemSeven": "Toplam 2",
         "itemFileUpload": "7 MB'a kadar",
         "intelligentSearch": "Akıllı arama"
       },
@@ -1015,6 +1105,7 @@
         "itemFour": "evet",
         "itemFive": "evet",
         "itemSix": "Sınırsız",
+        "itemSeven": "Ayda 50 görsel",
         "itemFileUpload": "Sınırsız",
         "intelligentSearch": "Akıllı arama"
       },
@@ -1120,7 +1211,7 @@
       "customPathPrompt": "@:appName veri klasörünü Google Drive gibi bulut senkronizasyonlu bir klasörde saklamak risk oluşturabilir. Bu klasördeki veritabanına aynı anda birden fazla konumdan erişilir veya değiştirilirse, senkronizasyon çakışmaları ve olası veri bozulmaları meydana gelebilir",
       "importAppFlowyData": "Harici @:appName Klasöründen Veri İçe Aktar",
       "importingAppFlowyDataTip": "Veri içe aktarma devam ediyor. Lütfen uygulamayı kapatmayın",
-      "importAppFlowyDataDescription": "Harici bir @:appName veri klasöründen veri kopyalayın ve mevcut AppFlowy veri klasörüne aktarın",
+      "importAppFlowyDataDescription": "Harici bir @:appName veri klasöründen veri kopyalayın ve mevcut Zenda veri klasörüne aktarın",
       "importSuccess": "@:appName veri klasörü başarıyla içe aktarıldı",
       "importFailed": "@:appName veri klasörünün içe aktarılması başarısız oldu",
       "importGuide": "Daha fazla detay için lütfen referans belgeyi kontrol edin"
@@ -1288,7 +1379,28 @@
         "inviteMemberSuccess": "Davet başarıyla gönderildi",
         "failedToInviteMember": "Üye davet edilemedi",
         "workspaceMembersError": "Hay aksi, bir şeyler yanlış gitti",
-        "workspaceMembersErrorDescription": "Şu anda üye listesini yükleyemedik. Lütfen daha sonra tekrar deneyin"
+        "workspaceMembersErrorDescription": "Şu anda üye listesini yükleyemedik. Lütfen daha sonra tekrar deneyin",
+        "inviteLinkToAddMember": "Üye eklemek için davet bağlantısı",
+        "clickToCopyLink": "Bağlantıyı kopyalamak için tıkla",
+        "or": "veya",
+        "generateANewLink": "yeni bir bağlantı oluştur",
+        "inviteMemberByEmail": "Üyeyi e-postayla davet et",
+        "inviteMemberHintText": "E-postayla davet et",
+        "resetInviteLink": "Davet bağlantısı sıfırlansın mı?",
+        "resetInviteLinkDescription": "Sıfırlamak, mevcut bağlantıyı tüm alan üyeleri için devre dışı bırakır ve yenisini oluşturur. Eski bağlantı artık çalışmaz.",
+        "adminPanel": "Yönetim paneli",
+        "reset": "Sıfırla",
+        "resetInviteLinkSuccess": "Davet bağlantısı sıfırlandı",
+        "resetInviteLinkFailed": "Davet bağlantısı sıfırlanamadı",
+        "resetInviteLinkFailedDescription": "Lütfen daha sonra tekrar dene",
+        "memberPageDescription1": "Misafir ve gelişmiş kullanıcı yönetimi için",
+        "memberPageDescription2": "sayfasına git.",
+        "noInviteLink": "Henüz bir davet bağlantısı oluşturmadın.",
+        "copyLink": "Bağlantıyı kopyala",
+        "generatedLinkSuccessfully": "Bağlantı oluşturuldu",
+        "generatedLinkFailed": "Bağlantı oluşturulamadı",
+        "resetLinkSuccessfully": "Bağlantı sıfırlandı",
+        "resetLinkFailed": "Bağlantı sıfırlanamadı"
       }
     },
     "files": {
@@ -1375,6 +1487,7 @@
       "filterBy": "Filtreleme ölçütü",
       "typeAValue": "Bir değer yazın...",
       "layout": "Düzen",
+      "compactMode": "Sıkışık mod",
       "databaseLayout": "Düzen",
       "viewList": {
         "zero": "0 görünüm",
@@ -1540,6 +1653,7 @@
         "other": "{count} gizli alanı gizle"
       },
       "openAsFullPage": "Tam sayfa olarak aç",
+      "viewDatabase": "Asıl veritabanını görüntüle",
       "moreRowActions": "Daha fazla satır işlemi"
     },
     "sort": {
@@ -1679,6 +1793,14 @@
         "selectADocumentToLinkTo": "Bağlanacak bir Belge seçin"
       },
       "name": {
+        "textStyle": "Metin stili",
+        "list": "Liste",
+        "toggle": "Aç/kapat",
+        "fileAndMedia": "Dosya ve medya",
+        "simpleTable": "Basit tablo",
+        "visuals": "Görseller",
+        "document": "Belge",
+        "advanced": "Gelişmiş",
         "text": "Metin",
         "heading1": "Başlık 1",
         "heading2": "Başlık 2",
@@ -1710,7 +1832,10 @@
         "aiWriter": "Yapay Zeka Yazar",
         "dateOrReminder": "Tarih veya Hatırlatıcı",
         "photoGallery": "Fotoğraf Galerisi",
-        "file": "Dosya"
+        "file": "Dosya",
+        "twoColumns": "2 sütun",
+        "threeColumns": "3 sütun",
+        "fourColumns": "4 sütun"
       },
       "subPage": {
         "name": "Belge",
@@ -1733,6 +1858,16 @@
       "referencedGrid": "Referans Tablo",
       "referencedCalendar": "Referans Takvim",
       "referencedDocument": "Referans Belge",
+      "aiWriter": {
+        "userQuestion": "Yapay zekaya bir şey sor",
+        "continueWriting": "Yazmaya devam et",
+        "fixSpelling": "Yazım ve dil bilgisini düzelt",
+        "improveWriting": "Yazıyı iyileştir",
+        "summarize": "Özetle",
+        "explain": "Açıkla",
+        "makeShorter": "Kısalt",
+        "makeLonger": "Uzat"
+      },
       "autoGeneratorMenuItemName": "Yapay Zeka Yazar",
       "autoGeneratorTitleName": "Yapay Zeka: Yapay zekadan herhangi bir şey yazmasını isteyin...",
       "autoGeneratorLearnMore": "Daha fazla bilgi",
@@ -1947,7 +2082,28 @@
           "failedDuplicateFindView": "Sayfa çoğaltılamadı - orijinal görünüm bulunamadı"
         }
       },
-      "cannotMoveToItsChildren": "Alt öğelerine taşınamaz"
+      "cannotMoveToItsChildren": "Alt öğelerine taşınamaz",
+      "linkPreview": {
+        "typeSelection": {
+          "pasteAs": "Şu şekilde yapıştır",
+          "mention": "Bahsetme",
+          "URL": "URL",
+          "bookmark": "Yer imi",
+          "embed": "Yerleştir"
+        },
+        "linkPreviewMenu": {
+          "toMetion": "Bahsetmeye dönüştür",
+          "toUrl": "URL'ye dönüştür",
+          "toEmbed": "Yerleştirmeye dönüştür",
+          "toBookmark": "Yer imine dönüştür",
+          "copyLink": "Bağlantıyı kopyala",
+          "replace": "Değiştir",
+          "reload": "Yeniden yükle",
+          "removeLink": "Bağlantıyı kaldır",
+          "pasteHint": "https://... yapıştır",
+          "unableToDisplay": "görüntülenemiyor"
+        }
+      }
     },
     "outlineBlock": {
       "placeholder": "İçindekiler"
@@ -2055,7 +2211,28 @@
       "morePages": "daha fazla sayfa"
     },
     "toolbar": {
-      "resetToDefaultFont": "Varsayılana sıfırla"
+      "resetToDefaultFont": "Varsayılana sıfırla",
+      "textSize": "Yazı boyutu",
+      "textColor": "Yazı rengi",
+      "h1": "Başlık 1",
+      "h2": "Başlık 2",
+      "h3": "Başlık 3",
+      "alignLeft": "Sola hizala",
+      "alignRight": "Sağa hizala",
+      "alignCenter": "Ortala",
+      "link": "Bağlantı",
+      "textAlign": "Metin hizalama",
+      "moreOptions": "Diğer seçenekler",
+      "font": "Yazı tipi",
+      "inlineCode": "Satır içi kod",
+      "suggestions": "Öneriler",
+      "turnInto": "Dönüştür",
+      "equation": "Denklem",
+      "insert": "Ekle",
+      "linkInputHint": "Bağlantı yapıştır veya sayfa ara",
+      "pageOrURL": "Sayfa veya URL",
+      "linkName": "Bağlantı adı",
+      "linkNameHint": "Bağlantı adını gir"
     },
     "errorBlock": {
       "theBlockIsNotSupported": "Mevcut sürüm bu Bloğu desteklemiyor.",
@@ -2184,6 +2361,20 @@
   "search": {
     "label": "Ara",
     "sidebarSearchIcon": "Ara ve hızlıca bir sayfaya git",
+    "searchOrAskAI": "Ara veya yapay zekaya sor",
+    "searchFieldHint": "{} içinde ara veya bir soru sor...",
+    "askAIAnything": "Yapay zekaya bir şey sor",
+    "askAIFor": "Yapay zekaya sor",
+    "searching": "Aranıyor...",
+    "noResultForSearching": "Eşleşme bulunamadı",
+    "noResultForSearchingHint": "Farklı sorular veya anahtar kelimeler dene.\n Bazı sayfalar Çöp kutusunda olabilir.",
+    "noResultForSearchingHintWithoutTrash": "Farklı sorular veya anahtar kelimeler dene\n Bazı sayfalar şurada olabilir: ",
+    "bestMatch": "En iyi eşleşme",
+    "seeMore": "Daha fazla gör",
+    "showMore": "Daha fazla göster",
+    "somethingWentWrong": "Bir şeyler ters gitti",
+    "pageNotExist": "Bu sayfa yok",
+    "tryAgainOrLater": "Lütfen daha sonra tekrar dene",
     "placeholder": {
       "actions": "Eylemleri ara..."
     }
@@ -2292,6 +2483,19 @@
   },
   "notificationHub": {
     "title": "Bildirimler",
+    "closeNotification": "Bildirimi kapat",
+    "viewNotifications": "Bildirimleri görüntüle",
+    "noNotifications": "Henüz bildirim yok",
+    "mentionedYou": "Senden bahsetti",
+    "archivedTooltip": "Bu bildirimi arşivle",
+    "unarchiveTooltip": "Bu bildirimi arşivden çıkar",
+    "markAsReadTooltip": "Bu bildirimi okundu olarak işaretle",
+    "markAsArchivedSucceedToast": "Arşivlendi",
+    "markAllAsArchivedSucceedToast": "Tümü arşivlendi",
+    "markAsReadSucceedToast": "Okundu olarak işaretlendi",
+    "markAllAsReadSucceedToast": "Tümü okundu olarak işaretlendi",
+    "today": "Bugün",
+    "older": "Daha eski",
     "mobile": {
       "title": "Güncellemeler"
     },
@@ -2420,6 +2624,7 @@
     "copyLink": "Bağlantıyı kopyala",
     "removeLink": "Bağlantıyı kaldır",
     "editLink": "Bağlantıyı düzenle",
+    "convertTo": "Dönüştür",
     "linkText": "Metin",
     "linkTextHint": "Lütfen metin girin",
     "linkAddressHint": "Lütfen URL girin",
@@ -2509,6 +2714,7 @@
       "accountLogin": "Hesap Girişi",
       "updateNameError": "Ad güncellenemedi",
       "updateIconError": "İkon güncellenemedi",
+      "aboutAppFlowy": "@:appName hakkında",
       "deleteAccount": {
         "title": "Hesabı Sil",
         "subtitle": "Hesabınızı ve tüm verilerinizi kalıcı olarak silin.",
@@ -2524,7 +2730,41 @@
         "failedToGetCurrentUser": "Mevcut kullanıcı e-postası alınamadı",
         "confirmTextValidationFailed": "Onay metniniz \"@:newSettings.myAccount.deleteAccount.confirmHint3\" ile eşleşmiyor",
         "deleteAccountSuccess": "Hesap başarıyla silindi"
-      }
+      },
+      "password": {
+        "title": "Parola",
+        "confirmPassword": "Parolayı onayla",
+        "changePassword": "Parolayı değiştir",
+        "currentPassword": "Mevcut parola",
+        "newPassword": "Yeni parola",
+        "confirmNewPassword": "Yeni parolayı onayla",
+        "setupPassword": "Parola belirle",
+        "error": {
+          "currentPasswordIsRequired": "Mevcut parola gerekli",
+          "newPasswordIsRequired": "Yeni parola gerekli",
+          "confirmPasswordIsRequired": "Parola onayı gerekli",
+          "passwordsDoNotMatch": "Parolalar eşleşmiyor",
+          "newPasswordIsSameAsCurrent": "Yeni parola mevcut parolayla aynı",
+          "currentPasswordIsIncorrect": "Mevcut parola yanlış",
+          "passwordShouldBeAtLeast6Characters": "Parola en az {min} karakter olmalı",
+          "passwordCannotBeLongerThan72Characters": "Parola {max} karakterden uzun olamaz"
+        },
+        "toast": {
+          "passwordUpdatedSuccessfully": "Parola güncellendi",
+          "passwordUpdatedFailed": "Parola güncellenemedi",
+          "passwordSetupSuccessfully": "Parola belirlendi",
+          "passwordSetupFailed": "Parola belirlenemedi"
+        },
+        "hint": {
+          "enterYourPassword": "Parolanı gir",
+          "confirmYourPassword": "Parolanı onayla",
+          "enterYourCurrentPassword": "Mevcut parolanı gir",
+          "enterYourNewPassword": "Yeni parolanı gir",
+          "confirmYourNewPassword": "Yeni parolanı onayla"
+        }
+      },
+      "myAccount": "Hesabım",
+      "myProfile": "Profilim"
     },
     "workplace": {
       "name": "Çalışma alanı",
@@ -2577,6 +2817,12 @@
   "commandPalette": {
     "placeholder": "Ara veya bir soru sor...",
     "bestMatches": "En iyi eşleşmeler",
+    "aiOverview": "Yapay zeka özeti",
+    "aiOverviewSource": "Kaynaklar",
+    "aiOverviewMoreDetails": "Daha fazla ayrıntı",
+    "aiAskFollowUp": "Devam sorusu sor",
+    "pagePreview": "İçerik önizlemesi",
+    "clickToOpenPage": "Sayfayı açmak için tıkla",
     "recentHistory": "Son geçmiş",
     "navigateHint": "gezinmek için",
     "loadingTooltip": "Sonuçları arıyoruz...",
@@ -2584,7 +2830,10 @@
     "betaTooltip": "Şu anda yalnızca sayfalarda ve belgelerde içerik aramayı destekliyoruz",
     "fromTrashHint": "Çöp kutusundan",
     "noResultsHint": "Aradığınızı bulamadık, başka bir terim aramayı deneyin.",
-    "clearSearchTooltip": "Arama alanını temizle"
+    "clearSearchTooltip": "Arama alanını temizle",
+    "location": "Konum",
+    "created": "Oluşturuldu",
+    "edited": "Düzenlendi"
   },
   "space": {
     "delete": "Sil",
@@ -2646,7 +2895,7 @@
     "reportPage": "Sayfayı bildir",
     "databaseHasNotBeenPublished": "Veritabanı yayınlama henüz desteklenmiyor.",
     "createdWith": "Şununla oluşturuldu",
-    "downloadApp": "AppFlowy'yi İndir",
+    "downloadApp": "Zenda'yi İndir",
     "copy": {
       "codeBlock": "Kod bloğunun içeriği panoya kopyalandı",
       "imageBlock": "Görsel bağlantısı panoya kopyalandı",
@@ -2659,7 +2908,7 @@
     "publishFailed": "Yayınlanamadı",
     "unpublishFailed": "Yayından kaldırılamadı",
     "noAccessToVisit": "Bu sayfaya erişim yok...",
-    "createWithAppFlowy": "AppFlowy ile bir web sitesi oluşturun",
+    "createWithAppFlowy": "Zenda ile bir web sitesi oluşturun",
     "fastWithAI": "Yapay zeka ile hızlı ve kolay.",
     "tryItNow": "Şimdi deneyin",
     "onlyGridViewCanBePublished": "Yalnızca Tablo görünümü yayınlanabilir",
@@ -2677,7 +2926,7 @@
     "selectWorkspace": "Bir çalışma alanı seçin",
     "addTo": "Şuraya ekle",
     "duplicateSuccessfully": "Çalışma alanınıza eklendi",
-    "duplicateSuccessfullyDescription": "AppFlowy yüklü değil mi? 'İndir'e tıkladıktan sonra indirme otomatik olarak başlayacak.",
+    "duplicateSuccessfullyDescription": "Zenda yüklü değil mi? 'İndir'e tıkladıktan sonra indirme otomatik olarak başlayacak.",
     "downloadIt": "İndir",
     "openApp": "Uygulamada aç",
     "duplicateFailed": "Çoğaltma başarısız",
@@ -2698,7 +2947,8 @@
     "continueWithApple": "Apple ile devam et",
     "moreOptions": "Daha fazla seçenek",
     "collapse": "Daralt",
-    "signInAgreement": "Yukarıdaki \"Devam et\" düğmesine tıklayarak AppFlowy'nin şunlarını kabul etmiş olursunuz:",
+    "signInAgreement": "Yukarıdaki \"Devam et\" düğmesine tıklayarak Zenda'nin şunlarını kabul etmiş olursunuz:",
+    "signInLocalAgreement": "Yukarıdaki \"Başla\" düğmesine tıklayarak \nZenda'nın şunlarını kabul etmiş olursun: ",
     "and": "ve",
     "termOfUse": "Kullanım Koşulları",
     "privacyPolicy": "Gizlilik Politikası",
@@ -2859,7 +3109,7 @@
     "joinWorkspace": "Çalışma alanına katıl",
     "success": "Çalışma alanına başarıyla katıldınız",
     "successMessage": "Artık içindeki tüm sayfalara ve çalışma alanlarına erişebilirsiniz.",
-    "openWorkspace": "AppFlowy'yi Aç",
+    "openWorkspace": "Zenda'yi Aç",
     "alreadyAccepted": "Bu daveti zaten kabul ettiniz",
     "errorModal": {
       "title": "Bir hata oluştu",
@@ -2885,7 +3135,7 @@
     "title": "Çalışma Alanı Katılım Talebini Onayla",
     "requestSummary": "<user/>, <workspace/>'a katılmak ve <page/>'a erişmek istiyor",
     "upgrade": "yükselt",
-    "downloadApp": "AppFlowy'yi İndir",
+    "downloadApp": "Zenda'yi İndir",
     "approveButton": "Onayla",
     "approveSuccess": "Başarıyla onaylandı",
     "approveError": "Onaylama başarısız, çalışma alanı plan limitinin aşılmadığından emin olun",
@@ -2906,7 +3156,7 @@
   "upgradePlanModal": {
     "title": "Pro'ya Yükselt",
     "message": "{name} ücretsiz üye limitine ulaştı. Daha fazla üye davet etmek için Pro Plana yükseltin.",
-    "upgradeSteps": "AppFlowy'de planınızı nasıl yükseltirsiniz:",
+    "upgradeSteps": "Zenda'de planınızı nasıl yükseltirsiniz:",
     "step1": "1. Ayarlar'a gidin",
     "step2": "2. 'Plan'a tıklayın",
     "step3": "3. 'Planı Değiştir'i seçin",
@@ -3041,11 +3291,11 @@
     "cancelPlan": {
       "title": "Gitmenize üzüldük",
       "success": "Aboneliğiniz başarıyla iptal edildi",
-      "description": "Gitmenize üzüldük. AppFlowy'yi geliştirmemize yardımcı olmak için geri bildiriminizi almak isteriz. Lütfen birkaç soruyu yanıtlamak için zaman ayırın.",
+      "description": "Gitmenize üzüldük. Zenda'yi geliştirmemize yardımcı olmak için geri bildiriminizi almak isteriz. Lütfen birkaç soruyu yanıtlamak için zaman ayırın.",
       "commonOther": "Diğer",
       "otherHint": "Yanıtınızı buraya yazın",
       "questionOne": {
-        "question": "AppFlowy Pro aboneliğinizi iptal etmenize ne sebep oldu?",
+        "question": "Zenda Pro aboneliğinizi iptal etmenize ne sebep oldu?",
         "answerOne": "Maliyet çok yüksek",
         "answerTwo": "Özellikler beklentileri karşılamadı",
         "answerThree": "Daha iyi bir alternatif buldum",
@@ -3053,7 +3303,7 @@
         "answerFive": "Hizmet sorunu veya teknik zorluklar"
       },
       "questionTwo": {
-        "question": "Gelecekte AppFlowy Pro'ya yeniden abone olma olasılığınız nedir?",
+        "question": "Gelecekte Zenda Pro'ya yeniden abone olma olasılığınız nedir?",
         "answerOne": "Çok muhtemel",
         "answerTwo": "Biraz muhtemel",
         "answerThree": "Emin değilim",
@@ -3068,7 +3318,7 @@
         "answerFour": "Yerel yapay zeka modellerine erişim"
       },
       "questionFour": {
-        "question": "AppFlowy ile genel deneyiminizi nasıl tanımlarsınız?",
+        "question": "Zenda ile genel deneyiminizi nasıl tanımlarsınız?",
         "answerOne": "Harika",
         "answerTwo": "İyi",
         "answerThree": "Ortalama",
@@ -3078,12 +3328,318 @@
     }
   },
   "ai": {
-    "contentPolicyViolation": "Hassas içerik nedeniyle görsel oluşturma başarısız oldu. Lütfen girdinizi yeniden düzenleyip tekrar deneyin"
+    "contentPolicyViolation": "Hassas içerik nedeniyle görsel oluşturma başarısız oldu. Lütfen girdinizi yeniden düzenleyip tekrar deneyin",
+    "textLimitReachedDescription": "Çalışma alanının ücretsiz yapay zeka yanıtları bitti. Sınırsız yanıt için Pro plana yükselt veya bir yapay zeka eklentisi satın al",
+    "imageLimitReachedDescription": "Ücretsiz yapay zeka görsel hakkını kullandın. Sınırsız yanıt için Pro plana yükselt veya bir yapay zeka eklentisi satın al",
+    "limitReachedAction": {
+      "textDescription": "Çalışma alanının ücretsiz yapay zeka yanıtları bitti. Daha fazla yanıt için lütfen",
+      "imageDescription": "Ücretsiz yapay zeka görsel hakkını kullandın. Lütfen",
+      "upgrade": "yükselt",
+      "toThe": "şuna:",
+      "proPlan": "Pro plan",
+      "orPurchaseAn": "veya şunu satın al:",
+      "aiAddon": "yapay zeka eklentisi"
+    },
+    "editing": "Düzenleniyor",
+    "analyzing": "Analiz ediliyor",
+    "continueWritingEmptyDocumentTitle": "Yazmaya devam etme hatası",
+    "continueWritingEmptyDocumentDescription": "Belgendeki içeriği genişletmekte zorlanıyoruz. Kısa bir giriş yaz, gerisini biz hallederiz!",
+    "more": "Daha fazla",
+    "customPrompt": {
+      "browsePrompts": "İstemlere göz at",
+      "usePrompt": "İstemi kullan",
+      "featured": "Öne çıkanlar",
+      "custom": "Özel",
+      "customPrompt": "Özel istemler",
+      "databasePrompts": "İstemleri kendi veritabanından yükle",
+      "selectDatabase": "Veritabanı seç",
+      "promptDatabase": "İstem veritabanı",
+      "configureDatabase": "Veritabanını yapılandır",
+      "title": "Başlık",
+      "content": "İçerik",
+      "example": "Örnek",
+      "category": "Kategori",
+      "selectField": "Alan seç",
+      "loading": "Yükleniyor",
+      "invalidDatabase": "Geçersiz veritabanı",
+      "invalidDatabaseHelp": "Veritabanında en az iki metin özelliği olduğundan emin ol:\n ◦ Biri istem adı için\n ◦ Biri istem içeriği için\nİstersen istem örneği ve kategorisi için de özellik ekleyebilirsin.",
+      "noResults": "İstem bulunamadı",
+      "all": "Tümü",
+      "development": "Geliştirme",
+      "writing": "Yazma",
+      "healthAndFitness": "Sağlık ve spor",
+      "business": "İş",
+      "marketing": "Pazarlama",
+      "travel": "Seyahat",
+      "others": "Diğer",
+      "prompt": "İstem",
+      "promptExample": "İstem örneği",
+      "sampleOutput": "Örnek çıktı",
+      "contentSeo": "İçerik/SEO",
+      "emailMarketing": "E-posta pazarlaması",
+      "paidAds": "Ücretli reklamlar",
+      "prCommunication": "Halkla ilişkiler/İletişim",
+      "recruiting": "İşe alım",
+      "sales": "Satış",
+      "socialMedia": "Sosyal medya",
+      "strategy": "Strateji",
+      "caseStudies": "Vaka çalışmaları",
+      "salesCopy": "Satış metni",
+      "education": "Eğitim",
+      "work": "İş",
+      "podcastProduction": "Podcast yapımı",
+      "copyWriting": "Metin yazarlığı",
+      "customerSuccess": "Müşteri başarısı"
+    }
+  },
+  "autoUpdate": {
+    "criticalUpdateTitle": "Devam etmek için güncelleme gerekli",
+    "criticalUpdateDescription": "Deneyimini iyileştirmek için geliştirmeler yaptık! Uygulamayı kullanmaya devam etmek için lütfen {currentVersion} sürümünden {newVersion} sürümüne güncelle.",
+    "criticalUpdateButton": "Güncelle",
+    "bannerUpdateTitle": "Yeni sürüm var!",
+    "bannerUpdateDescription": "En yeni özellikleri ve düzeltmeleri al. Hemen kurmak için \"Güncelle\"ye tıkla",
+    "bannerUpdateButton": "Güncelle",
+    "settingsUpdateTitle": "Yeni sürüm ({newVersion}) var!",
+    "settingsUpdateDescription": "Mevcut sürüm: {currentVersion} (Resmi derleme) → {newVersion}",
+    "settingsUpdateButton": "Güncelle",
+    "settingsUpdateWhatsNew": "Yenilikler"
+  },
+  "lockPage": {
+    "lockPage": "Kilitli",
+    "reLockPage": "Yeniden kilitle",
+    "lockTooltip": "Yanlışlıkla düzenlemeyi önlemek için sayfa kilitlendi. Kilidi açmak için dokun.",
+    "pageLockedToast": "Sayfa kilitlendi. Kilit açılana kadar düzenleme kapalı.",
+    "lockedOperationTooltip": "Yanlışlıkla düzenlemeyi önlemek için sayfa kilitlendi."
+  },
+  "suggestion": {
+    "accept": "Kabul et",
+    "keep": "Tut",
+    "discard": "Vazgeç",
+    "close": "Kapat",
+    "tryAgain": "Tekrar dene",
+    "rewrite": "Yeniden yaz",
+    "insertBelow": "Altına ekle"
+  },
+  "shareTab": {
+    "accessLevel": {
+      "view": "Görüntüleme",
+      "comment": "Yorum",
+      "edit": "Düzenleme",
+      "fullAccess": "Tam erişim"
+    },
+    "inviteByEmail": "E-postayla davet et",
+    "invite": "Davet et",
+    "anyoneAtWorkspace": "{workspace} içindeki herkes",
+    "anyoneInGroupWithLinkCanEdit": "Bu gruptaki bağlantıya sahip herkes düzenleyebilir",
+    "copyLink": "Bağlantıyı kopyala",
+    "copiedLinkToClipboard": "Bağlantı panoya kopyalandı",
+    "removeAccess": "Erişimi kaldır",
+    "turnIntoMember": "Üyeye dönüştür",
+    "you": "(Sen)",
+    "guest": "Misafir",
+    "onlyFullAccessCanInvite": "Yalnızca tam erişimi olan kullanıcılar başkalarını davet edebilir",
+    "invitationSent": "Davet gönderildi",
+    "emailAlreadyInList": "Bu e-posta zaten listede",
+    "upgradeToProToInviteGuests": "Daha fazla misafir davet etmek için lütfen Pro plana yükselt",
+    "maxGuestsReached": "En fazla misafir sayısına ulaştın",
+    "removedGuestSuccessfully": "Misafir kaldırıldı",
+    "updatedAccessLevelSuccessfully": "Erişim düzeyi güncellendi",
+    "turnedIntoMemberSuccessfully": "Üyeye dönüştürüldü",
+    "peopleAboveCanAccessWithLink": "Yukarıdaki kişiler bağlantıyla erişebilir",
+    "cantMakeChanges": "Değişiklik yapamaz",
+    "canMakeAnyChanges": "Her türlü değişikliği yapabilir",
+    "generalAccess": "Genel erişim",
+    "peopleWithAccess": "Erişimi olan kişiler",
+    "peopleAboveCanAccessWithTheLink": "Yukarıdaki kişiler bağlantıyla erişebilir",
+    "upgrade": "Yükselt",
+    "toProPlanToInviteGuests": " ve bu sayfaya misafir davet etmek için Pro plana geç",
+    "upgradeToInviteGuest": {
+      "title": {
+        "owner": "Misafir davet etmek için yükselt",
+        "member": "Misafir davet etmek için yükselt",
+        "guest": "Misafir davet etmek için yükselt"
+      },
+      "description": {
+        "owner": "Çalışma alanın şu anda Ücretsiz planda. Dış kullanıcıların bu sayfaya misafir olarak erişebilmesi için Pro plana yükselt.",
+        "member": "Davet ettiğin bazı kişiler çalışma alanının dışında. Onları misafir olarak davet etmek için lütfen çalışma alanı sahibinden Pro plana yükseltmesini iste.",
+        "guest": "Davet ettiğin bazı kişiler çalışma alanının dışında. Onları misafir olarak davet etmek için lütfen çalışma alanı sahibinden Pro plana yükseltmesini iste."
+      }
+    }
+  },
+  "shareSection": {
+    "shared": "Benimle paylaşılanlar"
   },
   "zenda": {
     "basedOnAppFlowy": "Zenda, AppFlowy tabanlıdır",
     "license": "Açık kaynak lisansı",
     "licenseValue": "AGPL-3.0",
-    "sourceCode": "Kaynak kodu"
+    "sourceCode": "Kaynak kodu",
+    "nav": {
+      "home": "Ana sayfa",
+      "search": "Ara",
+      "notifications": "Bildirimler",
+      "new": "Yeni"
+    },
+    "home": {
+      "recent": "Son açılanlar",
+      "recentEmpty": "Açtığın notlar burada görünecek.",
+      "spaces": "Alanlar",
+      "favorites": "Favoriler",
+      "favoritesEmpty": "Bir notun menüsünden yıldızla, burada dursun.",
+      "settings": "Ayarlar",
+      "trash": "Çöp kutusu",
+      "newSpace": "Yeni alan"
+    },
+    "common": {
+      "cancel": "Vazgeç",
+      "create": "Oluştur",
+      "delete": "Sil",
+      "duplicate": "Çoğalt",
+      "export": "Dışa aktar",
+      "exportFailed": "Dışa aktarılamadı.",
+      "off": "Kapalı",
+      "on": "Açık",
+      "pages": "{} sayfa",
+      "spaces": "{} alan",
+      "rename": "Yeniden adlandır",
+      "save": "Kaydet"
+    },
+    "time": {
+      "now": "şimdi",
+      "minutesAgo": "{} dk önce",
+      "hoursAgo": "{} sa önce",
+      "yesterday": "dün",
+      "daysAgo": "{} gün önce",
+      "today": "Bugün"
+    },
+    "page": {
+      "untitled": "Adsız",
+      "favorite": "Favori",
+      "unfavorite": "Favoride",
+      "duplicate": "Çoğalt",
+      "duplicated": "Sayfa çoğaltıldı.",
+      "move": "Taşı",
+      "moveTitle": "Nereye taşınsın?",
+      "moved": "{} içine taşındı.",
+      "movedToTrash": "Çöp kutusuna taşındı.",
+      "created": "Oluşturuldu",
+      "edited": "Düzenlendi",
+      "words": "Kelime",
+      "lock": "Sayfayı kilitle"
+    },
+    "note": {
+      "meta": "Düzenlendi {} · {} kelime",
+      "undo": "Geri al",
+      "redo": "İleri al"
+    },
+    "space": {
+      "empty": "Bu alanda henüz sayfa yok. + ile ekle.",
+      "hint": "Bir sayfanın üstüne basılı tutarsan menüsü açılır.",
+      "nameHint": "Alan adı",
+      "delete": "Alanı sil",
+      "deleteTitle": "\"{}\" silinsin mi?",
+      "deleteMessage": "Alandaki sayfalar çöp kutusuna taşınır."
+    },
+    "settings": {
+      "title": "Ayarlar",
+      "appearance": "Görünüm",
+      "theme": "Tema",
+      "themeDark": "Koyu",
+      "themeLight": "Açık",
+      "themeSystem": "Sistem",
+      "font": "Yazı tipi",
+      "dateTime": "Tarih ve saat",
+      "clock24": "24 saat",
+      "clock12": "12 saat",
+      "general": "Genel",
+      "language": "Dil",
+      "notifications": "Bildirimler",
+      "notificationsHint": "Hatırlatıcı bildirimleri",
+      "workspaces": "Çalışma alanları",
+      "dataAbout": "Veriler ve hakkında",
+      "about": "Hakkında",
+      "licenses": "Lisanslar"
+    },
+    "about": {
+      "version": "Sürüm",
+      "license": "Lisans",
+      "source": "Kaynak kodu",
+      "legal": "Zenda, AppFlowy tabanlıdır. © AppFlowy ve katkıda bulunanlar. AGPL-3.0 lisansı ile dağıtılır.",
+      "text": "Zenda, açık kaynaklı AppFlowy üzerine kurulmuş, tamamen çevrimdışı çalışan bir not uygulamasıdır. Notların yalnızca bu cihazda saklanır."
+    },
+    "trash": {
+      "title": "Çöp kutusu",
+      "info": "Silinen notlar 30 gün sonra kalıcı olarak silinir.",
+      "daysLeft": "{} gün sonra silinecek",
+      "tomorrow": "Yarın silinecek",
+      "restore": "Geri yükle",
+      "restored": "\"{}\" geri yüklendi.",
+      "deleteTitle": "\"{}\" kalıcı olarak silinsin mi?",
+      "deleteMessage": "Bu işlem geri alınamaz.",
+      "deleteForever": "Kalıcı olarak sil",
+      "empty": "Çöp kutusunu boşalt",
+      "emptyTitle": "Çöp kutusu boşaltılsın mı?",
+      "emptyMessage": "Çöp kutusundaki tüm notlar kalıcı olarak silinir. Bu işlem geri alınamaz.",
+      "emptyState": "Çöp kutusu boş.",
+      "hint": "Geri yüklemek için ↺ düğmesine bas. Notun üstüne basılı tutarsan hemen kalıcı olarak silebilirsin."
+    },
+    "workspace": {
+      "title": "Çalışma alanları",
+      "create": "Çalışma alanı oluştur",
+      "nameHint": "Çalışma alanı adı",
+      "changeIcon": "Simgeyi değiştir",
+      "iconLetter": "Harf",
+      "iconIcons": "Simge",
+      "makeDefault": "Varsayılan yap",
+      "isDefault": "Varsayılan çalışma alanı",
+      "defaultHint": "Uygulama açılınca bu çalışma alanı açılır.",
+      "defaultOn": "Uygulama açılınca \"{}\" açılacak.",
+      "defaultOff": "Varsayılan çalışma alanı kaldırıldı.",
+      "delete": "Çalışma alanını sil",
+      "cannotDeleteLast": "Son çalışma alanı silinemez.",
+      "deleteTitle": "\"{}\" silinsin mi?",
+      "deleteMessage": "Bu çalışma alanı ve içindeki tüm sayfalar silinir. Bu işlem geri alınamaz.",
+      "copyName": "{} (kopya)",
+      "duplicated": "Çalışma alanı çoğaltıldı.",
+      "duplicateFailed": "Çalışma alanı çoğaltılamadı."
+    },
+    "blocks": {
+      "basic": "Temel bloklar",
+      "more": "Medya ve diğer",
+      "text": "Metin",
+      "heading1": "Başlık 1",
+      "heading2": "Başlık 2",
+      "heading3": "Başlık 3",
+      "bulleted": "Madde işaretli",
+      "numbered": "Numaralı",
+      "checkbox": "Onay kutusu",
+      "toggle": "Aç/kapat",
+      "quote": "Alıntı",
+      "callout": "Bilgi kutusu",
+      "table": "Tablo",
+      "image": "Görsel",
+      "gallery": "Fotoğraf galerisi",
+      "file": "Dosya",
+      "divider": "Ayırıcı",
+      "code": "Kod",
+      "math": "Formül",
+      "toggleHeading1": "Aç/kapat başlık 1",
+      "toggleHeading2": "Aç/kapat başlık 2",
+      "toggleHeading3": "Aç/kapat başlık 3",
+      "date": "Tarih",
+      "pageLink": "Sayfa bağlantısı"
+    },
+    "notifications": {
+      "title": "Bildirimler",
+      "reminder": "Hatırlatıcı",
+      "markAllRead": "Tümünü okundu yap",
+      "archiveAll": "Tümünü arşivle",
+      "emptyTitle": "Hatırlatıcı yok",
+      "emptyText": "Bir notta + menüsünden Tarih ekle, sonra tarihe dokunup hatırlatıcı kur."
+    },
+    "seed": {
+      "personalSpace": "Kişisel",
+      "generalSpace": "Genel"
+    }
   }
 }

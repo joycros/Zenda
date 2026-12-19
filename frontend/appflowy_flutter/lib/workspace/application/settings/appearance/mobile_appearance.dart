@@ -56,23 +56,24 @@ class MobileAppearance extends BaseAppearance {
           )
         : ColorScheme(
             brightness: brightness,
-            primary: _primaryColor,
-            onPrimary: Colors.black,
-            secondary: const Color(0xff2d2d2d), //temp
+            // Zenda: white and grey only.
+            primary: const Color(0xFFEDEDED),
+            onPrimary: const Color(0xFF111111),
+            secondary: const Color(0xFF1C1C1C),
             onSecondary: Colors.white,
-            tertiary: const Color(0xff858585), // temp
-            error: const Color(0xffFB006D),
-            onError: const Color(0xffFB006D),
-            outline: _hintColorInDarkMode,
-            outlineVariant: Colors.black,
+            tertiary: const Color(0xff9A9A9A),
+            error: const Color.fromRGBO(235, 87, 87, 1),
+            onError: const Color.fromRGBO(235, 87, 87, 1),
+            outline: const Color(0xFF3A3A3A),
+            outlineVariant: const Color(0xFF2C2C2C),
             //Snack bar
-            surface: const Color(0xFF171A1F),
-            onSurface: const Color(0xffC5C6C7), // text/body color
-            surfaceContainerHighest: theme.sidebarBg,
+            surface: const Color(0xFF1C1C1C),
+            onSurface: const Color(0xffE6E6E6), // text/body color
+            surfaceContainerHighest: const Color(0xFF1C1C1C),
           );
     final hintColor = isLight ? const Color(0x991F2329) : _hintColorInDarkMode;
     final onBackground = isLight ? _onBackgroundColor : Colors.white;
-    final background = isLight ? Colors.white : const Color(0xff121212);
+    final background = isLight ? Colors.white : const Color(0xFF111111);
 
     return ThemeData(
       useMaterial3: false,
@@ -262,7 +263,7 @@ class MobileAppearance extends BaseAppearance {
             fontSize: FontSizes.s11,
             color: theme.shader3,
           ),
-          calloutBGColor: theme.hoverBG3,
+          calloutBGColor: isLight ? theme.hoverBG3 : const Color(0xFF1C1C1C),
           tableCellBGColor: theme.surface,
           caption: fontStyle.copyWith(
             fontSize: FontSizes.s11,

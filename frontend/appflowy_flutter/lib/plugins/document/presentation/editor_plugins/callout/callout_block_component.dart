@@ -46,7 +46,8 @@ Node calloutNode({
   EmojiIconData? emoji,
   Color? defaultColor,
 }) {
-  final defaultEmoji = emoji ?? EmojiIconData.emoji('📌');
+  // Zenda: callouts are plain grey cards without an icon by default.
+  final defaultEmoji = emoji ?? EmojiIconData.emoji('');
   final attributes = {
     CalloutBlockKeys.delta: (delta ?? Delta()).toJson(),
     CalloutBlockKeys.icon: defaultEmoji.emoji,
@@ -173,6 +174,9 @@ class _CalloutBlockComponentWidgetState
     final type =
         node.attributes[CalloutBlockKeys.iconType] ?? FlowyIconType.emoji;
     EmojiIconData result = EmojiIconData.emoji('📌');
+    if (icon is String && icon.isEmpty) {
+      return EmojiIconData.emoji('');
+    }
     try {
       result = EmojiIconData(FlowyIconType.values.byName(type), icon);
     } catch (_) {}
@@ -203,7 +207,9 @@ class _CalloutBlockComponentWidgetState
           left: UniversalPlatform.isMobile ? 0 : cachedLeft,
           child: Container(
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(6.0)),
+              borderRadius: BorderRadius.all(
+                Radius.circular(UniversalPlatform.isMobile ? 14.0 : 6.0),
+              ),
               color: backgroundColor,
             ),
           ),
@@ -240,12 +246,17 @@ class _CalloutBlockComponentWidgetState
     );
     final (emojiSize, emojiButtonSize) = calculateEmojiSize();
     final documentId = context.read<DocumentBloc?>()?.documentId;
+    final noIcon = emoji.emoji.isEmpty;
     Widget child = Container(
       decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(6.0)),
+        borderRadius: BorderRadius.all(
+          Radius.circular(UniversalPlatform.isMobile ? 14.0 : 6.0),
+        ),
         color: withBackgroundColor ? backgroundColor : null,
       ),
-      padding: widget.inlinePadding(widget.node),
+      padding: noIcon && UniversalPlatform.isMobile
+          ? const EdgeInsets.symmetric(horizontal: 10, vertical: 8)
+          : widget.inlinePadding(widget.node),
       width: double.infinity,
       alignment: alignment,
       child: Row(
@@ -255,7 +266,7 @@ class _CalloutBlockComponentWidgetState
         children: [
           const HSpace(6.0),
           // the emoji picker button for the note
-          EmojiPickerButton(
+          if (!noIcon) EmojiPickerButton(
             // force to refresh the popover state
             key: ValueKey(widget.node.id + emoji.emoji),
             enable: editorState.editable,

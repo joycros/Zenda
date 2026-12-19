@@ -6,6 +6,7 @@ import 'package:appflowy/plugins/document/presentation/editor_plugins/mobile_too
 import 'package:appflowy/plugins/document/presentation/editor_plugins/mobile_toolbar_v3/appflowy_mobile_toolbar.dart';
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:flutter/material.dart';
+import 'package:appflowy/zenda/zenda_style.dart';
 
 // build the toolbar item, like Aa, +, image ...
 typedef AppFlowyMobileToolbarItemBuilder = Widget Function(
@@ -123,12 +124,19 @@ class _AppFlowyMobileToolbarIconItemState
                     ? theme.toolbarItemSelectedBackgroundColor
                     : null,
               ),
-              child: FlowySvg(
-                widget.icon!,
-                color: enable
-                    ? theme.toolbarItemIconColor
-                    : theme.toolbarItemIconDisabledColor,
-              ),
+              child: _zendaIcon(
+                    widget.icon!,
+                    enable
+                        ? theme.toolbarItemIconColor
+                        : theme.toolbarItemIconDisabledColor,
+                    isSelected,
+                  ) ??
+                  FlowySvg(
+                    widget.icon!,
+                    color: enable
+                        ? theme.toolbarItemIconColor
+                        : theme.toolbarItemIconDisabledColor,
+                  ),
             ),
       ),
     );
@@ -144,4 +152,41 @@ class _AppFlowyMobileToolbarIconItemState
           : widget.isSelected?.call() ?? false;
     });
   }
+}
+
+/// Zenda: thin outline icons for the keyboard toolbar.
+Widget? _zendaIcon(FlowySvgData icon, Color color, bool selected) {
+  if (icon == FlowySvgs.m_toolbar_aa_m) {
+    return Center(
+      child: Text(
+        'Aa',
+        style: TextStyle(
+          fontFamily: 'Inter',
+          fontSize: 19,
+          height: 1.1,
+          color: color,
+        ),
+      ),
+    );
+  }
+  final IconData? data = switch (icon) {
+    FlowySvgs.m_toolbar_add_m =>
+      selected ? ZIcons.plus : ZIcons.circlePlus,
+    FlowySvgs.m_toolbar_checkbox_m => ZIcons.squareCheck,
+    FlowySvgs.m_toolbar_bulleted_list_m => ZIcons.list,
+    FlowySvgs.m_toolbar_numbered_list_m => ZIcons.listOrdered,
+    FlowySvgs.media_s => ZIcons.paperclip,
+    FlowySvgs.m_toolbar_bold_m => ZIcons.bold,
+    FlowySvgs.m_toolbar_italic_m => ZIcons.italic,
+    FlowySvgs.m_toolbar_underline_m => ZIcons.underline,
+    FlowySvgs.m_toolbar_strike_m => ZIcons.strikethrough,
+    FlowySvgs.m_aa_font_color_m => ZIcons.baseline,
+    FlowySvgs.m_toolbar_link_m => ZIcons.link,
+    FlowySvgs.m_aa_indent_m => ZIcons.indentIncrease,
+    FlowySvgs.m_aa_outdent_m => ZIcons.indentDecrease,
+    FlowySvgs.m_toolbar_more_s => ZIcons.ellipsis,
+    _ => null,
+  };
+  if (data == null) return null;
+  return Icon(data, size: 24, color: color);
 }

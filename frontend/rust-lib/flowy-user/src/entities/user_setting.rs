@@ -79,8 +79,9 @@ const DEFAULT_RESET_VALUE: fn() -> bool = || APPEARANCE_RESET_AS_DEFAULT;
 #[derive(ProtoBuf_Enum, Serialize, Deserialize, Clone, Debug, Default)]
 pub enum ThemeModePB {
   Light = 0,
-  Dark = 1,
+  // Zenda: dark is the default theme.
   #[default]
+  Dark = 1,
   System = 2,
 }
 

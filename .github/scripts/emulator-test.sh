@@ -41,20 +41,27 @@ sleep 2
 cd frontend/appflowy_flutter
 DEVICE=$(adb devices | awk 'NR==2{print $1}')
 export ORG_GRADLE_PROJECT_zendaAbi=x86_64
-if flutter test integration_test/zenda/zenda_1_first_run_test.dart -d "$DEVICE" 2>&1 | tee "$OUT/test-1.txt"; then
-  ok "run 1: no sign-in, workspace name header, note created, second workspace, switching"
+export ZENDA_SHOTS="$OUT"
+# flutter drive with --keep-app-running: unlike "flutter test" it does not
+# uninstall the app afterwards, so run 2 really reopens the data of run 1.
+drive() {
+  flutter drive --driver=test_driver/integration_test.dart --target="$1" \
+    -d "$DEVICE" --keep-app-running
+}
+if drive integration_test/zenda/zenda_1_first_run_test.dart 2>&1 | tee "$OUT/test-1.txt"; then
+  ok "run 1: no sign-in, sample workspace, redesigned screens, note, trash, workspaces, icon"
 else
   fail "run 1 failed"
 fi
-grep -qE "Test failed|Some tests failed|[1-9][0-9]* failed" "$OUT/test-1.txt" && fail "run 1 reported failures"
+grep -qE "Test failed|Some tests failed|Failure Details|[1-9][0-9]* failed" "$OUT/test-1.txt" && fail "run 1 reported failures"
 adb shell am force-stop $PKG
 sleep 3
-if flutter test integration_test/zenda/zenda_2_after_restart_test.dart -d "$DEVICE" 2>&1 | tee "$OUT/test-2.txt"; then
-  ok "run 2: note and workspaces still there after restart"
+if drive integration_test/zenda/zenda_2_after_restart_test.dart 2>&1 | tee "$OUT/test-2.txt"; then
+  ok "run 2: after a restart the note, workspaces, icon, trash and language are still there"
 else
   fail "run 2 failed"
 fi
-grep -qE "Test failed|Some tests failed|[1-9][0-9]* failed" "$OUT/test-2.txt" && fail "run 2 reported failures"
+grep -qE "Test failed|Some tests failed|Failure Details|[1-9][0-9]* failed" "$OUT/test-2.txt" && fail "run 2 reported failures"
 cd - >/dev/null
 
 # 4. Back to the release build on top of the same data, screenshots.

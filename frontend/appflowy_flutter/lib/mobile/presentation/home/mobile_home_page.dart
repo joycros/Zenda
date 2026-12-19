@@ -1,8 +1,5 @@
 import 'package:appflowy/features/workspace/data/repositories/rust_workspace_repository_impl.dart';
 import 'package:appflowy/generated/locale_keys.g.dart';
-import 'package:appflowy/mobile/presentation/home/mobile_home_page_header.dart';
-import 'package:appflowy/mobile/presentation/home/tab/mobile_space_tab.dart';
-import 'package:appflowy/mobile/presentation/home/tab/space_order_bloc.dart';
 import 'package:appflowy/shared/feature_flags.dart';
 import 'package:appflowy/shared/loading.dart';
 import 'package:appflowy/startup/startup.dart';
@@ -10,12 +7,9 @@ import 'package:appflowy/user/application/auth/auth_service.dart';
 import 'package:appflowy/user/application/reminder/reminder_bloc.dart';
 import 'package:appflowy/workspace/application/command_palette/command_palette_bloc.dart';
 import 'package:appflowy/workspace/application/favorite/favorite_bloc.dart';
-import 'package:appflowy/workspace/application/menu/sidebar_sections_bloc.dart';
 import 'package:appflowy/workspace/application/recent/cached_recent_service.dart';
-import 'package:appflowy/workspace/application/sidebar/space/space_bloc.dart';
 import 'package:appflowy/workspace/application/user/user_workspace_bloc.dart';
 import 'package:appflowy/workspace/presentation/home/errors/workspace_failed_screen.dart';
-import 'package:appflowy/workspace/presentation/home/home_sizes.dart';
 import 'package:appflowy/workspace/presentation/home/menu/menu_shared_state.dart';
 import 'package:appflowy/workspace/presentation/widgets/dialogs.dart';
 import 'package:appflowy_backend/dispatch/dispatch.dart';
@@ -28,36 +22,51 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
+import 'package:appflowy/zenda/seed/zenda_workspace_setup.dart';
+import 'package:appflowy/zenda/zenda_style.dart';
+import 'package:appflowy/zenda/home/zenda_home.dart';
 
-class MobileHomeScreen extends StatelessWidget {
+class MobileHomeScreen extends StatefulWidget {
   const MobileHomeScreen({super.key});
 
   static const routeName = '/home';
 
   @override
+  State<MobileHomeScreen> createState() => _MobileHomeScreenState();
+}
+
+class _MobileHomeScreenState extends State<MobileHomeScreen> {
+  late final Future<List<Object?>> _load = _loadHome();
+
+  Future<List<Object?>> _loadHome() async {
+    final user = await getIt<AuthService>().getUser();
+    final profile = user.fold((s) => s, (e) => null);
+    if (profile != null) {
+      // Zenda: sample workspace on the first launch, tidy spaces,
+      // default workspace.
+      await ZendaWorkspaceSetup.prepare(userId: profile.id);
+    }
+    final workspace = await FolderEventGetCurrentWorkspaceSetting().send();
+    return [
+      workspace.fold((s) => s, (e) => null),
+      profile,
+    ];
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: Future.wait([
-        FolderEventGetCurrentWorkspaceSetting().send(),
-        getIt<AuthService>().getUser(),
-      ]),
+    return FutureBuilder<List<Object?>>(
+      future: _load,
       builder: (context, snapshots) {
         if (!snapshots.hasData) {
-          return const Center(child: CircularProgressIndicator.adaptive());
+          return const ColoredBox(
+            color: ZColors.bg,
+            child: SizedBox.expand(),
+          );
         }
 
-        final workspaceLatest = snapshots.data?[0].fold(
-          (workspaceLatestPB) {
-            return workspaceLatestPB as WorkspaceLatestPB?;
-          },
-          (error) => null,
-        );
-        final userProfile = snapshots.data?[1].fold(
-          (userProfilePB) {
-            return userProfilePB as UserProfilePB?;
-          },
-          (error) => null,
-        );
+        final workspaceLatest = snapshots.data?[0] as WorkspaceLatestPB?;
+        final userProfile = snapshots.data?[1] as UserProfilePB?;
 
         // In the unlikely case either of the above is null, eg.
         // when a workspace is already open this can happen.
@@ -66,6 +75,7 @@ class MobileHomeScreen extends StatelessWidget {
         }
 
         return Scaffold(
+          backgroundColor: ZColors.bg,
           body: SafeArea(
             bottom: false,
             child: Provider.value(
@@ -194,57 +204,11 @@ class _HomePageState extends State<_HomePage> {
 
         final workspaceId = state.currentWorkspace!.workspaceId;
 
-        return Column(
+        // Zenda home (ana-sayfa-taslak)
+        return ZendaHome(
           key: ValueKey('mobile_home_page_$workspaceId'),
-          children: [
-            // Header
-            Padding(
-              padding: const EdgeInsets.only(
-                left: HomeSpaceViewSizes.mHorizontalPadding,
-                right: 8.0,
-              ),
-              child: MobileHomePageHeader(
-                userProfile: widget.userProfile,
-              ),
-            ),
-
-            Expanded(
-              child: MultiBlocProvider(
-                providers: [
-                  BlocProvider(
-                    create: (_) =>
-                        SpaceOrderBloc()..add(const SpaceOrderEvent.initial()),
-                  ),
-                  BlocProvider(
-                    create: (_) => SidebarSectionsBloc()
-                      ..add(
-                        SidebarSectionsEvent.initial(
-                          widget.userProfile,
-                          workspaceId,
-                        ),
-                      ),
-                  ),
-                  BlocProvider(
-                    create: (_) =>
-                        FavoriteBloc()..add(const FavoriteEvent.initial()),
-                  ),
-                  BlocProvider(
-                    create: (_) => SpaceBloc(
-                      userProfile: widget.userProfile,
-                      workspaceId: workspaceId,
-                    )..add(
-                        const SpaceEvent.initial(
-                          openFirstPage: false,
-                        ),
-                      ),
-                  ),
-                ],
-                child: MobileHomePageTab(
-                  userProfile: widget.userProfile,
-                ),
-              ),
-            ),
-          ],
+          userProfile: widget.userProfile,
+          workspaceId: workspaceId,
         );
       },
     );

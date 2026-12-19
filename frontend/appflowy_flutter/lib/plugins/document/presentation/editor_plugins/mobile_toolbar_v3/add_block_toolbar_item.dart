@@ -6,49 +6,45 @@ import 'package:appflowy/mobile/presentation/base/type_option_menu_item.dart';
 import 'package:appflowy/mobile/presentation/bottom_sheet/bottom_sheet.dart';
 import 'package:appflowy/plugins/document/presentation/editor_plugins/mobile_toolbar_v3/aa_menu/_toolbar_theme.dart';
 import 'package:appflowy/plugins/document/presentation/editor_plugins/plugins.dart';
-import 'package:appflowy/startup/tasks/app_widget.dart';
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import 'add_block_menu_item_builder.dart';
+import 'package:appflowy/zenda/note/zenda_add_block_menu.dart';
 
 @visibleForTesting
 const addBlockToolbarItemKey = ValueKey('add_block_toolbar_item');
 
+/// Which toolbar menu is open ('add' or 'aa'), so only its button is
+/// highlighted.
+final ValueNotifier<String?> zendaOpenToolbarMenu = ValueNotifier(null);
+
+// Zenda: the "+" menu opens in the keyboard's place (ekle-menusu-taslak).
 final addBlockToolbarItem = AppFlowyMobileToolbarItem(
-  itemBuilder: (context, editorState, service, __, onAction) {
+  itemBuilder: (context, editorState, service, onMenu, __) {
     return AppFlowyMobileToolbarIconItem(
       key: addBlockToolbarItemKey,
       editorState: editorState,
       icon: FlowySvgs.m_toolbar_add_m,
+      keepSelectedStatus: true,
+      isSelected: () =>
+          service.showMenuNotifier.value && zendaOpenToolbarMenu.value == 'add',
       onTap: () {
-        final selection = editorState.selection;
-        service.closeKeyboard();
-
-        // delay to wait the keyboard closed.
-        Future.delayed(const Duration(milliseconds: 100), () async {
-          unawaited(
-            editorState.updateSelectionWithReason(
-              selection,
-              extraInfo: {
-                selectionExtraInfoDisableMobileToolbarKey: true,
-                selectionExtraInfoDisableFloatingToolbar: true,
-                selectionExtraInfoDoNotAttachTextService: true,
-              },
-            ),
-          );
-          keepEditorFocusNotifier.increase();
-          final didAddBlock = await showAddBlockMenu(
-            AppGlobals.rootNavKey.currentContext!,
-            editorState: editorState,
-            selection: selection!,
-          );
-          if (didAddBlock != true) {
-            unawaited(editorState.updateSelectionWithReason(selection));
-          }
-        });
+        zendaOpenToolbarMenu.value = 'add';
+        onMenu?.call();
       },
+    );
+  },
+  menuBuilder: (context, editorState, service) {
+    final selection = editorState.selection;
+    if (selection == null) {
+      return const SizedBox.shrink();
+    }
+    return ZendaAddBlockMenu(
+      editorState: editorState,
+      selection: selection,
+      service: service,
     );
   },
 );

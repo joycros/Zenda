@@ -24,6 +24,7 @@ import 'package:appflowy_backend/protobuf/flowy-folder/view.pb.dart';
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:appflowy/zenda/note/zenda_note_widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
 import 'package:universal_platform/universal_platform.dart';
@@ -66,6 +67,9 @@ class _DocumentPageState extends State<DocumentPage>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    if (zendaActiveEditor.value == editorState) {
+      zendaActiveEditor.value = null;
+    }
     documentBloc.close();
 
     super.dispose();
@@ -117,6 +121,12 @@ class _DocumentPageState extends State<DocumentPage>
 
               final editorState = state.editorState;
               this.editorState = editorState;
+              if (editorState != null &&
+                  zendaActiveEditor.value != editorState) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) zendaActiveEditor.value = editorState;
+                });
+              }
               final error = state.error;
               if (error != null || editorState == null) {
                 Log.error(error);

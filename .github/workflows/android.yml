@@ -149,12 +149,44 @@ jobs:
         working-directory: frontend/appflowy_flutter
         run: flutter analyze --no-fatal-infos --no-fatal-warnings lib integration_test/zenda
 
-      - name: Build release APK (arm64-v8a)
+      - name: Build release APK (arm64-v8a, signed with the Zenda key)
         working-directory: frontend/appflowy_flutter
+        env:
+          ZENDA_KEYSTORE_B64: ${{ secrets.ZENDA_KEYSTORE_B64 }}
+          ZENDA_STORE_PASSWORD: ${{ secrets.ZENDA_STORE_PASSWORD }}
+          ZENDA_KEY_ALIAS: ${{ secrets.ZENDA_KEY_ALIAS }}
+          ZENDA_KEY_PASSWORD: ${{ secrets.ZENDA_KEY_PASSWORD }}
         run: |
-          flutter build apk --release --target-platform android-arm64 -PzendaAbi=arm64-v8a
+          set -euo pipefail
           mkdir -p $RUNNER_TEMP/out
-          cp build/app/outputs/flutter-apk/app-release.apk $RUNNER_TEMP/out/Zenda-arm64-v8a-debugsigned.apk
+          VERSION=$(grep '^version:' pubspec.yaml | sed -E 's/version: *([^+]*).*/\1/')
+          SIGNED=0
+          if [ -n "${ZENDA_KEYSTORE_B64:-}" ]; then
+            # the key never leaves the runner; secrets are masked in the log
+            printf '%s' "$ZENDA_KEYSTORE_B64" | base64 -di > $RUNNER_TEMP/zenda-release.jks
+            {
+              echo "storeFile=$RUNNER_TEMP/zenda-release.jks"
+              echo "storePassword=$ZENDA_STORE_PASSWORD"
+              echo "keyAlias=$ZENDA_KEY_ALIAS"
+              echo "keyPassword=$ZENDA_KEY_PASSWORD"
+            } > android/key.properties
+            SIGNED=1
+          fi
+          status=0
+          flutter build apk --release --target-platform android-arm64 -PzendaAbi=arm64-v8a || status=$?
+          rm -f android/key.properties $RUNNER_TEMP/zenda-release.jks
+          if [ "$status" != 0 ]; then
+            echo "::error::release build failed (exit $status)"
+            exit "$status"
+          fi
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs build/app/outputs/flutter-apk/app-release.apk | grep -E "Signer #1 certificate (DN|SHA-256)"
+          if [ "$SIGNED" = 1 ]; then
+            cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/out/Zenda_v${VERSION}.apk"
+          else
+            echo "::warning::no Zenda signing key in the secrets, the APK is signed with the debug key"
+            cp build/app/outputs/flutter-apk/app-release.apk $RUNNER_TEMP/out/Zenda-arm64-v8a-debugsigned.apk
+          fi
 
       - name: Build release APK (x86_64, for the emulator)
         working-directory: frontend/appflowy_flutter
@@ -193,15 +225,16 @@ jobs:
           path: ${{ runner.temp }}/shots
           retention-days: 14
 
-      # Only when started by hand (workflow_dispatch): hands the arm64 APK
-      # (debug-key signed), screenshots and test results to a temporary
-      # "ci-out" branch, so the APK can be signed with the Zenda key outside
-      # GitHub. Delete the branch afterwards.
+      # Only when started by hand (workflow_dispatch): hands the signed arm64
+      # APK, screenshots and test results to a temporary "ci-out" branch
+      # (artifacts can't be downloaded from the build sessions). The key and
+      # passwords are never part of it. Delete the branch afterwards.
       - name: Hand over APK and test results (branch ci-out)
         if: always() && github.event_name == 'workflow_dispatch'
         run: |
           mkdir -p $RUNNER_TEMP/handoff && cd $RUNNER_TEMP/handoff
           git init -q -b ci-out
+          cp $RUNNER_TEMP/out/Zenda_v*.apk . 2>/dev/null || true
           cp $RUNNER_TEMP/out/Zenda-arm64-v8a-debugsigned.apk . 2>/dev/null || true
           cp -r $RUNNER_TEMP/shots shots 2>/dev/null || true
           echo "${{ github.sha }}" > SOURCE_COMMIT

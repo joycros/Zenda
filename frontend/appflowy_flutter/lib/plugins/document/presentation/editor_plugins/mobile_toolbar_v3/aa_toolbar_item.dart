@@ -15,10 +15,14 @@ final aaToolbarItem = AppFlowyMobileToolbarItem(
   itemBuilder: (context, editorState, service, onMenu, _) {
     return AppFlowyMobileToolbarIconItem(
       editorState: editorState,
-      isSelected: () => service.showMenuNotifier.value,
+      isSelected: () =>
+          service.showMenuNotifier.value && zendaOpenToolbarMenu.value == 'aa',
       keepSelectedStatus: true,
       icon: FlowySvgs.m_toolbar_aa_m,
-      onTap: () => onMenu?.call(),
+      onTap: () {
+        zendaOpenToolbarMenu.value = 'aa';
+        onMenu?.call();
+      },
     );
   },
   menuBuilder: (context, editorState, service) {

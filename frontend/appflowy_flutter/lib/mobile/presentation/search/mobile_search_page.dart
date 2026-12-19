@@ -3,6 +3,8 @@ import 'package:appflowy/startup/startup.dart';
 import 'package:appflowy/user/application/auth/auth_service.dart';
 import 'package:appflowy/workspace/application/command_palette/command_palette_bloc.dart';
 import 'package:appflowy/workspace/presentation/home/errors/workspace_failed_screen.dart';
+import 'package:appflowy/zenda/zenda_style.dart';
+import 'package:appflowy/zenda/zenda_utils.dart';
 import 'package:appflowy_backend/dispatch/dispatch.dart';
 import 'package:appflowy_backend/protobuf/flowy-folder/workspace.pb.dart';
 import 'package:appflowy_backend/protobuf/flowy-user/protobuf.dart';
@@ -95,9 +97,11 @@ class _MobileSearchPageState extends State<MobileSearchPage> {
   Widget build(BuildContext context) {
     return BlocBuilder<CommandPaletteBloc, CommandPaletteState>(
       builder: (context, state) {
-        return SafeArea(
-          child: Scaffold(
-            body: Column(
+        zWatchLocale(context);
+        return Scaffold(
+          backgroundColor: ZColors.bg,
+          body: SafeArea(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 MobileSearchTextfield(
@@ -121,14 +125,18 @@ class _MobileSearchPageState extends State<MobileSearchPage> {
                       return true;
                     },
                     child: SingleChildScrollView(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Column(
-                          children: [
-                            if (enableShowAISearch) MobileSearchAskAiEntrance(),
-                            MobileSearchResult(),
-                          ],
-                        ),
+                      padding: const EdgeInsets.only(bottom: 120),
+                      child: Column(
+                        children: [
+                          if (enableShowAISearch)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                              ),
+                              child: MobileSearchAskAiEntrance(),
+                            ),
+                          MobileSearchResult(),
+                        ],
                       ),
                     ),
                   ),

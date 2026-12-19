@@ -2,6 +2,7 @@
 // from run 1 is still there and the sample workspace was not added again.
 import 'dart:convert';
 
+import 'package:appflowy/mobile/presentation/presentation.dart';
 import 'package:appflowy/plugins/trash/application/trash_service.dart';
 import 'package:appflowy/workspace/application/user/user_workspace_bloc.dart';
 import 'package:appflowy/zenda/export/zenda_export.dart';
@@ -114,8 +115,23 @@ void main() {
     await tester.tap(find.text(kNoteTitle).first);
     await tester.pumpAndSettle(const Duration(seconds: 2));
     await shot(tester, '43-acik-not');
+    await tapKey(tester, 'zenda_note_palette');
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await shot(tester, '43b-acik-sayfa-stili');
+    await closeSheet(tester);
     await tapKey(tester, 'zenda_note_back');
     await tester.pumpAndSettle(const Duration(seconds: 1));
+
+    await tester.tapButton(
+      find.byKey(BottomNavigationBarItemType.search.valueKey),
+    );
+    await tester.pumpUntilFound(
+      find.byKey(const ValueKey('zenda_search_field')),
+    );
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await shot(tester, '44-acik-arama');
+    await tapKey(tester, 'zenda_search_back');
+    await tester.pumpUntilFound(workspaceNameFinder);
 
     // v1.0.2: the export button in Settings opens the share sheet without
     // an error (the share sheet itself is left open, this is the last step).

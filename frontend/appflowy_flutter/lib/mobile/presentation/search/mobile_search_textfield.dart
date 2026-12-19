@@ -1,11 +1,10 @@
-import 'package:appflowy/generated/flowy_svgs.g.dart';
 import 'package:appflowy/mobile/presentation/mobile_bottom_navigation_bar.dart';
 import 'package:appflowy/shared/popup_menu/appflowy_popup_menu.dart';
 import 'package:appflowy/startup/startup.dart';
 import 'package:appflowy/startup/tasks/af_navigator_observer.dart';
 import 'package:appflowy/user/application/reminder/reminder_bloc.dart';
 import 'package:appflowy_backend/log.dart';
-import 'package:appflowy_ui/appflowy_ui.dart';
+import 'package:appflowy/zenda/zenda_style.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -64,60 +63,72 @@ class _MobileSearchTextfieldState extends State<MobileSearchTextfield>
 
   @override
   Widget build(BuildContext context) {
-    final theme = AppFlowyTheme.of(context);
-    return Container(
-      height: 42,
-      margin: EdgeInsets.symmetric(vertical: 8),
-      padding: EdgeInsets.only(left: 4, right: 16),
+    // Zenda: round back button and a soft grey search field (no blue border)
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(ZSizes.hPad, 8, ZSizes.hPad, 4),
       child: ValueListenableBuilder(
         valueListenable: controller,
         builder: (context, _, __) {
           return Row(
             children: [
-              GestureDetector(
-                onTap: () {
-                  if (lastPage.isEmpty) return;
-                  // close the popup menu
-                  closePopupMenu();
-                  try {
-                    BottomNavigationBarItemType label =
-                        BottomNavigationBarItemType.values.byName(lastPage);
-                    if (label == BottomNavigationBarItemType.search) {
-                      label = BottomNavigationBarItemType.home;
-                    }
-                    if (label == BottomNavigationBarItemType.notification) {
-                      getIt<ReminderBloc>().add(const ReminderEvent.refresh());
-                    }
-                    bottomNavigationBarItemType.value = label.label;
-                    final routeName = label.routeName;
-                    if (routeName != null) GoRouter.of(context).go(routeName);
-                  } on ArgumentError {
-                    Log.error(
-                      'lastPage: [$lastPage] cannot be converted to BottomNavigationBarItemType',
-                    );
-                  }
-                },
-                child: SizedBox.square(
-                  dimension: 40,
-                  child: Center(
-                    child: FlowySvg(
-                      FlowySvgs.search_page_arrow_left_m,
-                      size: Size.square(20),
-                      color: theme.iconColorScheme.primary,
-                    ),
-                  ),
-                ),
+              ZRoundButton(
+                key: const ValueKey('zenda_search_back'),
+                icon: ZIcons.chevronLeft,
+                iconSize: 22,
+                onTap: () => _goBack(context),
               ),
+              const SizedBox(width: 10),
               Expanded(
-                child: TextFormField(
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
-                  focusNode: focusNode,
-                  textAlign: TextAlign.left,
-                  controller: controller,
-                  style: theme.textStyle.heading4.standard(
-                    color: theme.textColorScheme.primary,
+                child: Container(
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: ZColors.card,
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                  decoration: buildInputDecoration(context),
+                  child: Row(
+                    children: [
+                      const SizedBox(width: 12),
+                      Icon(
+                        ZIcons.search,
+                        size: 20,
+                        color: ZColors.textSecondary,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: TextField(
+                          key: const ValueKey('zenda_search_field'),
+                          focusNode: focusNode,
+                          controller: controller,
+                          textAlign: TextAlign.left,
+                          style: zText(16.5),
+                          cursorColor: ZColors.text,
+                          decoration: InputDecoration(
+                            isCollapsed: true,
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            hintText: widget.hintText,
+                            hintStyle: zText(16.5, color: ZColors.textMuted),
+                          ),
+                        ),
+                      ),
+                      if (controller.text.isNotEmpty)
+                        GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: controller.clear,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            child: Icon(
+                              ZIcons.circleX,
+                              size: 20,
+                              color: ZColors.textSecondary,
+                            ),
+                          ),
+                        )
+                      else
+                        const SizedBox(width: 12),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -127,54 +138,27 @@ class _MobileSearchTextfieldState extends State<MobileSearchTextfield>
     );
   }
 
-  InputDecoration buildInputDecoration(BuildContext context) {
-    final theme = AppFlowyTheme.of(context);
-    final showCancelIcon = controller.text.isNotEmpty;
-    final border = OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(10.0)),
-      borderSide: BorderSide(color: theme.borderColorScheme.primary),
-    );
-    final enableBorder = border.copyWith(
-      borderSide: BorderSide(color: theme.borderColorScheme.themeThick),
-    );
-    final hintStyle = theme.textStyle.heading4.standard(
-      color: theme.textColorScheme.tertiary,
-    );
-    return InputDecoration(
-      hintText: widget.hintText,
-      hintStyle: hintStyle,
-      contentPadding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
-      isDense: true,
-      border: border,
-      enabledBorder: border,
-      focusedBorder: enableBorder,
-      prefixIconConstraints: BoxConstraints.loose(Size(38, 40)),
-      prefixIcon: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
-        child: FlowySvg(
-          FlowySvgs.m_home_search_icon_m,
-          color: theme.iconColorScheme.secondary,
-          size: Size.square(20),
-        ),
-      ),
-      suffixIconConstraints:
-          showCancelIcon ? BoxConstraints.loose(Size(34, 40)) : null,
-      suffixIcon: showCancelIcon
-          ? GestureDetector(
-              onTap: () {
-                controller.clear();
-              },
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(4, 10, 8, 10),
-                child: FlowySvg(
-                  FlowySvgs.search_clear_m,
-                  color: theme.iconColorScheme.tertiary,
-                  size: const Size.square(20),
-                ),
-              ),
-            )
-          : null,
-    );
+  void _goBack(BuildContext context) {
+    if (lastPage.isEmpty) return;
+    // close the popup menu
+    closePopupMenu();
+    try {
+      BottomNavigationBarItemType label =
+          BottomNavigationBarItemType.values.byName(lastPage);
+      if (label == BottomNavigationBarItemType.search) {
+        label = BottomNavigationBarItemType.home;
+      }
+      if (label == BottomNavigationBarItemType.notification) {
+        getIt<ReminderBloc>().add(const ReminderEvent.refresh());
+      }
+      bottomNavigationBarItemType.value = label.label;
+      final routeName = label.routeName;
+      if (routeName != null) GoRouter.of(context).go(routeName);
+    } on ArgumentError {
+      Log.error(
+        'lastPage: [$lastPage] cannot be converted to BottomNavigationBarItemType',
+      );
+    }
   }
 
   Future<void> makeSureHasFocus() async {

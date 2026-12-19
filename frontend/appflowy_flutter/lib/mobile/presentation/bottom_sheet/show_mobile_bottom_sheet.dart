@@ -73,9 +73,10 @@ Future<T?> showMobileBottomSheet<T>(
     ),
   );
 
+  // Zenda: same sheet colour as the rest of the app
   backgroundColor ??= Theme.of(context).brightness == Brightness.light
-      ? const Color(0xFFF7F8FB)
-      : const Color(0xFF23262B);
+      ? const Color(0xFFF2F2F2)
+      : const Color(0xFF1C1C1C);
   barrierColor ??= Colors.black.withValues(alpha: 0.3);
 
   return showModalBottomSheet<T>(

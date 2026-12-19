@@ -1,12 +1,11 @@
 import 'package:appflowy/generated/locale_keys.g.dart';
 import 'package:appflowy/workspace/application/command_palette/command_palette_bloc.dart';
 import 'package:appflowy/workspace/application/view/view_ext.dart';
-import 'package:appflowy/workspace/presentation/command_palette/widgets/search_icon.dart';
 import 'package:appflowy_backend/protobuf/flowy-folder/view.pb.dart';
 import 'package:appflowy_backend/protobuf/flowy-search/result.pb.dart';
-import 'package:appflowy_ui/appflowy_ui.dart';
+import 'package:appflowy/zenda/zenda_style.dart';
+import 'package:appflowy/zenda/zenda_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flowy_infra_ui/widget/spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -25,30 +24,21 @@ class MobileSearchResultCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = AppFlowyTheme.of(context);
-    final commandPaletteState = context.read<CommandPaletteBloc>().state;
+    // Zenda: icon in a grey rounded box, title, grey path (space / parent)
     final displayName = item.displayName.isEmpty
         ? LocaleKeys.menuAppHeader_defaultNewPageName.tr()
         : item.displayName;
-    final titleStyle = theme.textStyle.heading4
-        .standard(color: theme.textColorScheme.primary)
-        .copyWith(height: 24 / 16);
+    final titleStyle = zText(16);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox.square(
-            dimension: 24,
-            child: Center(
-              child: (view?.toSearchResultItem().icon ?? item.icon)
-                  .buildIcon(context),
-            ),
-          ),
-          HSpace(12),
-          Flexible(
+          _icon(),
+          const SizedBox(width: 14),
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 RichText(
                   maxLines: 1,
@@ -57,12 +47,13 @@ class MobileSearchResultCell extends StatelessWidget {
                     content: displayName,
                     normal: titleStyle,
                     highlight: titleStyle.copyWith(
-                      backgroundColor: theme.fillColorScheme.themeSelect,
+                      backgroundColor: ZColors.pill,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
-                buildPath(commandPaletteState, theme),
-                ...buildSummary(theme),
+                buildPath(),
+                ...buildSummary(),
               ],
             ),
           ),
@@ -71,7 +62,29 @@ class MobileSearchResultCell extends StatelessWidget {
     );
   }
 
-  Widget buildPath(CommandPaletteState state, AppFlowyThemeData theme) {
+  Widget _icon() {
+    final icon = view?.toSearchResultItem().icon ?? item.icon;
+    if (icon.ty == ResultIconTypePB.Emoji && icon.value.isNotEmpty) {
+      return SizedBox.square(
+        dimension: ZSizes.iconBox,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: ZColors.box,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Center(
+            child: Text(icon.value, style: const TextStyle(fontSize: 16)),
+          ),
+        ),
+      );
+    }
+    final page = view;
+    return ZIconBox(
+      icon: page != null ? zPageIcon(page) : ZIcons.alignLeft,
+    );
+  }
+
+  Widget buildPath() {
     return BlocProvider(
       key: ValueKey(item.id),
       create: (context) => ViewAncestorBloc(item.id),
@@ -83,34 +96,31 @@ class MobileSearchResultCell extends StatelessWidget {
           if (ancestors.length > 2) {
             displayPath = [ancestors.first.name, '...', ancestors.last.name];
           }
-          return Text(
-            displayPath.join(' / '),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textStyle.body
-                .standard(color: theme.textColorScheme.tertiary),
+          return Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              displayPath.join(' / '),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: zText(13.5, color: ZColors.textSecondary),
+            ),
           );
         },
       ),
     );
   }
 
-  List<Widget> buildSummary(AppFlowyThemeData theme) {
+  List<Widget> buildSummary() {
     if (item.content.isEmpty) return [];
     return [
-      VSpace(theme.spacing.m),
+      const SizedBox(height: 6),
       RichText(
         maxLines: 3,
         overflow: TextOverflow.ellipsis,
         text: buildHighLightSpan(
           content: item.content,
-          normal: theme.textStyle.body
-              .standard(color: theme.textColorScheme.secondary),
-          highlight: theme.textStyle.body
-              .standard(color: theme.textColorScheme.primary)
-              .copyWith(
-                backgroundColor: theme.fillColorScheme.themeSelect,
-              ),
+          normal: zText(13.5, color: ZColors.textSecondary),
+          highlight: zText(13.5).copyWith(backgroundColor: ZColors.pill),
         ),
       ),
     ];

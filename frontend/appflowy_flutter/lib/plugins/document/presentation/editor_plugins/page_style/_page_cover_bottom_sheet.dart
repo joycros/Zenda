@@ -262,7 +262,10 @@ class PageCoverBottomSheet extends StatelessWidget {
             clipBehavior: Clip.antiAlias,
             decoration: ShapeDecoration(
               shape: RoundedRectangleBorder(
-                side: const BorderSide(width: 1.50, color: Color(0xFF00BCF0)),
+                side: BorderSide(
+                  width: 1.50,
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
                 borderRadius: BorderRadius.circular(6),
               ),
             ),

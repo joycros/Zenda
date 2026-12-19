@@ -92,9 +92,41 @@ void main() {
     await shot(tester, '15-not-menusu');
     await closeSheet(tester);
 
+    // page style sheet (palette button), checked for old blue accents
+    await tapKey(tester, 'zenda_note_palette');
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await shot(tester, '15b-sayfa-stili');
+    await closeSheet(tester);
+
     // back to home
     await tapKey(tester, 'zenda_note_back');
     await tester.pumpUntilFound(workspaceNameFinder);
+
+    // v1.0.2: the search screen in the new design
+    await tester.tapButton(
+      find.byKey(BottomNavigationBarItemType.search.valueKey),
+    );
+    await tester.pumpUntilFound(
+      find.byKey(const ValueKey('zenda_search_field')),
+    );
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    expect(find.byKey(const ValueKey('zenda_search_back')), findsOneWidget);
+    await shot(tester, '22-arama');
+    await tester.enterText(
+      find.byKey(const ValueKey('zenda_search_field')),
+      'Zenda',
+    );
+    await tester.pumpAndSettle(const Duration(seconds: 3));
+    await shot(tester, '23-arama-sonuc');
+    await tester.enterText(
+      find.byKey(const ValueKey('zenda_search_field')),
+      'qqqxyz',
+    );
+    await tester.pumpAndSettle(const Duration(seconds: 3));
+    await shot(tester, '24-arama-sonuc-yok');
+    await tapKey(tester, 'zenda_search_back');
+    await tester.pumpUntilFound(workspaceNameFinder);
+    await tester.pumpAndSettle(const Duration(seconds: 1));
 
     // 5. A second note goes to the trash.
     final current = await FolderEventReadCurrentWorkspace().send();

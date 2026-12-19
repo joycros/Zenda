@@ -167,7 +167,14 @@ void main() {
     expect(find.text('Courses'), findsOneWidget);
     expect(find.text('Physical Constants'), findsWidgets);
     expectMoreButtonAtRightEdge(tester);
+    await expectSeedBlocksIntact(tester);
     await shot(tester, '20-fizik-alani');
+
+    await tester.tap(find.text('Physical Constants').first);
+    await tester.pumpAndSettle(const Duration(seconds: 2));
+    await shot(tester, '21-fizik-sabitler');
+    await tapKey(tester, 'zenda_note_back');
+    await tester.pumpUntilFound(workspaceNameFinder);
 
     // 8. Back to the first workspace; the note is there.
     await openWorkspaceMenu(tester);

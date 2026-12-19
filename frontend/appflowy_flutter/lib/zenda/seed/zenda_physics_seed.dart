@@ -4,6 +4,7 @@
 import 'package:appflowy/plugins/document/presentation/editor_plugins/plugins.dart';
 import 'package:appflowy/zenda/seed/zenda_workspace_setup.dart';
 import 'package:appflowy_editor/appflowy_editor.dart' hide quoteNode;
+import 'package:flutter/widgets.dart';
 
 const kPhysicsWorkspaceName = 'Physics Department';
 const kPhysicsFavorites = {'Physical Constants', "Maxwell's Equations"};
@@ -27,11 +28,35 @@ Node _toggle(String text, List<Node> children) =>
     toggleListBlockNode(text: text, children: children);
 Node _callout(String text) => calloutNode(delta: Delta()..insert(text));
 Node _quote(String text) => quoteNode(delta: Delta()..insert(text));
-Node _table(List<List<String>> rows) => createSimpleTableBlockNode(
-      columnCount: rows.first.length,
-      rowCount: rows.length,
-      contentBuilder: (r, c) => rows[r][c],
-    );
+/// A table that fits the screen width (no column cut off at the right).
+Node _table(List<List<String>> rows, {List<double>? ratios}) {
+  final columns = rows.first.length;
+  final shares = ratios ?? List.filled(columns, 1.0);
+  final total = shares.fold<double>(0, (a, b) => a + b);
+  final width = _tableWidth();
+  final node = createSimpleTableBlockNode(
+    columnCount: columns,
+    rowCount: rows.length,
+    contentBuilder: (r, c) => rows[r][c],
+  );
+  node.updateAttributes({
+    SimpleTableBlockKeys.columnWidths: {
+      for (var i = 0; i < columns; i++)
+        '$i': (width * shares[i] / total).floorToDouble(),
+    },
+  });
+  return node;
+}
+
+/// Width the editor gives a table on this phone (screen minus margins).
+double _tableWidth() {
+  final views = WidgetsBinding.instance.platformDispatcher.views;
+  if (views.isEmpty) return 320;
+  final view = views.first;
+  final screen = view.physicalSize.width / view.devicePixelRatio;
+  if (screen <= 0) return 320;
+  return (screen - 60).clamp(260.0, 560.0);
+}
 
 final physicsSeed = <ZSeedSpace>[
   ZSeedSpace('Courses', [
@@ -100,7 +125,7 @@ final physicsSeed = <ZSeedSpace>[
                       '∮B·dl = μ₀I + μ₀ε₀ dΦE/dt',
                       'Currents and changing E create B'
                     ],
-                  ]),
+                  ], ratios: [0.27, 0.36, 0.37]),
                   _quote(
                       'Light is an electromagnetic wave travelling at c = 1/√(μ₀ε₀).'),
                 ]),
@@ -179,7 +204,7 @@ final physicsSeed = <ZSeedSpace>[
                 ['Boltzmann constant', 'k_B', '1.381 × 10⁻²³ J/K'],
                 ['Avogadro number', 'N_A', '6.022 × 10²³ 1/mol'],
                 ['Vacuum permittivity', 'ε₀', '8.854 × 10⁻¹² F/m'],
-              ]),
+              ], ratios: [0.37, 0.19, 0.44]),
               _callout('g = 9.81 m/s² near the surface of the Earth.'),
             ]),
   ]),

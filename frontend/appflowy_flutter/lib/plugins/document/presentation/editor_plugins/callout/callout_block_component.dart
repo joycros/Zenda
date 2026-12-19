@@ -51,7 +51,9 @@ Node calloutNode({
   final attributes = {
     CalloutBlockKeys.delta: (delta ?? Delta()).toJson(),
     CalloutBlockKeys.icon: defaultEmoji.emoji,
-    CalloutBlockKeys.iconType: defaultEmoji.type,
+    // Zenda: store the name; the enum itself can't be saved (the whole
+    // block was saved empty and showed a parse error after reopening).
+    CalloutBlockKeys.iconType: defaultEmoji.type.name,
     CalloutBlockKeys.backgroundColor: defaultColor?.toHex(),
   };
   return Node(

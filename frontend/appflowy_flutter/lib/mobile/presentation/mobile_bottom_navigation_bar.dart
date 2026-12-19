@@ -15,6 +15,7 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flowy_infra_ui/flowy_infra_ui.dart';
 import 'package:flutter/material.dart';
+import 'package:appflowy/zenda/zenda_utils.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:appflowy/zenda/zenda_style.dart';
@@ -121,6 +122,7 @@ class _MobileBottomNavigationBarState extends State<MobileBottomNavigationBar> {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     _bottomNavigationBar = switch (bottomNavigationBarType.value) {
       BottomNavigationBarActionType.home =>
         _buildHomePageNavigationBar(context),
@@ -179,6 +181,7 @@ class _NotificationNavigationBarItemIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return BlocProvider.value(
       value: getIt<ReminderBloc>(),
       child: BlocBuilder<ReminderBloc, ReminderState>(
@@ -225,6 +228,7 @@ class _HomePageNavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final bottom = MediaQuery.paddingOf(context).bottom;
     return ClipRect(
       child: BackdropFilter(
@@ -301,6 +305,7 @@ class _ZendaNavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final Widget icon = switch (type) {
       BottomNavigationBarItemType.home =>
         const Icon(ZIcons.panelBottom, size: 23, color: ZColors.text),
@@ -362,6 +367,7 @@ class _NotificationNavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return Container(
       // todo: use real height here.
       height: 90,

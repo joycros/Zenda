@@ -85,6 +85,7 @@ class ZendaAddBlockMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final builder = AddBlockMenuItemBuilder(
       editorState: editorState,
       selection: selection,

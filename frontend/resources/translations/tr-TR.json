@@ -3499,8 +3499,14 @@
       "exportFailed": "Dışa aktarılamadı.",
       "off": "Kapalı",
       "on": "Açık",
-      "pages": "{} sayfa",
-      "spaces": "{} alan",
+      "pages": {
+        "one": "{} sayfa",
+        "other": "{} sayfa"
+      },
+      "spaces": {
+        "one": "{} alan",
+        "other": "{} alan"
+      },
       "rename": "Yeniden adlandır",
       "save": "Kaydet"
     },
@@ -3530,7 +3536,8 @@
     "note": {
       "meta": "Düzenlendi {} · {} kelime",
       "undo": "Geri al",
-      "redo": "İleri al"
+      "redo": "İleri al",
+      "metaOne": "Düzenlendi {} · {} kelime"
     },
     "space": {
       "empty": "Bu alanda henüz sayfa yok. + ile ekle.",
@@ -3570,7 +3577,10 @@
     "trash": {
       "title": "Çöp kutusu",
       "info": "Silinen notlar 30 gün sonra kalıcı olarak silinir.",
-      "daysLeft": "{} gün sonra silinecek",
+      "daysLeft": {
+        "one": "{} gün sonra silinecek",
+        "other": "{} gün sonra silinecek"
+      },
       "tomorrow": "Yarın silinecek",
       "restore": "Geri yükle",
       "restored": "\"{}\" geri yüklendi.",

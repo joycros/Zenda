@@ -46,6 +46,7 @@ class _MobileNotificationsScreenV2State
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     super.build(context);
 
     return BlocProvider<ReminderBloc>.value(
@@ -73,6 +74,7 @@ class MobileNotificationsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return Scaffold(
       backgroundColor: ZColors.bg,
       body: SafeArea(

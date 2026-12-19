@@ -59,6 +59,7 @@ class ZWorkspaceBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final icon = zWorkspaceIcon(workspace.icon);
     return ZIconBox(
       icon: icon,
@@ -182,6 +183,7 @@ class _WorkspaceRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -208,7 +210,7 @@ class _WorkspaceRow extends StatelessWidget {
                         final stats = snapshot.data;
                         if (stats == null) return const SizedBox(height: 2);
                         return Text(
-                          zt('common.pages', args: ['${stats.$1}']),
+                          zPlural('common.pages', stats.$1),
                           style: zText(13.5, color: ZColors.textSecondary),
                         );
                       },
@@ -258,8 +260,8 @@ Future<void> showZWorkspaceMenu(
           title: workspace.name,
           subtitle: stats == null
               ? null
-              : '${zt('common.pages', args: ['${stats.$1}'])} · '
-                  '${zt('common.spaces', args: ['${stats.$2}'])}',
+              : '${zPlural('common.pages', stats.$1)} · '
+                  '${zPlural('common.spaces', stats.$2)}',
           leading: ZWorkspaceBadge(workspace: workspace, size: 48),
         ),
         ZMenuCard(

@@ -3495,8 +3495,14 @@
       "exportFailed": "Could not export.",
       "off": "Off",
       "on": "On",
-      "pages": "{} pages",
-      "spaces": "{} spaces",
+      "pages": {
+        "one": "{} page",
+        "other": "{} pages"
+      },
+      "spaces": {
+        "one": "{} space",
+        "other": "{} spaces"
+      },
       "rename": "Rename",
       "save": "Save"
     },
@@ -3526,7 +3532,8 @@
     "note": {
       "meta": "Edited {} · {} words",
       "undo": "Undo",
-      "redo": "Redo"
+      "redo": "Redo",
+      "metaOne": "Edited {} · {} word"
     },
     "space": {
       "empty": "No pages in this space yet. Tap + to add one.",
@@ -3566,7 +3573,10 @@
     "trash": {
       "title": "Trash",
       "info": "Deleted notes are removed for good after 30 days.",
-      "daysLeft": "Deleted in {} days",
+      "daysLeft": {
+        "one": "Deleted in {} day",
+        "other": "Deleted in {} days"
+      },
       "tomorrow": "Deleted tomorrow",
       "restore": "Restore",
       "restored": "\"{}\" restored.",

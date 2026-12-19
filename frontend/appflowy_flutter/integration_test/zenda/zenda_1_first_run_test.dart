@@ -124,7 +124,7 @@ void main() {
     await shot(tester, '18-calisma-alani-menusu');
     await tapKey(tester, 'zenda_ws_icon');
     await shot(tester, '19-simge-secici');
-    await tapKey(tester, 'zenda_icon_book');
+    await tapKey(tester, 'zenda_icon_zicon:book');
     await tester.pumpAndSettle(const Duration(seconds: 1));
     final second =
         (await allWorkspaces()).firstWhere((w) => w.name == kSecondWorkspace);

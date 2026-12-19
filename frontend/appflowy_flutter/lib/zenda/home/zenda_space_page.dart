@@ -59,6 +59,7 @@ class _ZendaSpacePageState extends State<ZendaSpacePage> {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return ZPage(
       title: _name,
       actions: [

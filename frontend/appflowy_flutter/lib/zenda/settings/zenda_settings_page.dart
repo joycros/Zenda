@@ -18,6 +18,7 @@ class ZendaSettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final appearance = context.watch<AppearanceSettingsCubit>().state;
     final notifications = context.watch<NotificationSettingsCubit>().state;
     final workspaces = context.watch<UserWorkspaceBloc>().state;
@@ -248,6 +249,7 @@ class _AboutPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return ZPage(
       title: zt('settings.about'),
       children: [

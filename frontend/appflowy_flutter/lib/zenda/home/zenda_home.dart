@@ -57,6 +57,7 @@ class _ZendaHomeState extends State<ZendaHome> {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return FutureBuilder<void>(
       future: _ready,
       builder: (context, snapshot) {
@@ -137,6 +138,11 @@ class _ZendaHomeBodyState extends State<_ZendaHomeBody> {
   /// Page and space counts for the workspace list.
   void _updateStats() {
     if (!mounted) return;
+    // names may have changed on a page that was open
+    context
+        .read<RecentViewsBloc>()
+        .add(const RecentViewsEvent.fetchRecentViews());
+    context.read<FavoriteBloc>().add(const FavoriteEvent.fetchFavorites());
     final id =
         context.read<UserWorkspaceBloc>().state.currentWorkspace?.workspaceId;
     final spaceState = context.read<SpaceBloc>().state;
@@ -177,6 +183,7 @@ class _ZendaHomeBodyState extends State<_ZendaHomeBody> {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return MultiBlocListener(
       listeners: [
         BlocListener<SpaceBloc, SpaceState>(
@@ -226,6 +233,7 @@ class _HomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final workspace = context.watch<UserWorkspaceBloc>().state.currentWorkspace;
     final name = workspace?.name ?? '';
     return Padding(
@@ -357,6 +365,7 @@ class _RecentSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final views = context
         .watch<RecentViewsBloc>()
         .state
@@ -424,6 +433,7 @@ class _RecentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return SizedBox(
       width: 150,
       child: Material(
@@ -440,11 +450,16 @@ class _RecentCard extends StatelessWidget {
               children: [
                 ZIconBox(icon: zPageIcon(view)),
                 const Spacer(),
-                Text(
-                  zPageName(view),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: zText(15, weight: FontWeight.w600),
+                FutureBuilder<ViewPB?>(
+                  // read the latest name (it may have been edited)
+                  future: ViewBackendService.getView(view.id)
+                      .fold((s) => s, (_) => null),
+                  builder: (context, snapshot) => Text(
+                    zPageName(snapshot.data ?? view),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: zText(15, weight: FontWeight.w600),
+                  ),
                 ),
                 const SizedBox(height: 3),
                 FutureBuilder<String>(
@@ -476,6 +491,7 @@ class _SpacesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final spaces = context.watch<SpaceBloc>().state.spaces;
     if (spaces.isEmpty) return const SizedBox.shrink();
     return Column(
@@ -508,15 +524,15 @@ class _SpaceRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return FutureBuilder<int>(
       future: zCountPages(space.id),
       builder: (context, snapshot) {
         return ZRow(
           letter: zLetter(space.name),
           title: space.name,
-          value: snapshot.hasData
-              ? zt('common.pages', args: ['${snapshot.data}'])
-              : '',
+          value:
+              snapshot.hasData ? zPlural('common.pages', snapshot.data!) : '',
           onTap: () async {
             final spaceBloc = context.read<SpaceBloc>();
             spaceBloc.add(SpaceEvent.open(space: space));
@@ -543,6 +559,7 @@ class _FavoritesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final favorites = context.watch<FavoriteBloc>().state.views;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

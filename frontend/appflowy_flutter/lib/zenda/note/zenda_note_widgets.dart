@@ -57,11 +57,12 @@ class _ZNoteMetaState extends State<ZNoteMeta> {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return Padding(
       padding: const EdgeInsets.only(top: 4),
       child: Text(
         zt(
-          'note.meta',
+          _words == 1 ? 'note.metaOne' : 'note.meta',
           args: [zHourMinute(context, _edited), '$_words'],
         ),
         key: const ValueKey('zenda_note_meta'),
@@ -119,6 +120,7 @@ class _ZUndoRedoButtonsState extends State<ZUndoRedoButtons> {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final editor = _editor;
     final canUndo = editor != null &&
         editor.editable &&
@@ -178,6 +180,7 @@ class ZendaNoteAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return Material(
       color: ZColors.bg,
       child: SafeArea(

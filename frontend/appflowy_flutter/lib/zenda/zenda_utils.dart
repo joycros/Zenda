@@ -4,10 +4,19 @@ import 'package:appflowy_backend/protobuf/flowy-folder/view.pb.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:appflowy_result/appflowy_result.dart';
+import 'package:appflowy/workspace/application/settings/appearance/appearance_cubit.dart';
+import 'package:appflowy_backend/protobuf/flowy-user/protobuf.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Zenda translation (keys live under "zenda" in the translation files).
 String zt(String key, {List<String>? args}) => 'zenda.$key'.tr(args: args);
+
+/// Makes a widget rebuild when the app language changes.
+void zWatchLocale(BuildContext context) => EasyLocalization.of(context);
+
+/// Zenda plural translation ("1 page", "2 pages").
+String zPlural(String key, num value) => 'zenda.$key'.plural(value);
 
 /// First letter of a name, upper-cased for the current language.
 String zLetter(String name) {
@@ -69,7 +78,9 @@ DateTime zTime(Int64 value) {
 }
 
 String zHourMinute(BuildContext context, DateTime time) {
-  final use24 = MediaQuery.maybeAlwaysUse24HourFormatOf(context) ?? true;
+  // the clock setting of Zenda (Ayarlar > Tarih ve saat)
+  final format = context.read<AppearanceSettingsCubit?>()?.state.timeFormat;
+  final use24 = format != UserTimeFormatPB.TwelveHour;
   return DateFormat(use24 ? 'HH:mm' : 'h:mm a', context.locale.toLanguageTag())
       .format(time);
 }

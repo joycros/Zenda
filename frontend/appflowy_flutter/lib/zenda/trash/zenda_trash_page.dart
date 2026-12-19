@@ -98,6 +98,7 @@ class _ZendaTrashPageState extends State<ZendaTrashPage> {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return ZPage(
       title: zt('trash.title'),
       children: [
@@ -161,7 +162,7 @@ class _ZendaTrashPageState extends State<ZendaTrashPage> {
                     final urgent = days <= 3;
                     final left = days <= 1
                         ? zt('trash.tomorrow')
-                        : zt('trash.daysLeft', args: ['$days']);
+                        : zPlural('trash.daysLeft', days);
                     final subtitle = entry.spaceName.isEmpty
                         ? left
                         : '${entry.spaceName} · $left';

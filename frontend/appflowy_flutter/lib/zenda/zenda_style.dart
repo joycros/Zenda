@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:appflowy/zenda/zenda_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons_300.dart';
 
@@ -55,6 +56,7 @@ class ZLargeTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return Text(
       text,
       maxLines: 1,
@@ -75,6 +77,7 @@ class ZSectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return Padding(
       padding: EdgeInsets.fromLTRB(
         small ? ZSizes.hPad + 4 : ZSizes.hPad,
@@ -113,6 +116,7 @@ class ZRoundButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final child = Material(
       color: ZColors.box,
       shape: const CircleBorder(),
@@ -154,6 +158,7 @@ class ZIconBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return Container(
       width: size,
       height: size,
@@ -187,6 +192,7 @@ class ZCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final items = <Widget>[];
     for (var i = 0; i < children.length; i++) {
       if (i > 0) {
@@ -246,6 +252,7 @@ class ZRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final color = destructive ? ZColors.red : ZColors.text;
     Widget? lead = leading;
     if (lead == null && (icon != null || letter != null)) {
@@ -330,6 +337,7 @@ class ZSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return Switch(
       value: value,
       onChanged: onChanged,
@@ -359,6 +367,7 @@ class ZPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
@@ -443,6 +452,7 @@ class ZSheetHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final close = ZRoundButton(
       icon: ZIcons.x,
       size: 36,
@@ -707,6 +717,7 @@ class ZMenuCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final items = <Widget>[];
     for (var i = 0; i < children.length; i++) {
       if (i > 0) {
@@ -759,6 +770,7 @@ class ZMenuRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final color = !enabled
         ? ZColors.textMuted
         : destructive

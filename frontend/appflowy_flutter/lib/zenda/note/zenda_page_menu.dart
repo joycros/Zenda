@@ -66,6 +66,7 @@ class _PageMenuBodyState extends State<_PageMenuBody> {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     final created = zTime(view.createTime);
     final edited = view.lastEdited > 0 ? zTime(view.lastEdited) : created;
     return Column(
@@ -238,6 +239,7 @@ class _Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return Expanded(
       child: Material(
         color: ZSheetColors.card,
@@ -278,6 +280,7 @@ class _InfoLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    zWatchLocale(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(

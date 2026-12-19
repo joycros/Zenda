@@ -140,3 +140,11 @@ void expectMoreButtonAtRightEdge(WidgetTester tester) {
     reason: '"…" button is not at the right edge',
   );
 }
+
+/// Pumps until [finder] finds nothing (at most 10 seconds).
+Future<void> waitUntilGone(WidgetTester tester, Finder finder) async {
+  for (var i = 0; i < 40 && tester.any(finder); i++) {
+    await tester.pump(const Duration(milliseconds: 250));
+  }
+  expect(finder, findsNothing);
+}

@@ -91,6 +91,20 @@ class CachedRecentService {
 
   bool _isInitialized = false;
 
+  /// Zenda: reads the list again from the backend, e.g. after a page was
+  /// moved to the trash or restored (the backend sends no recent-views
+  /// update for those).
+  Future<void> reload() async {
+    if (isDisposed) return;
+    final views = await _readRecentViews().fold(
+      (s) => s.items.unique((e) => e.item.id),
+      (_) => null,
+    );
+    if (views != null && !isDisposed) {
+      _recentViews = views;
+    }
+  }
+
   Future<void> reset() async {
     await _listener.stop();
     _resetCompleter();

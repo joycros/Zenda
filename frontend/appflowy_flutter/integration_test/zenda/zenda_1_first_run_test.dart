@@ -1,6 +1,7 @@
 // Zenda run 1 (first launch): offline start, sample workspace, the
 // redesigned screens (with screenshots), notes, workspaces and the trash.
 import 'package:appflowy/mobile/presentation/presentation.dart';
+import 'package:appflowy/plugins/trash/application/trash_service.dart';
 import 'package:appflowy/user/presentation/screens/screens.dart';
 import 'package:appflowy/workspace/application/view/view_service.dart';
 import 'package:appflowy_backend/dispatch/dispatch.dart';
@@ -107,7 +108,23 @@ void main() {
       name: kTrashNote,
     );
     final trashView = created.fold((s) => s, (e) => throw Exception(e.msg));
+    // v1.0.2: the note is in "Recently opened" ...
+    await FolderEventUpdateRecentViews(
+      UpdateRecentViewPayloadPB(viewIds: [trashView.id], addInRecent: true),
+    ).send();
+    final recentTrashNote = find.descendant(
+      of: find.byKey(const ValueKey('zenda_recent_list')),
+      matching: find.text(kTrashNote),
+    );
+    await tester.pumpUntilFound(recentTrashNote);
+    // ... and leaves it as soon as it is moved to the trash, without a tap
     await ViewBackendService.deleteView(viewId: trashView.id);
+    await waitUntilGone(tester, recentTrashNote);
+    // it comes back when restored, and leaves again when deleted
+    await TrashService.putback(trashView.id);
+    await tester.pumpUntilFound(recentTrashNote);
+    await ViewBackendService.deleteView(viewId: trashView.id);
+    await waitUntilGone(tester, recentTrashNote);
     await tapKey(tester, 'zenda_home_more');
     await tapKey(tester, 'zenda_menu_trash');
     await tester

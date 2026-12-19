@@ -152,3 +152,7 @@ IconData zPageIcon(ViewPB view) => switch (view.layout) {
 
 String zPageName(ViewPB view) =>
     view.name.trim().isEmpty ? zt('page.untitled') : view.name;
+
+/// Ids of the pages that are in the trash of the open workspace. The home
+/// screen hides them from "Recently opened" and "Favourites" at once.
+final zendaTrashIds = ValueNotifier<Set<String>>(<String>{});

@@ -4,6 +4,10 @@ import 'package:appflowy/features/workspace/logic/workspace_bloc.dart';
 import 'package:appflowy/mobile/application/mobile_router.dart';
 import 'package:appflowy/mobile/presentation/mobile_bottom_navigation_bar.dart';
 import 'package:appflowy/plugins/trash/application/trash_service.dart';
+import 'package:appflowy_backend/protobuf/flowy-error/errors.pb.dart';
+import 'package:appflowy/workspace/application/recent/cached_recent_service.dart';
+import 'package:appflowy/startup/startup.dart';
+import 'package:appflowy/plugins/trash/application/trash_listener.dart';
 import 'package:appflowy/workspace/application/favorite/favorite_bloc.dart';
 import 'package:appflowy/workspace/application/menu/sidebar_sections_bloc.dart';
 import 'package:appflowy/workspace/application/recent/recent_views_bloc.dart';
@@ -121,23 +125,52 @@ class _ZendaHomeBody extends StatefulWidget {
 }
 
 class _ZendaHomeBodyState extends State<_ZendaHomeBody> {
+  final _trashListener = TrashListener();
+
   @override
   void initState() {
     super.initState();
     mobileCreateNewPageNotifier.addListener(_createNewPage);
     zendaRefresh.addListener(_updateStats);
+    _trashListener.start(trashUpdated: _onTrashUpdated);
+    unawaited(_loadTrash());
   }
 
   @override
   void dispose() {
     mobileCreateNewPageNotifier.removeListener(_createNewPage);
     zendaRefresh.removeListener(_updateStats);
+    unawaited(_trashListener.close());
     super.dispose();
+  }
+
+  Future<void> _loadTrash() async {
+    final trash = await TrashService().readTrash();
+    if (!mounted) return;
+    trash.fold(
+      (s) => zendaTrashIds.value = s.items.map((t) => t.id).toSet(),
+      (_) {},
+    );
+  }
+
+  /// A page was moved to the trash, restored or deleted for good: update
+  /// "Recently opened", "Favourites" and the page counts at once.
+  Future<void> _onTrashUpdated(
+    FlowyResult<List<TrashPB>, FlowyError> result,
+  ) async {
+    result.fold(
+      (items) => zendaTrashIds.value = items.map((t) => t.id).toSet(),
+      (_) {},
+    );
+    await getIt<CachedRecentService>().reload();
+    _updateStats();
   }
 
   /// Page and space counts for the workspace list.
   void _updateStats() {
     if (!mounted) return;
+    // a page may have been moved to another space
+    _spaceNameCache.clear();
     // names may have changed on a page that was open
     context
         .read<RecentViewsBloc>()
@@ -213,9 +246,19 @@ class _ZendaHomeBodyState extends State<_ZendaHomeBody> {
           key: const ValueKey('zenda_home_scroll'),
           slivers: [
             const SliverToBoxAdapter(child: _HomeHeader()),
-            SliverToBoxAdapter(child: _RecentSection(onOpen: _open)),
+            SliverToBoxAdapter(
+              child: ValueListenableBuilder<Set<String>>(
+                valueListenable: zendaTrashIds,
+                builder: (_, __, ___) => _RecentSection(onOpen: _open),
+              ),
+            ),
             SliverToBoxAdapter(child: _SpacesSection(onOpen: _open)),
-            SliverToBoxAdapter(child: _FavoritesSection(onOpen: _open)),
+            SliverToBoxAdapter(
+              child: ValueListenableBuilder<Set<String>>(
+                valueListenable: zendaTrashIds,
+                builder: (_, __, ___) => _FavoritesSection(onOpen: _open),
+              ),
+            ),
             SliverToBoxAdapter(
               child: SizedBox(
                 height: 120 + MediaQuery.paddingOf(context).bottom,
@@ -377,6 +420,7 @@ class _RecentSection extends StatelessWidget {
         .state
         .views
         .where((v) => !v.item.isSpace)
+        .where((v) => !zendaTrashIds.value.contains(v.item.id))
         .take(12)
         .toList();
     return Column(
@@ -566,7 +610,12 @@ class _FavoritesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     zWatchLocale(context);
-    final favorites = context.watch<FavoriteBloc>().state.views;
+    final favorites = context
+        .watch<FavoriteBloc>()
+        .state
+        .views
+        .where((f) => !zendaTrashIds.value.contains(f.item.id))
+        .toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

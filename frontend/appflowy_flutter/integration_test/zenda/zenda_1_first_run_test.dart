@@ -44,6 +44,12 @@ void main() {
     await tapKey(tester, 'zenda_back');
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.pumpUntilFound(workspaceNameFinder);
+    // the home screen and the bottom bar switched to Turkish too
+    await tester.pumpUntilFound(find.text('Son açılanlar'));
+    expect(find.text('Son açılanlar'), findsOneWidget);
+    expect(find.text('Ana sayfa'), findsOneWidget);
+    expect(find.text('Recently opened'), findsNothing);
+    expect(find.text('Home'), findsNothing);
     await shot(tester, '12-ana-sayfa');
 
     // 4. New note from the bottom bar, title and text.

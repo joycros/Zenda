@@ -225,7 +225,25 @@ class AppearanceSettingsCubit extends Cubit<AppearanceSettingsState> {
       _appearanceSettings.locale.countryCode = newLocale.countryCode ?? "";
       _saveAppearanceSettings();
       emit(state.copyWith(locale: newLocale));
+      unawaited(_rebuildAllAfterLocaleChange());
     }
+  }
+
+  /// Zenda: many texts are read without a BuildContext (`'key'.tr()`), so
+  /// widgets that don't depend on the locale would keep the old language
+  /// until they happen to rebuild. Once the app has switched its locale,
+  /// mark every widget for rebuild (state is kept, nothing is recreated).
+  Future<void> _rebuildAllAfterLocaleChange() async {
+    // first frame: the app takes the new locale and loads its texts
+    await WidgetsBinding.instance.endOfFrame;
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await WidgetsBinding.instance.endOfFrame;
+    void rebuild(Element element) {
+      element.markNeedsBuild();
+      element.visitChildren(rebuild);
+    }
+
+    WidgetsBinding.instance.rootElement?.visitChildren(rebuild);
   }
 
   // Saves the menus current visibility

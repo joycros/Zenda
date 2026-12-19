@@ -36,6 +36,10 @@ void main() {
     await tapKey(tester, 'zenda_settings_language');
     await tapKey(tester, 'zenda_option_Türkçe');
     await tester.pumpAndSettle(const Duration(seconds: 1));
+    // the new language shows at once, without a restart
+    await tester.pumpUntilFound(find.text('Ayarlar'));
+    expect(find.text('Ayarlar'), findsWidgets);
+    expect(find.text('Settings'), findsNothing);
     await shot(tester, '11-ayarlar');
     await tapKey(tester, 'zenda_back');
     await tester.pumpAndSettle(const Duration(seconds: 1));

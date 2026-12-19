@@ -198,18 +198,27 @@ class AppearanceSettingsCubit extends Cubit<AppearanceSettingsState> {
 
   /// Updates the current locale and notify the listeners the locale was
   /// changed. Fallback to [en] locale if [newLocale] is not supported.
-  void setLocale(BuildContext context, Locale newLocale) {
+  Future<void> setLocale(BuildContext context, Locale newLocale) async {
     if (!context.supportedLocales.contains(newLocale)) {
       // Log.warn("Unsupported locale: $newLocale, Fallback to locale: en");
       newLocale = const Locale('en', 'US');
     }
 
-    context.setLocale(newLocale).catchError((e) {
+    // Zenda: load the new translations BEFORE the app switches its locale.
+    // Otherwise the app reloads its texts with the old translations and the
+    // new language only shows after a restart.
+    try {
+      await context.setLocale(newLocale);
+    } catch (e) {
       Log.warn('Catch error in setLocale: $e}');
-    });
+    }
 
     // Sync the app's locale with the editor (initialization and update)
     AppFlowyEditorLocalizations.load(newLocale);
+
+    if (isClosed) {
+      return;
+    }
 
     if (state.locale != newLocale) {
       _appearanceSettings.locale.languageCode = newLocale.languageCode;
